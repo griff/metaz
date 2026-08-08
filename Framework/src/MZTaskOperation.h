@@ -85,7 +85,7 @@
 {
     NSURL* file;
 }
-@property(retain) NSURL* file;
+@property(strong) NSURL* file;
 
 @end
 
@@ -95,7 +95,7 @@
     NSData* data;
     BOOL terminated;
 }
-@property(retain) NSData* data;
+@property(strong) NSData* data;
 @property(getter=isTerminated,assign) BOOL terminated;
 
 - (void)parseData;

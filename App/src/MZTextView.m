@@ -10,8 +10,12 @@
 
 
 @interface MZTextViewObserver : NSObject {
-    id owner;
-    id observer;
+    // Not retained: the owning bind proxy owns its observers, and the
+    // observer (an AppKit binder) retains the proxy. Retaining either here
+    // would form a retain cycle that keeps the proxy, and the controller
+    // it observes, alive forever.
+    __unsafe_unretained id owner;
+    __unsafe_unretained id observer;
     NSString* keyPath;
 }
 @property(readonly) id owner;
@@ -27,11 +31,12 @@
  * The proxy for talking to the editor
  */
 @interface MZTextViewEditorProxy : NSProxy {
-    MZTextView* textView;
+    __unsafe_unretained MZTextView* textView;
     id editor;
 }
 @property(retain) id editor;
 - (id)initWithView:(MZTextView *)theTextView;
+- (void)detachView;
 @end
 
 
@@ -39,12 +44,13 @@
  * The proxy for talking to the controller
  */
 @interface MZTextViewBindProxy : NSProxy {
-    MZTextView* textView;
+    __unsafe_unretained MZTextView* textView;
     id controller;
     MZTextViewEditorProxy* editor;
     NSMutableArray* observers;
 }
 - (id)initWithView:(MZTextView *)theTextView controller:(id)theController; 
+- (void)detachView;
 @end
 
 
@@ -55,7 +61,7 @@
 
 + (id)observerWithOwner:(id)theOwner observer:(id)observer keyPath:(NSString *)keyPath;
 {
-    return [[[self alloc] initWithOwner:theOwner observer:observer keyPath:keyPath] autorelease];
+    return [[self alloc] initWithOwner:theOwner observer:observer keyPath:keyPath];
 }
 
 - (id)initWithOwner:(id)theOwner observer:(id)anObserver keyPath:(NSString *)theKeyPath;
@@ -63,8 +69,8 @@
     self = [super init];
     if(self)
     {
-        owner = [theOwner retain];
-        observer = [anObserver retain];
+        owner = theOwner;
+        observer = anObserver;
         keyPath = [theKeyPath copy];
     }
     return self;
@@ -92,15 +98,18 @@
 
 - (id)initWithView:(MZTextView *)theTextView
 {
-    textView = [theTextView retain];
+    textView = theTextView;
     return self;
 }
 
-- (void)dealloc
+/*!
+ * The view is not retained (NSTextView can't be weakly referenced), so it
+ * clears this reference when it goes away. The controller may keep the
+ * proxy alive longer.
+ */
+- (void)detachView
 {
-    [editor release];
-    [textView release];
-    [super dealloc];
+    textView = nil;
 }
 
 - (BOOL)conformsToProtocol:(Protocol *)aProtocol
@@ -150,22 +159,23 @@
 
 - (id)initWithView:(MZTextView *)theTextView controller:(id)theController
 {
-    textView = [theTextView retain];
-    controller = [theController retain];
+    textView = theTextView;
+    controller = theController;
     editor = [[MZTextViewEditorProxy alloc] initWithView:textView];
     observers = [[NSMutableArray alloc] init];
     return self;
+}
+
+- (void)detachView
+{
+    textView = nil;
+    [editor detachView];
 }
 
 - (void)dealloc
 {
     for(MZTextViewObserver* ob in observers)
         [controller removeObserver:ob forKeyPath:ob.keyPath];
-    [textView release];
-    [controller release];
-    [editor release];
-    [observers release];
-    [super dealloc];
 }
 
 - (BOOL)conformsToProtocol:(Protocol *)aProtocol
@@ -242,6 +252,16 @@
 
 
 @implementation MZTextView
+{
+    // Retained here so the view can detach them when it is deallocated.
+    // The proxies themselves only keep an unretained reference to the view.
+    NSMutableArray* bindProxies;
+}
+
+- (void)dealloc
+{
+    [bindProxies makeObjectsPerformSelector:@selector(detachView)];
+}
 
 -(void)awakeFromNib {
     self.textColor = NSColor.textColor;
@@ -268,15 +288,16 @@
         withKeyPath:(NSString *)keyPath
             options:(NSDictionary *)options
 {
-    id proxy = [observableController retain];
+    id proxy = observableController;
     if([observableController isKindOfClass:[NSController class]])
     {
-        [proxy release];
         proxy = [[MZTextViewBindProxy alloc]
             initWithView:self controller:observableController];
+        if(!bindProxies)
+            bindProxies = [[NSMutableArray alloc] init];
+        [bindProxies addObject:proxy];
     }
     [super bind:binding toObject:proxy withKeyPath:keyPath options:options];
-    [proxy release];
 }
 
 - (void)insertNewline:(id)sender

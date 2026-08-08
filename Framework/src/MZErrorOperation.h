@@ -13,7 +13,7 @@
 {
     NSError* error;
 }
-@property(retain) NSError* error;
+@property(strong) NSError* error;
 
 - (void)dependency:(NSOperation *)op failedWithError:(NSError*)error;
 

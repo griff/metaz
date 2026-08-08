@@ -23,9 +23,9 @@
 @property(nonatomic,retain) IBOutlet NSProgressIndicator* indicator;
 @property(nonatomic,retain) IBOutlet NSButton* retryButton;
 @property(nonatomic,retain) IBOutlet PosterView* posterView;
-@property(retain) id picture;
-@property(retain) NSData* data;
-@property(assign) NSNumber* dataChanged;
+@property(strong) id picture;
+@property(strong) NSData* data;
+@property(strong) NSNumber* dataChanged;
 
 - (IBAction)retryLoad:(id)sender;
 

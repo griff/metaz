@@ -17,7 +17,7 @@
     BOOL cancelled;
 }
 @property(readonly,copy) NSArray* operations;
-@property(retain) NSError* error;
+@property(strong) NSError* error;
 @property(getter=isFinished,assign) BOOL finished;
 @property(getter=isCancelled,assign) BOOL cancelled;
 

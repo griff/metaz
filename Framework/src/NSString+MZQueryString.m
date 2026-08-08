@@ -13,27 +13,18 @@
 
 + (NSString *)mz_queryStringForParameterDictionary:(NSDictionary *)theParameters;
 {
+    // RFC 3986 unreserved characters: ALPHA / DIGIT / "-" / "." / "_" / "~"
+    // All reserved and other characters are percent-encoded for safe query parameter encoding.
+    NSMutableCharacterSet *allowed = [[NSCharacterSet alphanumericCharacterSet] mutableCopy];
+    [allowed addCharactersInString:@"-._~"];
+
     NSMutableDictionary* temp = [NSMutableDictionary dictionary];
     for(NSString* key in theParameters)
     {
-        //CFStringRef keyStr = (CFStringRef)[key copy];
-        CFStringRef encodedKey = CFURLCreateStringByAddingPercentEscapes(kCFAllocatorDefault, 
-                                                                        (CFStringRef)key,
-                                                                        NULL, 
-                                                                        (CFStringRef)@"!*'();:@&=+$,/?%#[]", 
-                                                                        kCFStringEncodingUTF8);
-        //CFStringRef value = (CFStringRef)[[parameters objectForKey:key] copy];
-        // Escape even the "reserved" characters for URLs 
-        // as defined in http://www.ietf.org/rfc/rfc2396.txt
-        CFStringRef encodedValue = CFURLCreateStringByAddingPercentEscapes(kCFAllocatorDefault, 
-                                                                           (CFStringRef)[theParameters objectForKey:key],
-                                                                           NULL, 
-                                                                           (CFStringRef)@"!*'();:@&=+$,/?%#[]", 
-                                                                           kCFStringEncodingUTF8);
-        [temp setObject:(NSString*)encodedValue forKey:(NSString*)encodedKey];
-        CFRelease(encodedValue);
-        //CFRelease(value);
-        CFRelease(encodedKey);
+        NSString *encodedKey = [key stringByAddingPercentEncodingWithAllowedCharacters:allowed];
+        NSString *encodedValue = [[theParameters objectForKey:key] stringByAddingPercentEncodingWithAllowedCharacters:allowed];
+        if(encodedKey && encodedValue)
+            [temp setObject:encodedValue forKey:encodedKey];
     }
     NSArray* paramNames = [[temp allKeys] sortedArrayUsingSelector:@selector(compare:)];
 	NSMutableString *queryString = [NSMutableString string];

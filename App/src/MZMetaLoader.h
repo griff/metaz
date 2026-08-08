@@ -28,7 +28,7 @@
 @property (readonly) NSUInteger index;
 @property (readonly) MetaEdits* edits;
 @property (readonly) NSError* error;
-@property (retain) NSScriptCommand* scriptCommand;
+@property (strong) NSScriptCommand* scriptCommand;
 
 @end
 

@@ -15,7 +15,7 @@
     NSNumber* no;
     NSString* text;
 }
-@property (retain)   NSNumber* no;
+@property (strong)   NSNumber* no;
 @property (readonly) MZMutableTimedTextItem* item;
 @property (assign)   NSInteger num;
 @property (readonly) MZTimeCode* duration;

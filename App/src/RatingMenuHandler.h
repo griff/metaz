@@ -28,7 +28,7 @@
 @property (nonatomic, retain) IBOutlet NSMenu* menuAU;
 @property (nonatomic, retain) IBOutlet NSMenu* menuNZ;
 @property (nonatomic, retain) IBOutlet NSArrayController* filesController;
-@property (retain) NSString* ratingName;
+@property (strong) NSString* ratingName;
 
 - (void)makeMenu;
 

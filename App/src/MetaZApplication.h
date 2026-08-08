@@ -13,8 +13,8 @@
     NSMutableArray* documents;
     NSArrayController* filesController;
 }
-@property(retain) IBOutlet NSArrayController* filesController; 
-@property(retain) id selection;
+@property(strong) IBOutlet NSArrayController* filesController; 
+@property(strong) id selection;
 
 - (IBAction)updateFeedURL:(id)button;
 

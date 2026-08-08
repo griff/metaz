@@ -14,7 +14,7 @@
     BOOL hasFake;
 }
 @property(readonly) NSArray* results;
-@property(retain) id fakeResult;
+@property(strong) id fakeResult;
 
 + (MZMetaSearcher *)sharedSearcher;
 

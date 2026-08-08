@@ -8,6 +8,11 @@
 
 #import "NSInvocation+Wrapping.h"
 #import <MetaZKit/MZLogger.h>
+#import <objc/runtime.h>
+
+// Keeps the object set as return value alive as long as the invocation.
+// NSInvocation stores object return values without retaining them.
+static char MZInvocationReturnObjectKey;
 
 
 @implementation NSInvocation (Wrapping)
@@ -16,7 +21,10 @@
 {
     const char* methodReturnType = [[self methodSignature] methodReturnType];
     if(strcmp(methodReturnType, @encode(id)) == 0)
+    {
+        objc_setAssociatedObject(self, &MZInvocationReturnObjectKey, value, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         [self setReturnValue:&value];
+    }
     else if(strcmp(methodReturnType, @encode(int)) == 0)
     {
         int ret = [value intValue];
@@ -49,9 +57,11 @@
     const char* methodReturnType = [[self methodSignature] methodReturnType];
     if(strcmp(methodReturnType, @encode(id)) == 0)
     {
-        id ret;
+        // getReturnValue: copies the raw pointer without retaining it, so the
+        // local must not be __strong or ARC would release it again.
+        __unsafe_unretained id ret = nil;
         [self getReturnValue:&ret];
-        return ret;//[[ret retain] autorelease];
+        return ret;
     }
     else if(strcmp(methodReturnType, @encode(int)) == 0)
     {
@@ -122,9 +132,10 @@
     const char* methodReturnType = [[self methodSignature] getArgumentTypeAtIndex:idx];
     if(strcmp(methodReturnType, @encode(id)) == 0)
     {
-        id ret;
+        // See returnObject: the local must not be __strong.
+        __unsafe_unretained id ret = nil;
         [self getArgument:&ret atIndex:idx];
-        return [[ret retain] autorelease];
+        return ret;
     }
     else if(strcmp(methodReturnType, @encode(int)) == 0)
     {
