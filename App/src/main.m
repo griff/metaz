@@ -159,6 +159,55 @@ int main(int argc, const char *argv[])
         version = 6;
         [[NSUserDefaults standardUserDefaults] setInteger:version forKey:@"version"];
     }
+    if(version == 6)
+    {
+        // The legacy TheTVDB plugin has been removed and TheTVDB3 was
+        // upgraded to the TheTVDB v4 API and renamed to TheTVDB. The new
+        // TheTVDB plugin inherits the enabled state of TheTVDB3.
+        NSArray* plugins = [[NSUserDefaults standardUserDefaults] arrayForKey:@"disabledPlugins"];
+        NSMutableArray* disabled = [NSMutableArray array];
+        BOOL tvdb3Disabled = NO;
+        for (NSString* key in plugins) {
+            if ([key isEqualToString:@"io.metaz.plugin.TheTVDB"]) {
+                // State of the removed legacy plugin
+            } else if ([key isEqualToString:@"io.metaz.plugin.TheTVDB3"]) {
+                tvdb3Disabled = YES;
+            } else {
+                [disabled addObject:key];
+            }
+        }
+        if (tvdb3Disabled) {
+            [disabled addObject:@"io.metaz.plugin.TheTVDB"];
+        }
+        [[NSUserDefaults standardUserDefaults] setObject:disabled forKey:@"disabledPlugins"];
+        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"TheTVDB3"];
+        version = 7;
+        [[NSUserDefaults standardUserDefaults] setInteger:version forKey:@"version"];
+    }
+    if(version == 7)
+    {
+        // The legacy TheMovieDb plugin has been removed and TheMovieDbNG was
+        // renamed to TheMovieDb. The new TheMovieDb plugin inherits the
+        // enabled state of TheMovieDbNG.
+        NSArray* plugins = [[NSUserDefaults standardUserDefaults] arrayForKey:@"disabledPlugins"];
+        NSMutableArray* disabled = [NSMutableArray array];
+        BOOL ngDisabled = NO;
+        for (NSString* key in plugins) {
+            if ([key isEqualToString:@"io.metaz.plugin.TheMovieDb"]) {
+                // State of the removed legacy plugin
+            } else if ([key isEqualToString:@"io.metaz.plugin.TheMovieDbNG"]) {
+                ngDisabled = YES;
+            } else {
+                [disabled addObject:key];
+            }
+        }
+        if (ngDisabled) {
+            [disabled addObject:@"io.metaz.plugin.TheMovieDb"];
+        }
+        [[NSUserDefaults standardUserDefaults] setObject:disabled forKey:@"disabledPlugins"];
+        version = 8;
+        [[NSUserDefaults standardUserDefaults] setInteger:version forKey:@"version"];
+    }
 
     NSString* lastRunVersionStr = [[NSUserDefaults standardUserDefaults] stringForKey:@"lastRunVersion"];
     MZVersion* lastRunVersion = nil;

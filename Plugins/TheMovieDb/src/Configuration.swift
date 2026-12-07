@@ -1,6 +1,6 @@
 //
 //  Configuration.swift
-//  TheMovieDbNG
+//  TheMovieDb
 //
 //  Created by Brian Olsen on 22/02/2020.
 //

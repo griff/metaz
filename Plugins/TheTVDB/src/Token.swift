@@ -1,6 +1,6 @@
 //
 //  Token.swift
-//  TheTVDB_NG
+//  TheTVDB
 //
 //  Created by Brian Olsen on 21/02/2020.
 //
@@ -9,7 +9,14 @@ import Foundation
 import MetaZKit
 
 class Token {
-    public static let API_KEY = "EC3E583524604886"
+    /// TheTVDB v4 project API key, injected into the plugin's Info.plist at
+    /// build time from the gitignored Plugins/TheTVDB/Secrets.xcconfig (see
+    /// Secrets.xcconfig.example). Keys issued for the retired v2/v3 API are not
+    /// accepted by v4.
+    public static var API_KEY: String {
+        let key = Bundle(for: Token.self).object(forInfoDictionaryKey: "TheTVDBAPIKey") as? String
+        return key?.trimmingCharacters(in: .whitespaces) ?? ""
+    }
     
     let value: String
     let exp : Date
@@ -23,8 +30,8 @@ class Token {
         private var currentToken : Token?
         
         init() {
-            tokenQueue = DispatchQueue(label: "io.metaz.TheTVDB3TokenQueue")
-            if let token = UserDefaults.standard.string(forKey: "TheTVDB3") {
+            tokenQueue = DispatchQueue(label: "io.metaz.TheTVDBTokenQueue")
+            if let token = UserDefaults.standard.string(forKey: "TheTVDB4") {
                 currentToken = Token(token)
             }
         }
@@ -35,7 +42,7 @@ class Token {
                     if let result = currentToken, result.valid() {
                         return result
                     } else if let result = login() {
-                        UserDefaults.standard.set(result.value, forKey: "TheTVDB3")
+                        UserDefaults.standard.set(result.value, forKey: "TheTVDB4")
                         currentToken = result
                         return result
                     } else {
@@ -46,26 +53,23 @@ class Token {
         }
         
         private func login() -> Token? {
-            struct LoginResponse : Codable {
-                let token: String
-            }
             struct Login : Codable {
-                let apiKey: String
+                let apikey: String
             }
-            guard let key = try? JSONEncoder().encode(Login(apiKey: Token.API_KEY))
+            guard let key = try? JSONEncoder().encode(Login(apikey: Token.API_KEY))
                 else { return nil }
             guard let url = URL(string: "\(Search.basePath)/login") else { return nil }
             let headers = ["Content-Type": "application/json",
-                           "Accept": "application/vnd.thetvdb.v3"]
+                           "Accept": "application/json"]
             guard let data_o = try? URLSession.dataSync(url: url,
                                                         method: "POST",
                                                         body: key,
                                                         headers: headers)
                 else { return nil }
             guard let data = data_o else { return nil }
-            guard let token = try? JSONDecoder().decode(LoginResponse.self, from: data)
+            guard let response = try? JSONDecoder().decode(LoginResponseJSON.self, from: data)
                 else { return nil }
-            return Token(token.token)
+            return Token(response.data.token)
         }
         
     }

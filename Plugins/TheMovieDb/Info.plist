@@ -22,9 +22,11 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>BUILDVERSION</string>
-	<key>IconURL</key>
-	<string>https://www.themoviedb.org/favicon.ico</string>
+	<key>CFBundleIconFile</key>
+	<string>logo.png</string>
 	<key>NSPrincipalClass</key>
 	<string>TheMovieDbPlugin</string>
+	<key>CFBundleDisplayName</key>
+	<string>The Movie DB</string>
 </dict>
 </plist>

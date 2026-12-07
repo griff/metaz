@@ -88,8 +88,6 @@
 		1B26BA8B164B687B00238517 /* MZComboBox.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B26BA8A164B687B00238517 /* MZComboBox.m */; };
 		1B26BAC3164C3BA400238517 /* FilesArrayController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B26BAC2164C3BA400238517 /* FilesArrayController.m */; };
 		1B27653A240B5F2900723C13 /* Data+Base64URL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B276539240B5F2900723C13 /* Data+Base64URL.swift */; };
-		1B299D7314AE43900048B7C0 /* TheMovieDbSearch.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B299D7214AE43900048B7C0 /* TheMovieDbSearch.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		1B299DB714AE4D3A0048B7C0 /* TheMovieDb.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B8CB90B14ACD62000F859F7 /* TheMovieDb.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		1B2AEED611A0EC430074BAAD /* MZFileNameTextStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B2AEED511A0EC430074BAAD /* MZFileNameTextStorage.m */; };
 		1B3185871841E167001EDE79 /* NSData+MZCleanUTF8.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B3185851841E167001EDE79 /* NSData+MZCleanUTF8.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B3185881841E167001EDE79 /* NSData+MZCleanUTF8.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B3185861841E167001EDE79 /* NSData+MZCleanUTF8.m */; };
@@ -121,14 +119,9 @@
 		1B4499D210D9A5CE00B9C751 /* PresetSegmentedControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4499D110D9A5CE00B9C751 /* PresetSegmentedControl.m */; };
 		1B449B8810DC7DE400B9C751 /* ChaptersTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B449B8710DC7DE400B9C751 /* ChaptersTableView.m */; };
 		1B492FAB1F65537800A2FD3F /* Quit MetaZ.scpt in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B492FA71F65537800A2FD3F /* Quit MetaZ.scpt */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		1B4AF83B1170CFCC00E5C969 /* TheTVDBSearch.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4AF83A1170CFCC00E5C969 /* TheTVDBSearch.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		1B4AF84511715C8400E5C969 /* languages.xml in Resources */ = {isa = PBXBuildFile; fileRef = 1B4AF84411715C8400E5C969 /* languages.xml */; };
 		1B4C1F4016554B0100011621 /* MZHTTPRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B4C1F3C1655490D00011621 /* MZHTTPRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B4C1F4116554B0600011621 /* MZHTTPRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4C1F3D1655490D00011621 /* MZHTTPRequest.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		1B4CFFE8161CE0ED00B12009 /* AEVTBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4CFF90161CDF0100B12009 /* AEVTBuilder.m */; };
-		1B4F53C4116E9F44003221B1 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
-		1B4F53D8116EA0BE003221B1 /* TheTVDB.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B4F53C9116E9F44003221B1 /* TheTVDB.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		1B4F53DF116EA1B5003221B1 /* TheTVDBPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4F53DE116EA1B5003221B1 /* TheTVDBPlugin.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		1B523C0F13F4B3F500C20B7D /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B523B8813F4B39400C20B7D /* SystemConfiguration.framework */; };
 		1B523C1413FDCC9600C20B7D /* ASIHTTPRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5413F4B2B500C20B7D /* ASIHTTPRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B523C1513FDCC9600C20B7D /* ASIHTTPRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B523B5513F4B2B500C20B7D /* ASIHTTPRequest.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
@@ -152,7 +145,7 @@
 		1B7B104D240604020018DB18 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1047240604020018DB18 /* JSON.swift */; };
 		1B7B104E240604020018DB18 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1048240604020018DB18 /* Plugin.swift */; };
 		1B7B104F240604020018DB18 /* TVSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B104A240604020018DB18 /* TVSearch.swift */; };
-		1B7B1052240605820018DB18 /* TheMovieDbNG.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B7B1041240603930018DB18 /* TheMovieDbNG.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		1B7B1052240605820018DB18 /* TheMovieDb.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B7B1041240603930018DB18 /* TheMovieDb.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1B7B1054240615DA0018DB18 /* MovieSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1053240615DA0018DB18 /* MovieSearch.swift */; };
 		1B7B529D149EA26300BF37DD /* EnsureArrayTransformer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B529C149EA26300BF37DD /* EnsureArrayTransformer.m */; };
 		1B7B53F514A029FA00BF37DD /* MZMultipleDateFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B53F414A029FA00BF37DD /* MZMultipleDateFormatter.m */; };
@@ -162,7 +155,7 @@
 		1B7FF3E124047DE5001457CE /* SearchDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3DC24047DE4001457CE /* SearchDelegate.swift */; };
 		1B7FF3E224047DE5001457CE /* String-matches-mimetype-pattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3DD24047DE4001457CE /* String-matches-mimetype-pattern.swift */; };
 		1B7FF3EE24047EE3001457CE /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
-		1B7FF3F724047F27001457CE /* TheTVDB3.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B7FF3F324047EE3001457CE /* TheTVDB3.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		1B7FF3F724047F27001457CE /* TheTVDB.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1B7FF40624048024001457CE /* logo2.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B7FF3FE24048024001457CE /* logo2.png */; };
 		1B7FF40724048024001457CE /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF40024048024001457CE /* JSON.swift */; };
 		1B7FF40824048024001457CE /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF40124048024001457CE /* Plugin.swift */; };
@@ -184,8 +177,6 @@
 		1B8CB5E214AA31C500F859F7 /* modified_header.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1B8CB5DF14AA31C500F859F7 /* modified_header.tiff */; };
 		1B8CB5E314AA31C500F859F7 /* modified_selected.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1B8CB5E014AA31C500F859F7 /* modified_selected.tiff */; };
 		1B8CB5E414AA31C500F859F7 /* modified.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1B8CB5E114AA31C500F859F7 /* modified.tiff */; };
-		1B8CB94F14ACD6FF00F859F7 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
-		1B8CB96314AE3B2000F859F7 /* TheMovieDbPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B8CB96214AE3B2000F859F7 /* TheMovieDbPlugin.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		1B8E95711401BE7F006227B4 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B523B9013F4B3BE00C20B7D /* libz.dylib */; };
 		1B8E96321401BE86006227B4 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B523B9613F4B3D900C20B7D /* CoreServices.framework */; };
 		1B92BB1C10876FBA0057EFD7 /* PureMetaEdits.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B92BB1A10876FBA0057EFD7 /* PureMetaEdits.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -320,13 +311,6 @@
 			remoteGlobalIDString = 1B2022F810B393CA00EE548A;
 			remoteInfo = "Plist Marcos";
 		};
-		1B299DA314AE4D2A0048B7C0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1B8CB90A14ACD62000F859F7;
-			remoteInfo = TheMovieDb;
-		};
 		1B3185A21841E9D6001EDE79 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
@@ -347,27 +331,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 1B3185A01841E9D6001EDE79;
 			remoteInfo = OSXNotificationPlugin;
-		};
-		1B4F53B5116E9F44003221B1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1B2022F810B393CA00EE548A;
-			remoteInfo = "Plist Marcos";
-		};
-		1B4F53B7116E9F44003221B1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1BA325C310545ACA00276F57;
-			remoteInfo = MetaZKit;
-		};
-		1B4F53D1116EA0B7003221B1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1B4F53B3116E9F44003221B1;
-			remoteInfo = TheTVDB;
 		};
 		1B76F8E82415C0A700CB8810 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -395,7 +358,7 @@
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 1B7B1032240603930018DB18;
-			remoteInfo = TheMovieDbNG;
+			remoteInfo = TheMovieDb;
 		};
 		1B7FF3E524047EE3001457CE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -416,21 +379,7 @@
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 1B7FF3E324047EE3001457CE;
-			remoteInfo = TheTVDB3;
-		};
-		1B8CB91114ACD63100F859F7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1BA325C310545ACA00276F57;
-			remoteInfo = MetaZKit;
-		};
-		1B8CB91314ACD6B300F859F7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1B2022F810B393CA00EE548A;
-			remoteInfo = "Plist Marcos";
+			remoteInfo = TheTVDB;
 		};
 		1BA325CB10545BAE00276F57 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -498,13 +447,11 @@
 				1B80F1C42420A8E6006D4D94 /* Update TV app.scptd in Copy Plugins */,
 				1B80F1B524208527006D4D94 /* Add to iTunes.scptd in Copy Plugins */,
 				1B80F1B624208527006D4D94 /* Update iTunes.scptd in Copy Plugins */,
-				1B7B1052240605820018DB18 /* TheMovieDbNG.mzsearchprovider in Copy Plugins */,
-				1B7FF3F724047F27001457CE /* TheTVDB3.mzsearchprovider in Copy Plugins */,
+				1B7B1052240605820018DB18 /* TheMovieDb.mzsearchprovider in Copy Plugins */,
+				1B7FF3F724047F27001457CE /* TheTVDB.mzsearchprovider in Copy Plugins */,
 				1B492FAB1F65537800A2FD3F /* Quit MetaZ.scpt in Copy Plugins */,
 				1B3185B81841EB18001EDE79 /* OSXNotification.mzactions in Copy Plugins */,
 				1BD562471648F43A00F9C579 /* AlertWindow.mzactions in Copy Plugins */,
-				1B299DB714AE4D3A0048B7C0 /* TheMovieDb.mzsearchprovider in Copy Plugins */,
-				1B4F53D8116EA0BE003221B1 /* TheTVDB.mzsearchprovider in Copy Plugins */,
 				1BEA6F33106EF6FC004B1A7F /* AtomicParsley.mzdataprovider in Copy Plugins */,
 			);
 			name = "Copy Plugins";
@@ -513,6 +460,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheTVDB.xcconfig; sourceTree = "<group>"; };
 		1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		13E42FB307B3F0F600E4EEF1 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		1B032FD910B0C5FE00B28E3A /* hmac_sha2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = hmac_sha2.c; path = Externals/hmac/hmac_sha2.c; sourceTree = "<group>"; };
@@ -566,7 +514,7 @@
 		1B0DEEBB106139E8009D293F /* ZoomActualSize.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = ZoomActualSize.tif; path = App/resources/ZoomActualSize.tif; sourceTree = SOURCE_ROOT; };
 		1B0DEEBC106139E8009D293F /* ZoomIn.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = ZoomIn.tif; path = App/resources/ZoomIn.tif; sourceTree = SOURCE_ROOT; };
 		1B0DEEBD106139E8009D293F /* ZoomOut.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = ZoomOut.tif; path = App/resources/ZoomOut.tif; sourceTree = SOURCE_ROOT; };
-		1B0E593224071D6900534F2F /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = Plugins/TheMovieDbNG/resources/logo.png; sourceTree = SOURCE_ROOT; };
+		1B0E593224071D6900534F2F /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = Plugins/TheMovieDb/resources/logo.png; sourceTree = SOURCE_ROOT; };
 		1B0F089D1F632A2D00032E83 /* GTMLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GTMLogger.h; sourceTree = "<group>"; };
 		1B0F089E1F632A2D00032E83 /* GTMLogger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GTMLogger.m; sourceTree = "<group>"; };
 		1B0F089F1F632A2D00032E83 /* GTMNSObject+KeyValueObserving.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "GTMNSObject+KeyValueObserving.h"; sourceTree = "<group>"; };
@@ -605,9 +553,6 @@
 		1B2861D322B9EF1A00A37DEF /* release-notes.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = "release-notes.rb"; path = "Scripts/release-notes.rb"; sourceTree = "<group>"; };
 		1B2861D422B9EF1A00A37DEF /* decrypt.bash */ = {isa = PBXFileReference; lastKnownFileType = text; name = decrypt.bash; path = Scripts/decrypt.bash; sourceTree = "<group>"; };
 		1B2861D522B9EF1A00A37DEF /* trigger-site.bash */ = {isa = PBXFileReference; lastKnownFileType = text; name = "trigger-site.bash"; path = "Scripts/trigger-site.bash"; sourceTree = "<group>"; };
-		1B299D6C14AE3CF50048B7C0 /* TheMovieDbPlugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TheMovieDbPlugin.h; sourceTree = "<group>"; };
-		1B299D7114AE43900048B7C0 /* TheMovieDbSearch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TheMovieDbSearch.h; sourceTree = "<group>"; };
-		1B299D7214AE43900048B7C0 /* TheMovieDbSearch.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TheMovieDbSearch.m; sourceTree = "<group>"; };
 		1B2AEED411A0EC430074BAAD /* MZFileNameTextStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MZFileNameTextStorage.h; sourceTree = "<group>"; };
 		1B2AEED511A0EC430074BAAD /* MZFileNameTextStorage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MZFileNameTextStorage.m; sourceTree = "<group>"; };
 		1B3185851841E167001EDE79 /* NSData+MZCleanUTF8.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSData+MZCleanUTF8.h"; sourceTree = "<group>"; };
@@ -655,18 +600,10 @@
 		1B492F981F65530500A2FD3F /* Update iTunes.applescript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.applescript; name = "Update iTunes.applescript"; path = "AppleScript/Update iTunes.applescript"; sourceTree = "<group>"; };
 		1B492FA61F65537800A2FD3F /* Example Actions.scpt */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Example Actions.scpt"; path = "AppleScript/Example Actions.scpt"; sourceTree = "<group>"; };
 		1B492FA71F65537800A2FD3F /* Quit MetaZ.scpt */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Quit MetaZ.scpt"; path = "AppleScript/Quit MetaZ.scpt"; sourceTree = "<group>"; };
-		1B4AF74B116EF80500E5C969 /* Access.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Access.h; path = Plugins/TheTVDB/Access.h; sourceTree = SOURCE_ROOT; };
-		1B4AF8391170CFCC00E5C969 /* TheTVDBSearch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TheTVDBSearch.h; sourceTree = "<group>"; };
-		1B4AF83A1170CFCC00E5C969 /* TheTVDBSearch.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TheTVDBSearch.m; sourceTree = "<group>"; };
-		1B4AF84411715C8400E5C969 /* languages.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = languages.xml; sourceTree = "<group>"; };
 		1B4C1F3C1655490D00011621 /* MZHTTPRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MZHTTPRequest.h; sourceTree = "<group>"; };
 		1B4C1F3D1655490D00011621 /* MZHTTPRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MZHTTPRequest.m; sourceTree = "<group>"; };
 		1B4CFF8F161CDF0100B12009 /* AEVTBuilder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AEVTBuilder.h; sourceTree = "<group>"; };
 		1B4CFF90161CDF0100B12009 /* AEVTBuilder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AEVTBuilder.m; sourceTree = "<group>"; };
-		1B4F5394116E9EFC003221B1 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = ../Info.plist; sourceTree = "<group>"; };
-		1B4F53C9116E9F44003221B1 /* TheTVDB.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheTVDB.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
-		1B4F53DD116EA1B5003221B1 /* TheTVDBPlugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TheTVDBPlugin.h; sourceTree = "<group>"; };
-		1B4F53DE116EA1B5003221B1 /* TheTVDBPlugin.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TheTVDBPlugin.m; sourceTree = "<group>"; };
 		1B521CEA1F65558600979D60 /* document_types.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = document_types.bash; path = Scripts/document_types.bash; sourceTree = "<group>"; };
 		1B521CEB1F65558600979D60 /* make_diskimage.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = make_diskimage.bash; path = Scripts/make_diskimage.bash; sourceTree = "<group>"; };
 		1B521CEC1F65558600979D60 /* plist.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = plist.bash; path = Scripts/plist.bash; sourceTree = "<group>"; };
@@ -740,12 +677,12 @@
 		1B76F8EF24169BCA00CB8810 /* sign_applescript.bash */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = sign_applescript.bash; path = Scripts/sign_applescript.bash; sourceTree = "<group>"; };
 		1B78A499105032A50072D89E /* MZMethodData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MZMethodData.h; sourceTree = "<group>"; };
 		1B78A49A105032A50072D89E /* MZMethodData.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MZMethodData.m; sourceTree = "<group>"; };
-		1B7B1041240603930018DB18 /* TheMovieDbNG.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheMovieDbNG.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B7B1041240603930018DB18 /* TheMovieDb.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheMovieDb.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B7B1044240604020018DB18 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1B7B1046240604020018DB18 /* Configuration.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		1B7B1047240604020018DB18 /* JSON.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
 		1B7B1048240604020018DB18 /* Plugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Plugin.swift; sourceTree = "<group>"; };
-		1B7B1049240604020018DB18 /* TheMovieDbNG-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TheMovieDbNG-Bridging-Header.h"; sourceTree = "<group>"; };
+		1B7B1049240604020018DB18 /* TheMovieDb-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TheMovieDb-Bridging-Header.h"; sourceTree = "<group>"; };
 		1B7B104A240604020018DB18 /* TVSearch.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TVSearch.swift; sourceTree = "<group>"; };
 		1B7B1053240615DA0018DB18 /* MovieSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieSearch.swift; sourceTree = "<group>"; };
 		1B7B529B149EA26300BF37DD /* EnsureArrayTransformer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EnsureArrayTransformer.h; sourceTree = "<group>"; };
@@ -757,13 +694,13 @@
 		1B7FF3DB24047DE4001457CE /* URLSession-dataSync.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLSession-dataSync.swift"; sourceTree = "<group>"; };
 		1B7FF3DC24047DE4001457CE /* SearchDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchDelegate.swift; sourceTree = "<group>"; };
 		1B7FF3DD24047DE4001457CE /* String-matches-mimetype-pattern.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "String-matches-mimetype-pattern.swift"; sourceTree = "<group>"; };
-		1B7FF3F324047EE3001457CE /* TheTVDB3.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheTVDB3.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheTVDB.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B7FF3FC24048024001457CE /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1B7FF3FE24048024001457CE /* logo2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo2.png; sourceTree = "<group>"; };
 		1B7FF40024048024001457CE /* JSON.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
 		1B7FF40124048024001457CE /* Plugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Plugin.swift; sourceTree = "<group>"; };
 		1B7FF40224048024001457CE /* Search.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
-		1B7FF40324048024001457CE /* TheTVDB3-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TheTVDB3-Bridging-Header.h"; sourceTree = "<group>"; };
+		1B7FF40324048024001457CE /* TheTVDB-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TheTVDB-Bridging-Header.h"; sourceTree = "<group>"; };
 		1B7FF40424048024001457CE /* Token.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Token.swift; sourceTree = "<group>"; };
 		1B7FF40B24059A43001457CE /* Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
 		1B80F1B1242084EC006D4D94 /* Add to iTunes.scptd */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = "Add to iTunes.scptd"; path = "AppleScript/Add to iTunes.scptd"; sourceTree = "<group>"; };
@@ -789,10 +726,6 @@
 		1B8CB5DF14AA31C500F859F7 /* modified_header.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = modified_header.tiff; path = App/resources/modified_header.tiff; sourceTree = "<group>"; };
 		1B8CB5E014AA31C500F859F7 /* modified_selected.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = modified_selected.tiff; path = App/resources/modified_selected.tiff; sourceTree = "<group>"; };
 		1B8CB5E114AA31C500F859F7 /* modified.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = modified.tiff; path = App/resources/modified.tiff; sourceTree = "<group>"; };
-		1B8CB90B14ACD62000F859F7 /* TheMovieDb.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheMovieDb.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
-		1B8CB95014ACD77800F859F7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = TheMovieDb/Info.plist; sourceTree = "<group>"; };
-		1B8CB96214AE3B2000F859F7 /* TheMovieDbPlugin.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TheMovieDbPlugin.m; sourceTree = "<group>"; };
-		1B8CB97F14AE3C1800F859F7 /* Access.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Access.h; path = Plugins/TheMovieDb/Access.h; sourceTree = SOURCE_ROOT; };
 		1B92BB1A10876FBA0057EFD7 /* PureMetaEdits.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PureMetaEdits.h; sourceTree = "<group>"; };
 		1B92BB1B10876FBA0057EFD7 /* PureMetaEdits.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PureMetaEdits.m; sourceTree = "<group>"; };
 		1B92BB6E108787260057EFD7 /* SearchProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchProfile.h; sourceTree = "<group>"; };
@@ -938,14 +871,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		1B4F53C3116E9F44003221B1 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1B4F53C4116E9F44003221B1 /* MetaZKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		1B7B103B240603930018DB18 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -959,14 +884,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1B7FF3EE24047EE3001457CE /* MetaZKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1B8CB90914ACD62000F859F7 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1B8CB94F14ACD6FF00F859F7 /* MetaZKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1138,12 +1055,10 @@
 				8D1107320486CEB800E47090 /* MetaZ.app */,
 				1BEA6E72106EF2A0004B1A7F /* AtomicParsley.mzdataprovider */,
 				1B03304310B0CD3C00B28E3A /* MetaZKitTest.octest */,
-				1B4F53C9116E9F44003221B1 /* TheTVDB.mzsearchprovider */,
-				1B8CB90B14ACD62000F859F7 /* TheMovieDb.mzsearchprovider */,
 				1BD562071648F17C00F9C579 /* AlertWindow.mzactions */,
 				1B3185B21841E9D6001EDE79 /* OSXNotification.mzactions */,
-				1B7FF3F324047EE3001457CE /* TheTVDB3.mzsearchprovider */,
-				1B7B1041240603930018DB18 /* TheMovieDbNG.mzsearchprovider */,
+				1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */,
+				1B7B1041240603930018DB18 /* TheMovieDb.mzsearchprovider */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1315,39 +1230,6 @@
 			path = Externals/AEVTBuilder;
 			sourceTree = "<group>";
 		};
-		1B4F538D116E9E1F003221B1 /* TheTVDB */ = {
-			isa = PBXGroup;
-			children = (
-				1B4F538F116E9E33003221B1 /* Classes */,
-				1B4F538E116E9E2C003221B1 /* Resources */,
-			);
-			includeInIndex = 1;
-			name = TheTVDB;
-			sourceTree = "<group>";
-		};
-		1B4F538E116E9E2C003221B1 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				1B4AF84411715C8400E5C969 /* languages.xml */,
-				1B4F5394116E9EFC003221B1 /* Info.plist */,
-			);
-			name = Resources;
-			path = TheTVDB/resources;
-			sourceTree = "<group>";
-		};
-		1B4F538F116E9E33003221B1 /* Classes */ = {
-			isa = PBXGroup;
-			children = (
-				1B4AF74B116EF80500E5C969 /* Access.h */,
-				1B4F53DD116EA1B5003221B1 /* TheTVDBPlugin.h */,
-				1B4F53DE116EA1B5003221B1 /* TheTVDBPlugin.m */,
-				1B4AF8391170CFCC00E5C969 /* TheTVDBSearch.h */,
-				1B4AF83A1170CFCC00E5C969 /* TheTVDBSearch.m */,
-			);
-			name = Classes;
-			path = TheTVDB/src;
-			sourceTree = "<group>";
-		};
 		1B521CE91F65557100979D60 /* Scripts */ = {
 			isa = PBXGroup;
 			children = (
@@ -1448,14 +1330,14 @@
 			path = "Externals/asi-http-request/Classes/S3";
 			sourceTree = "<group>";
 		};
-		1B7B1043240604020018DB18 /* TheMovieDbNG */ = {
+		1B7B1043240604020018DB18 /* TheMovieDb */ = {
 			isa = PBXGroup;
 			children = (
 				1B0E593024071D4600534F2F /* resources */,
 				1B7B1044240604020018DB18 /* Info.plist */,
 				1B7B1045240604020018DB18 /* src */,
 			);
-			path = TheMovieDbNG;
+			path = TheMovieDb;
 			sourceTree = "<group>";
 		};
 		1B7B1045240604020018DB18 /* src */ = {
@@ -1464,21 +1346,22 @@
 				1B7B1046240604020018DB18 /* Configuration.swift */,
 				1B7B1047240604020018DB18 /* JSON.swift */,
 				1B7B1048240604020018DB18 /* Plugin.swift */,
-				1B7B1049240604020018DB18 /* TheMovieDbNG-Bridging-Header.h */,
+				1B7B1049240604020018DB18 /* TheMovieDb-Bridging-Header.h */,
 				1B7B104A240604020018DB18 /* TVSearch.swift */,
 				1B7B1053240615DA0018DB18 /* MovieSearch.swift */,
 			);
 			path = src;
 			sourceTree = "<group>";
 		};
-		1B7FF3FB24048024001457CE /* TheTVDB3 */ = {
+		1B7FF3FB24048024001457CE /* TheTVDB */ = {
 			isa = PBXGroup;
 			children = (
 				1B7FF3FC24048024001457CE /* Info.plist */,
+				1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */,
 				1B7FF3FD24048024001457CE /* resources */,
 				1B7FF3FF24048024001457CE /* src */,
 			);
-			path = TheTVDB3;
+			path = TheTVDB;
 			sourceTree = "<group>";
 		};
 		1B7FF3FD24048024001457CE /* resources */ = {
@@ -1495,40 +1378,10 @@
 				1B7FF40024048024001457CE /* JSON.swift */,
 				1B7FF40124048024001457CE /* Plugin.swift */,
 				1B7FF40224048024001457CE /* Search.swift */,
-				1B7FF40324048024001457CE /* TheTVDB3-Bridging-Header.h */,
+				1B7FF40324048024001457CE /* TheTVDB-Bridging-Header.h */,
 				1B7FF40424048024001457CE /* Token.swift */,
 			);
 			path = src;
-			sourceTree = "<group>";
-		};
-		1B8CB8FA14ACD5C700F859F7 /* TheMovieDb */ = {
-			isa = PBXGroup;
-			children = (
-				1B8CB95114ACD77E00F859F7 /* Classes */,
-				1B8CB8FB14ACD5D800F859F7 /* Resources */,
-			);
-			name = TheMovieDb;
-			sourceTree = "<group>";
-		};
-		1B8CB8FB14ACD5D800F859F7 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				1B8CB95014ACD77800F859F7 /* Info.plist */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-		};
-		1B8CB95114ACD77E00F859F7 /* Classes */ = {
-			isa = PBXGroup;
-			children = (
-				1B8CB97F14AE3C1800F859F7 /* Access.h */,
-				1B299D6C14AE3CF50048B7C0 /* TheMovieDbPlugin.h */,
-				1B8CB96214AE3B2000F859F7 /* TheMovieDbPlugin.m */,
-				1B299D7114AE43900048B7C0 /* TheMovieDbSearch.h */,
-				1B299D7214AE43900048B7C0 /* TheMovieDbSearch.m */,
-			);
-			name = Classes;
-			path = TheMovieDb/src;
 			sourceTree = "<group>";
 		};
 		1B92BB711087884C0057EFD7 /* Views */ = {
@@ -1726,13 +1579,11 @@
 		1BEA6E68106EF248004B1A7F /* Plugins */ = {
 			isa = PBXGroup;
 			children = (
-				1B7B1043240604020018DB18 /* TheMovieDbNG */,
-				1B7FF3FB24048024001457CE /* TheTVDB3 */,
+				1B7B1043240604020018DB18 /* TheMovieDb */,
+				1B7FF3FB24048024001457CE /* TheTVDB */,
 				1B492F901F654FC800A2FD3F /* AppleScript */,
 				1B31858B1841E7A8001EDE79 /* OSXNotification */,
 				1BD561F01648F06700F9C579 /* AlertWindow */,
-				1B8CB8FA14ACD5C700F859F7 /* TheMovieDb */,
-				1B4F538D116E9E1F003221B1 /* TheTVDB */,
 				1BEA6E69106EF251004B1A7F /* AtomicParsley */,
 			);
 			path = Plugins;
@@ -1960,28 +1811,9 @@
 			productReference = 1B3185B21841E9D6001EDE79 /* OSXNotification.mzactions */;
 			productType = "com.apple.product-type.bundle";
 		};
-		1B4F53B3116E9F44003221B1 /* TheTVDB */ = {
+		1B7B1032240603930018DB18 /* TheMovieDb */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1B4F53C5116E9F44003221B1 /* Build configuration list for PBXNativeTarget "TheTVDB" */;
-			buildPhases = (
-				1B4F53B8116E9F44003221B1 /* Resources */,
-				1B4F53B9116E9F44003221B1 /* Sources */,
-				1B4F53C3116E9F44003221B1 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				1B4F53B4116E9F44003221B1 /* PBXTargetDependency */,
-				1B4F53B6116E9F44003221B1 /* PBXTargetDependency */,
-			);
-			name = TheTVDB;
-			productName = Amazon;
-			productReference = 1B4F53C9116E9F44003221B1 /* TheTVDB.mzsearchprovider */;
-			productType = "com.apple.product-type.bundle";
-		};
-		1B7B1032240603930018DB18 /* TheMovieDbNG */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 1B7B103D240603930018DB18 /* Build configuration list for PBXNativeTarget "TheMovieDbNG" */;
+			buildConfigurationList = 1B7B103D240603930018DB18 /* Build configuration list for PBXNativeTarget "TheMovieDb" */;
 			buildPhases = (
 				1B7B1037240603930018DB18 /* Resources */,
 				1B7B1038240603930018DB18 /* Sources */,
@@ -1993,14 +1825,14 @@
 				1B7B1033240603930018DB18 /* PBXTargetDependency */,
 				1B7B1035240603930018DB18 /* PBXTargetDependency */,
 			);
-			name = TheMovieDbNG;
+			name = TheMovieDb;
 			productName = TheMovieDb;
-			productReference = 1B7B1041240603930018DB18 /* TheMovieDbNG.mzsearchprovider */;
+			productReference = 1B7B1041240603930018DB18 /* TheMovieDb.mzsearchprovider */;
 			productType = "com.apple.product-type.bundle";
 		};
-		1B7FF3E324047EE3001457CE /* TheTVDB3 */ = {
+		1B7FF3E324047EE3001457CE /* TheTVDB */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1B7FF3EF24047EE3001457CE /* Build configuration list for PBXNativeTarget "TheTVDB3" */;
+			buildConfigurationList = 1B7FF3EF24047EE3001457CE /* Build configuration list for PBXNativeTarget "TheTVDB" */;
 			buildPhases = (
 				1B7FF3E824047EE3001457CE /* Resources */,
 				1B7FF3EA24047EE3001457CE /* Sources */,
@@ -2012,28 +1844,9 @@
 				1B7FF3E424047EE3001457CE /* PBXTargetDependency */,
 				1B7FF3E624047EE3001457CE /* PBXTargetDependency */,
 			);
-			name = TheTVDB3;
+			name = TheTVDB;
 			productName = Amazon;
-			productReference = 1B7FF3F324047EE3001457CE /* TheTVDB3.mzsearchprovider */;
-			productType = "com.apple.product-type.bundle";
-		};
-		1B8CB90A14ACD62000F859F7 /* TheMovieDb */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 1B8CB91014ACD62100F859F7 /* Build configuration list for PBXNativeTarget "TheMovieDb" */;
-			buildPhases = (
-				1B8CB90714ACD62000F859F7 /* Resources */,
-				1B8CB90814ACD62000F859F7 /* Sources */,
-				1B8CB90914ACD62000F859F7 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				1B8CB91214ACD63100F859F7 /* PBXTargetDependency */,
-				1B8CB91414ACD6B300F859F7 /* PBXTargetDependency */,
-			);
-			name = TheMovieDb;
-			productName = TheMovieDb;
-			productReference = 1B8CB90B14ACD62000F859F7 /* TheMovieDb.mzsearchprovider */;
+			productReference = 1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */;
 			productType = "com.apple.product-type.bundle";
 		};
 		1BA325C310545ACA00276F57 /* MetaZKit */ = {
@@ -2115,9 +1928,7 @@
 				1B3185B71841EAF5001EDE79 /* PBXTargetDependency */,
 				1BA325CC10545BAE00276F57 /* PBXTargetDependency */,
 				1BEA6F2A106EF693004B1A7F /* PBXTargetDependency */,
-				1B4F53D2116EA0B7003221B1 /* PBXTargetDependency */,
 				1B20239310B395FA00EE548A /* PBXTargetDependency */,
-				1B299DA414AE4D2A0048B7C0 /* PBXTargetDependency */,
 				1BD562561648F44300F9C579 /* PBXTargetDependency */,
 			);
 			name = MetaZ;
@@ -2179,12 +1990,10 @@
 				1BEA6E71106EF2A0004B1A7F /* AtomicParsley */,
 				1B03304210B0CD3C00B28E3A /* MetaZKitTest */,
 				1B2022F810B393CA00EE548A /* Plist Marcos */,
-				1B4F53B3116E9F44003221B1 /* TheTVDB */,
-				1B8CB90A14ACD62000F859F7 /* TheMovieDb */,
 				1BD562061648F17C00F9C579 /* AlertWindowPlugin */,
 				1B3185A01841E9D6001EDE79 /* OSXNotificationPlugin */,
-				1B7FF3E324047EE3001457CE /* TheTVDB3 */,
-				1B7B1032240603930018DB18 /* TheMovieDbNG */,
+				1B7FF3E324047EE3001457CE /* TheTVDB */,
+				1B7B1032240603930018DB18 /* TheMovieDb */,
 				1B76F8E32415C09F00CB8810 /* Package */,
 			);
 		};
@@ -2205,14 +2014,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		1B4F53B8116E9F44003221B1 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1B4AF84511715C8400E5C969 /* languages.xml in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		1B7B1037240603930018DB18 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2226,13 +2027,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1B7FF40624048024001457CE /* logo2.png in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1B8CB90714ACD62000F859F7 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2482,15 +2276,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		1B4F53B9116E9F44003221B1 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1B4F53DF116EA1B5003221B1 /* TheTVDBPlugin.m in Sources */,
-				1B4AF83B1170CFCC00E5C969 /* TheTVDBSearch.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		1B7B1038240603930018DB18 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2511,15 +2296,6 @@
 				1B7FF40824048024001457CE /* Plugin.swift in Sources */,
 				1B7FF40724048024001457CE /* JSON.swift in Sources */,
 				1B7FF40A24048024001457CE /* Token.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1B8CB90814ACD62000F859F7 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1B8CB96314AE3B2000F859F7 /* TheMovieDbPlugin.m in Sources */,
-				1B299D7314AE43900048B7C0 /* TheMovieDbSearch.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2686,11 +2462,6 @@
 			target = 1B2022F810B393CA00EE548A /* Plist Marcos */;
 			targetProxy = 1B2023A210B3960400EE548A /* PBXContainerItemProxy */;
 		};
-		1B299DA414AE4D2A0048B7C0 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1B8CB90A14ACD62000F859F7 /* TheMovieDb */;
-			targetProxy = 1B299DA314AE4D2A0048B7C0 /* PBXContainerItemProxy */;
-		};
 		1B3185A11841E9D6001EDE79 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
@@ -2705,21 +2476,6 @@
 			isa = PBXTargetDependency;
 			target = 1B3185A01841E9D6001EDE79 /* OSXNotificationPlugin */;
 			targetProxy = 1B3185B61841EAF5001EDE79 /* PBXContainerItemProxy */;
-		};
-		1B4F53B4116E9F44003221B1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1B2022F810B393CA00EE548A /* Plist Marcos */;
-			targetProxy = 1B4F53B5116E9F44003221B1 /* PBXContainerItemProxy */;
-		};
-		1B4F53B6116E9F44003221B1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
-			targetProxy = 1B4F53B7116E9F44003221B1 /* PBXContainerItemProxy */;
-		};
-		1B4F53D2116EA0B7003221B1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1B4F53B3116E9F44003221B1 /* TheTVDB */;
-			targetProxy = 1B4F53D1116EA0B7003221B1 /* PBXContainerItemProxy */;
 		};
 		1B76F8E92415C0A700CB8810 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2738,7 +2494,7 @@
 		};
 		1B7B1051240605780018DB18 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1B7B1032240603930018DB18 /* TheMovieDbNG */;
+			target = 1B7B1032240603930018DB18 /* TheMovieDb */;
 			targetProxy = 1B7B1050240605780018DB18 /* PBXContainerItemProxy */;
 		};
 		1B7FF3E424047EE3001457CE /* PBXTargetDependency */ = {
@@ -2753,18 +2509,8 @@
 		};
 		1B7FF3F624047F16001457CE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1B7FF3E324047EE3001457CE /* TheTVDB3 */;
+			target = 1B7FF3E324047EE3001457CE /* TheTVDB */;
 			targetProxy = 1B7FF3F524047F16001457CE /* PBXContainerItemProxy */;
-		};
-		1B8CB91214ACD63100F859F7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
-			targetProxy = 1B8CB91114ACD63100F859F7 /* PBXContainerItemProxy */;
-		};
-		1B8CB91414ACD6B300F859F7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1B2022F810B393CA00EE548A /* Plist Marcos */;
-			targetProxy = 1B8CB91314ACD6B300F859F7 /* PBXContainerItemProxy */;
 		};
 		1BA325CC10545BAE00276F57 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -3258,92 +3004,6 @@
 			};
 			name = "Remote Debug";
 		};
-		1B4F53C6116E9F44003221B1 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = NO;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INFOPLIST_PREPROCESS = YES;
-				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-					"-lz",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = TheTVDB;
-				SKIP_INSTALL = YES;
-				USER_HEADER_SEARCH_PATHS = "Plugins/TheTVDB/**";
-				WRAPPER_EXTENSION = mzsearchprovider;
-			};
-			name = Debug;
-		};
-		1B4F53C7116E9F44003221B1 /* Remote Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = NO;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/include";
-				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INFOPLIST_PREPROCESS = YES;
-				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-					"-lz",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = TheTVDB;
-				SKIP_INSTALL = YES;
-				SYMROOT = /Volumes/ibsoar/Documents/MetaZ;
-				USER_HEADER_SEARCH_PATHS = "Plugins/TheTVDB/**";
-				WRAPPER_EXTENSION = mzsearchprovider;
-			};
-			name = "Remote Debug";
-		};
-		1B4F53C8116E9F44003221B1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = YES;
-				GCC_MODEL_TUNING = G5;
-				HEADER_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/include";
-				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INFOPLIST_PREPROCESS = YES;
-				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-					"-lz",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = TheTVDB;
-				SKIP_INSTALL = YES;
-				USER_HEADER_SEARCH_PATHS = "Plugins/TheTVDB/**";
-				WRAPPER_EXTENSION = mzsearchprovider;
-				ZERO_LINK = NO;
-			};
-			name = Release;
-		};
 		1B76F8E52415C0A000CB8810 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3379,7 +3039,7 @@
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = Plugins/TheMovieDbNG/Info.plist;
+				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
 				INFOPLIST_PREPROCESS = YES;
@@ -3406,7 +3066,7 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = Plugins/TheMovieDbNG/Info.plist;
+				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
 				INFOPLIST_PREPROCESS = YES;
@@ -3434,7 +3094,7 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = Plugins/TheMovieDbNG/Info.plist;
+				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
 				INFOPLIST_PREPROCESS = YES;
@@ -3456,13 +3116,14 @@
 		};
 		1B7FF3F024047EE3001457CE /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				INFOPLIST_FILE = Plugins/TheTVDB3/Info.plist;
+				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
 				INFOPLIST_PREPROCESS = YES;
@@ -3484,6 +3145,7 @@
 		};
 		1B7FF3F124047EE3001457CE /* Remote Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
@@ -3491,7 +3153,7 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				HEADER_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/include";
-				INFOPLIST_FILE = Plugins/TheTVDB3/Info.plist;
+				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
 				INFOPLIST_PREPROCESS = YES;
@@ -3514,12 +3176,13 @@
 		};
 		1B7FF3F224047EE3001457CE /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = YES;
 				GCC_MODEL_TUNING = G5;
 				HEADER_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/include";
-				INFOPLIST_FILE = Plugins/TheTVDB3/Info.plist;
+				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
 				INFOPLIST_PREPROCESS = YES;
@@ -3535,92 +3198,6 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				USER_HEADER_SEARCH_PATHS = "Plugins/TheTVDB/**";
-				WRAPPER_EXTENSION = mzsearchprovider;
-				ZERO_LINK = NO;
-			};
-			name = Release;
-		};
-		1B8CB90D14ACD62100F859F7 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = NO;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INFOPLIST_PREPROCESS = YES;
-				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = TheMovieDb;
-				SKIP_INSTALL = YES;
-				USER_HEADER_SEARCH_PATHS = "Plugins/TheMovieDb/**";
-				WRAPPER_EXTENSION = mzsearchprovider;
-			};
-			name = Debug;
-		};
-		1B8CB90E14ACD62100F859F7 /* Remote Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INFOPLIST_PREPROCESS = YES;
-				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = TheMovieDb;
-				SKIP_INSTALL = YES;
-				USER_HEADER_SEARCH_PATHS = "Plugins/TheMovieDb/**";
-				WRAPPER_EXTENSION = mzsearchprovider;
-			};
-			name = "Remote Debug";
-		};
-		1B8CB90F14ACD62100F859F7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
-				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INFOPLIST_PREPROCESS = YES;
-				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Foundation,
-					"-framework",
-					AppKit,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = TheMovieDb;
-				SKIP_INSTALL = YES;
-				USER_HEADER_SEARCH_PATHS = "Plugins/TheMovieDb/**";
 				WRAPPER_EXTENSION = mzsearchprovider;
 				ZERO_LINK = NO;
 			};
@@ -4070,16 +3647,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1B4F53C5116E9F44003221B1 /* Build configuration list for PBXNativeTarget "TheTVDB" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1B4F53C6116E9F44003221B1 /* Debug */,
-				1B4F53C7116E9F44003221B1 /* Remote Debug */,
-				1B4F53C8116E9F44003221B1 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		1B76F8E42415C0A000CB8810 /* Build configuration list for PBXAggregateTarget "Package" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -4090,7 +3657,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1B7B103D240603930018DB18 /* Build configuration list for PBXNativeTarget "TheMovieDbNG" */ = {
+		1B7B103D240603930018DB18 /* Build configuration list for PBXNativeTarget "TheMovieDb" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1B7B103E240603930018DB18 /* Debug */,
@@ -4100,22 +3667,12 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1B7FF3EF24047EE3001457CE /* Build configuration list for PBXNativeTarget "TheTVDB3" */ = {
+		1B7FF3EF24047EE3001457CE /* Build configuration list for PBXNativeTarget "TheTVDB" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1B7FF3F024047EE3001457CE /* Debug */,
 				1B7FF3F124047EE3001457CE /* Remote Debug */,
 				1B7FF3F224047EE3001457CE /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		1B8CB91014ACD62100F859F7 /* Build configuration list for PBXNativeTarget "TheMovieDb" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1B8CB90D14ACD62100F859F7 /* Debug */,
-				1B8CB90E14ACD62100F859F7 /* Remote Debug */,
-				1B8CB90F14ACD62100F859F7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

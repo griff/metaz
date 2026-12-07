@@ -22,9 +22,13 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>BUILDVERSION</string>
-	<key>IconURL</key>
-	<string>https://thetvdb.com/favicon.ico</string>
+	<key>CFBundleIconFile</key>
+	<string>logo2.png</string>
 	<key>NSPrincipalClass</key>
 	<string>TheTVDBPlugin</string>
+	<key>TheTVDBAPIKey</key>
+	<string>$(TVDB_API_KEY)</string>
+	<key>CFBundleDisplayName</key>
+	<string>TheTVDB</string>
 </dict>
 </plist>

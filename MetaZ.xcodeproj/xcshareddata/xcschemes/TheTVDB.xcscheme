@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1B4F53B3116E9F44003221B1"
+               BlueprintIdentifier = "1B7FF3E324047EE3001457CE"
                BuildableName = "TheTVDB.mzsearchprovider"
                BlueprintName = "TheTVDB"
                ReferencedContainer = "container:MetaZ.xcodeproj">
@@ -45,7 +45,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1B4F53B3116E9F44003221B1"
+            BlueprintIdentifier = "1B7FF3E324047EE3001457CE"
             BuildableName = "TheTVDB.mzsearchprovider"
             BlueprintName = "TheTVDB"
             ReferencedContainer = "container:MetaZ.xcodeproj">
@@ -60,6 +60,15 @@
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
       debugDocumentVersioning = "YES">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "1B7FF3E324047EE3001457CE"
+            BuildableName = "TheTVDB.mzsearchprovider"
+            BlueprintName = "TheTVDB"
+            ReferencedContainer = "container:MetaZ.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

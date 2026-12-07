@@ -1,6 +1,6 @@
 //
 //  Plugin.swift
-//  TheTVDB_NG
+//  TheTVDB
 //
 //  Created by Brian Olsen on 19/02/2020.
 //
@@ -9,7 +9,7 @@ import Foundation
 import MetaZKit
 
 
-@objc(TheTVDB3Plugin) public class Plugin : MZSearchProviderPlugin {
+@objc(TheTVDBPlugin) public class Plugin : MZSearchProviderPlugin {
     public static let TVDBSeriesIdTagIdent = "tvdbSeriesId"
     public static let TVDBSeriesSlugTagIdent = "tvdbSeriesSlug"
     public static let TVDBSeasonIdTagIdent  = "tvdbSeasonId"

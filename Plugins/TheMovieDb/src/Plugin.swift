@@ -1,6 +1,6 @@
 //
 //  Plugin.swift
-//  TheMovieDbNG
+//  TheMovieDb
 //
 //  Created by Brian Olsen on 22/02/2020.
 //
@@ -9,7 +9,7 @@ import Foundation
 import MetaZKit
 
 
-@objc(TheMovieDbNGPlugin) public class Plugin : MZSearchProviderPlugin, NSUserInterfaceValidations {
+@objc(TheMovieDbPlugin) public class Plugin : MZSearchProviderPlugin, NSUserInterfaceValidations {
     public static let API_KEY = "a2d6b9d31ed78237618c953eb2df504d"
     public static let BasePath = "https://api.themoviedb.org/3";
 

@@ -1,6 +1,6 @@
 //
 //  MovieSearch.swift
-//  TheMovieDbNG
+//  TheMovieDb
 //
 //  Created by Brian Olsen on 26/02/2020.
 //
