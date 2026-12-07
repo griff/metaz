@@ -6,12 +6,12 @@ require 'fileutils'
 require 'date'
 
 if ENV['GITHUB_TOKEN'] != ''
-  all_releases = open('https://api.github.com/repos/griff/metaz/releases',
+  all_releases = URI.open('https://api.github.com/repos/griff/metaz/releases',
       "authorization" => "Bearer " + ENV['GITHUB_TOKEN']) do |f|
     JSON.parse(f.read, symbolize_names: true)
   end
 else
-  all_releases = open('https://api.github.com/repos/griff/metaz/releases') do |f|
+  all_releases = URI.open('https://api.github.com/repos/griff/metaz/releases') do |f|
     JSON.parse(f.read, symbolize_names: true)
   end
 end  
