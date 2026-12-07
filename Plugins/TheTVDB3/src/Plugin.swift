@@ -15,28 +15,32 @@ import MetaZKit
     public static let TVDBSeasonIdTagIdent  = "tvdbSeasonId"
     public static let TVDBEpisodeIdTagIdent = "tvdbEpisodeId"
 
-    private var menu : NSMenu
+    // Built on first use. The base class initializer calls initWithBundle: on
+    // the same object, so creating the menu in the initializers ran twice and
+    // leaked the first menu.
+    private lazy var menu : NSMenu = {
+        let m = NSMenu(title: "TheTVDB")
+        var item = m.addItem(withTitle: "View episode in Browser",
+                                 action: #selector(Plugin.view),
+                                 keyEquivalent: "")
+        item.target = self
+        item = m.addItem(withTitle: "View season in Browser",
+                             action: #selector(Plugin.viewSeason(_:)),
+                             keyEquivalent: "")
+        item.target = self
+        item = m.addItem(withTitle: "View series in Browser",
+                             action: #selector(Plugin.viewSeries(_:)),
+                             keyEquivalent: "")
+        item.target = self
+        return m
+    }()
 
     @objc public override init(bundle: Bundle) {
-        menu = NSMenu(title: "TheTVDB")
         super.init(bundle: bundle)
     }
 
     @objc public override init() {
-        menu = NSMenu(title: "TheTVDB")
         super.init()
-        var item = menu.addItem(withTitle: "View episode in Browser",
-                                 action: #selector(Plugin.view),
-                                 keyEquivalent: "")
-        item.target = self
-        item = menu.addItem(withTitle: "View season in Browser",
-                             action: #selector(Plugin.viewSeason(_:)),
-                             keyEquivalent: "")
-        item.target = self
-        item = menu.addItem(withTitle: "View series in Browser",
-                             action: #selector(Plugin.viewSeries(_:)),
-                             keyEquivalent: "")
-        item.target = self
     }
         
     override public func didLoad() {

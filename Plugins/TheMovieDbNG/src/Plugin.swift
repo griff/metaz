@@ -28,34 +28,38 @@ import MetaZKit
         return d
     }
 
-    private let menu : NSMenu
+    // Built on first use. The base class initializer calls initWithBundle: on
+    // the same object, so creating the menu in the initializers ran twice and
+    // leaked the first menu.
+    private lazy var menu : NSMenu = {
+        let m = NSMenu(title: "TheMovieDb")
     
-    @objc public override init(bundle: Bundle) {
-        menu = NSMenu(title: "TheMovieDb")
-        super.init(bundle: bundle)
-    }
-
-    @objc public override init() {
-        menu = NSMenu(title: "TheMovieDb")
-        super.init()
-        
-        var item = menu.addItem(withTitle: "View in Browser",
+        var item = m.addItem(withTitle: "View in Browser",
                                 action: #selector(Plugin.view),
                                 keyEquivalent: "")
         item.tag = 0
         item.target = self
-        
-        item = menu.addItem(withTitle: "View season in Browser",
+    
+        item = m.addItem(withTitle: "View season in Browser",
                             action: #selector(Plugin.viewSeason(_:)),
                             keyEquivalent: "")
         item.tag = 1
         item.target = self
-        
-        item = menu.addItem(withTitle: "View series in Browser",
+    
+        item = m.addItem(withTitle: "View series in Browser",
                             action: #selector(Plugin.viewSeries(_:)),
                             keyEquivalent: "")
         item.tag = 2
         item.target = self
+        return m
+    }()
+
+    @objc public override init(bundle: Bundle) {
+        super.init(bundle: bundle)
+    }
+
+    @objc public override init() {
+        super.init()
     }
     
     override public func didLoad() {
