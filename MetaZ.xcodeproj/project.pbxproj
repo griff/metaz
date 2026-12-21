@@ -287,6 +287,10 @@
 		7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */ = {isa = PBXBuildFile; fileRef = 7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */; };
 		8D11072D0486CEB800E47090 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 		8D11072F0486CEB800E47090 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */; };
+		831C59A356079231D31B0A4B /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = ADC5D4CFA84AA8163CC56312 /* tmdb-attribution.png */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -853,6 +857,14 @@
 		7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+NumericCompare.m"; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = App/Info.plist; sourceTree = "<group>"; };
 		8D1107320486CEB800E47090 /* MetaZ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MetaZ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ADC5D4CFA84AA8163CC56312 /* tmdb-attribution.png */ = {
+			path = "App/resources/Attribution/tmdb-attribution.png";
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = "tmdb-attribution.png";
+			lastKnownFileType = image.png;
+			sourceTree = "<group>";
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1635,6 +1647,7 @@
 				1B449CEE10DCCAD500B9C751 /* External Sources */,
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
+				ADC5D4CFA84AA8163CC56312 /* tmdb-attribution.png */,
 			);
 			name = MetaZ;
 			sourceTree = "<group>";
@@ -2100,6 +2113,7 @@
 				1B8CB5E414AA31C500F859F7 /* modified.tiff in Resources */,
 				1B35446915B1D96B0033DD74 /* MetaZ.sdef in Resources */,
 				1B31C37E16538DC300853E10 /* SearchView.xib in Resources */,
+				831C59A356079231D31B0A4B /* PBXBuildFile */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

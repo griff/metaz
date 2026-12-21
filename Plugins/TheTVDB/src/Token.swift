@@ -1,98 +1,95 @@
-//
-//  Token.swift
-//  TheTVDB
-//
-//  Created by Brian Olsen on 21/02/2020.
-//
-
 import Foundation
+import Security
 import MetaZKit
 
+enum TVDBCredentialError: LocalizedError {
+    case missingCredentials, invalidResponse, keychain(OSStatus)
+    var errorDescription: String? {
+        switch self {
+        case .missingCredentials: return "This build has no TheTVDB project API key. The app publisher must configure it; individual users do not need their own API key."
+        case .invalidResponse: return "TheTVDB could not authenticate this project. Its access may be pending approval, or its access model may require a subscriber PIN."
+        case .keychain(let status): return "Unable to access TheTVDB credentials in Keychain (\(status))."
+        }
+    }
+}
+
+private struct CredentialLoginResponse: Decodable {
+    struct Payload: Decodable { let token: String }
+    let status: String
+    let data: Payload
+}
+
 class Token {
-    /// TheTVDB v4 project API key, injected into the plugin's Info.plist at
-    /// build time from the gitignored Plugins/TheTVDB/Secrets.xcconfig (see
-    /// Secrets.xcconfig.example). Keys issued for the retired v2/v3 API are not
-    /// accepted by v4.
-    public static var API_KEY: String {
-        let key = Bundle(for: Token.self).object(forInfoDictionaryKey: "TheTVDBAPIKey") as? String
-        return key?.trimmingCharacters(in: .whitespaces) ?? ""
-    }
-    
-    let value: String
-    let exp : Date
-    
-    class TokenData : Codable {
-        public let exp: TimeInterval
-    }
-    
-    public class TokenProvider {
-        private let tokenQueue : DispatchQueue
-        private var currentToken : Token?
-        
-        init() {
-            tokenQueue = DispatchQueue(label: "io.metaz.TheTVDBTokenQueue")
-            if let token = UserDefaults.standard.string(forKey: "TheTVDB4") {
-                currentToken = Token(token)
+    static let shared = Token()
+    private let queue = DispatchQueue(label: "io.metaz.TheTVDB4Token")
+    private var current: String?
+    private var expires = Date.distantPast
+    private static let service = "io.metaz.TheTVDB4"
+
+    // A project key is supplied by the publisher, not collected from individual users.
+    // The explicit inputs also let tests verify precedence without accessing Keychain.
+    static func projectAPIKey(environment: [String: String] = ProcessInfo.processInfo.environment,
+                              bundleInfo: [String: Any] = Bundle(for: Plugin.self).infoDictionary ?? [:]) -> String? {
+        for candidate in [environment["TVDB_API_KEY"], bundleInfo["MZTVDBProjectAPIKey"] as? String, bundleInfo["TheTVDBAPIKey"] as? String] {
+            if let value = candidate?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty, !value.hasPrefix("$(") {
+                return value
             }
         }
-        
-        public var token: Token? {
-            get {
-                return tokenQueue.sync {
-                    if let result = currentToken, result.valid() {
-                        return result
-                    } else if let result = login() {
-                        UserDefaults.standard.set(result.value, forKey: "TheTVDB4")
-                        currentToken = result
-                        return result
-                    } else {
-                        return nil
-                    }
-                }
-            }
-        }
-        
-        private func login() -> Token? {
-            struct Login : Codable {
-                let apikey: String
-            }
-            guard let key = try? JSONEncoder().encode(Login(apikey: Token.API_KEY))
-                else { return nil }
-            guard let url = URL(string: "\(Search.basePath)/login") else { return nil }
-            let headers = ["Content-Type": "application/json",
-                           "Accept": "application/json"]
-            guard let data_o = try? URLSession.dataSync(url: url,
-                                                        method: "POST",
-                                                        body: key,
-                                                        headers: headers)
-                else { return nil }
-            guard let data = data_o else { return nil }
-            guard let response = try? JSONDecoder().decode(LoginResponseJSON.self, from: data)
-                else { return nil }
-            return Token(response.data.token)
-        }
-        
+        return nil
     }
-    
-    public static let shared = TokenProvider()
-    
-    init(_ key: String) {
-        value = key
-        if let parsed = Token.parse(token: key) {
-            exp = parsed
+
+    static func subscriberPIN() -> String? {
+        var result: CFTypeRef?
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service, kSecAttrAccount as String: "pin",
+            kSecReturnData as String: true, kSecMatchLimit as String: kSecMatchLimitOne]
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    static func savePIN(_ value: String) throws {
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service, kSecAttrAccount as String: "pin"]
+        let status: OSStatus
+        if value.isEmpty {
+            status = SecItemDelete(query as CFDictionary)
         } else {
-            exp = Date.distantPast
+            let update = [kSecValueData as String: Data(value.utf8)]
+            let updated = SecItemUpdate(query as CFDictionary, update as CFDictionary)
+            if updated == errSecItemNotFound {
+                var item = query.merging(update) { _, new in new }
+                item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlocked
+                status = SecItemAdd(item as CFDictionary, nil)
+            } else { status = updated }
         }
+        guard status == errSecSuccess || (value.isEmpty && status == errSecItemNotFound)
+            else { throw TVDBCredentialError.keychain(status) }
+        shared.invalidate()
     }
-    
-    static func parse(token: String) -> Date? {
-        guard let data = token.split(separator: ".").safeGet(index: 1) else { return nil }
-        guard let jwt = Data(base64URLEncoded: String(data)) else { return nil }
-        guard let td = try? JSONDecoder().decode(TokenData.self, from: jwt) else { return nil }
-        return Date(timeIntervalSince1970: td.exp)
-    }
-    
-    func valid() -> Bool {
-        return Date() < self.exp
+
+    func invalidate() { queue.sync { current = nil; expires = .distantPast } }
+
+    func token() throws -> String {
+        return try queue.sync {
+            if let value = current, Date() < expires { return value }
+            let env = ProcessInfo.processInfo.environment
+            guard let key = Token.projectAPIKey()
+                else { throw TVDBCredentialError.missingCredentials }
+            var login = ["apikey": key]
+            if let pin = env["TVDB_PIN"] ?? Token.subscriberPIN(), !pin.isEmpty { login["pin"] = pin }
+            let body = try JSONEncoder().encode(login)
+            let url = URL(string: "\(Search.basePath)/login")!
+            guard let data = try URLSession.dataSync(url: url, method: "POST", body: body,
+                    headers: ["Content-Type": "application/json", "Accept": "application/json"],
+                    cachePolicy: .reloadIgnoringLocalCacheData),
+                  let response = try? JSONDecoder().decode(CredentialLoginResponse.self, from: data),
+                  response.status == "success", !response.data.token.isEmpty
+                else { throw TVDBCredentialError.invalidResponse }
+            current = response.data.token
+            // Tokens last one month; refresh early, without persisting the bearer token.
+            expires = Date().addingTimeInterval(24 * 60 * 60)
+            return response.data.token
+        }
     }
 }

@@ -27,6 +27,14 @@
 	<key>NSPrincipalClass</key>
 	<string>TheMovieDbPlugin</string>
 	<key>CFBundleDisplayName</key>
-	<string>The Movie DB</string>
+	<string>The Movie DB Next Gen</string>
+	<key>MZProviderAttributionName</key>
+	<string>TMDB</string>
+	<key>MZProviderWebsite</key>
+	<string>https://www.themoviedb.org/</string>
+	<key>MZProviderAttributionText</key>
+	<string>This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+	<key>MZProviderAttributionLogo</key>
+	<string>tmdb-attribution.png</string>
 </dict>
 </plist>

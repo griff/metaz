@@ -29,6 +29,12 @@
 	<key>TheTVDBAPIKey</key>
 	<string>$(TVDB_API_KEY)</string>
 	<key>CFBundleDisplayName</key>
+	<string>TheTVDB 4</string>
+	<key>MZProviderAttributionName</key>
 	<string>TheTVDB</string>
+	<key>MZProviderWebsite</key>
+	<string>https://thetvdb.com/</string>
+	<key>MZProviderAttributionText</key>
+	<string>Metadata provided by TheTVDB. Please consider adding missing information or subscribing.</string>
 </dict>
 </plist>

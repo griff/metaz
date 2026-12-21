@@ -23,12 +23,6 @@ import MetaZKit
     let season : Int?
     let episode : Int?
 
-    private var token : Token? {
-        get {
-            return Token.shared.token
-        }
-    }
-
     // MARK: -
 
     public init(show: String,
@@ -45,23 +39,21 @@ import MetaZKit
     // MARK: -
 
     override public func request<T>(_ url: URL, type: T.Type) throws -> T? where T: Decodable {
-        if self.isCanceled {
-            throw SearchError.Canceled
+        guard !isCanceled else { throw SearchError.Canceled }
+        // Pagination URLs must never send a bearer token to a different origin.
+        guard url.scheme == "https", url.host == "api4.thetvdb.com", url.port == nil,
+              url.path.hasPrefix("/v4/") else { throw SearchError.URL(url.absoluteString) }
+        for attempt in 0...1 {
+            do {
+                let headers = ["Accept": "application/json", "Authorization": "Bearer \(try Token.shared.token())"]
+                guard let data = try URLSession.dataSync(url: url, headers: headers) else { return nil }
+                guard !isCanceled else { throw SearchError.Canceled }
+                return try JSONDecoder().decode(type, from: data)
+            } catch let error as HTTPError where error.statusCode == 401 && attempt == 0 {
+                Token.shared.invalidate()
+            }
         }
-        if Token.API_KEY.isEmpty {
-            throw TheTVDBError.MissingAPIKey
-        }
-        guard let token = self.token else { throw TheTVDBError.MissingToken }
-        let headers = ["Accept": "application/json",
-                       "Authorization": "Bearer \(token.value)"]
-        guard let data = try URLSession.dataSync(url: url,
-                                                 headers: headers)
-            else { return nil }
-        guard let data_s = String(bytes: data, encoding: .utf8)
-            else { throw SearchError.UTF8Decoding(url) }
-        guard let response = try? JSONDecoder().decode(type, from: data)
-            else { throw SearchError.JSONDecoding(url, data_s) }
-        return response
+        throw TVDBCredentialError.invalidResponse
     }
 
     // MARK: -
