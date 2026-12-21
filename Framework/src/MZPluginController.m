@@ -444,6 +444,21 @@ static MZPluginController *gInstance = NULL;
         return NO;
     }
             
+    // Retired providers must not shadow their replacements from Application Support.
+    NSArray *retired = @[@"io.metaz.plugin.Amazon", @"io.metaz.plugin.TagChimp",
+        @"io.metaz.plugin.TheTVDB3", @"io.metaz.plugin.TheMovieDbNG"];
+    // Upstream reuses the original provider IDs for the modern Swift bundles.
+    // Only the app's bundled copies may use those IDs: an old installed copy
+    // must not shadow the replacement or register the same Objective-C class.
+    BOOL renamedProvider = [@[@"io.metaz.plugin.TheTVDB", @"io.metaz.plugin.TheMovieDb"] containsObject:identifier];
+    BOOL bundledProvider = [source isKindOfClass:NSBundle.class] &&
+        [[[source bundlePath] stringByDeletingLastPathComponent] isEqualToString:NSBundle.mainBundle.builtInPlugInsPath];
+    if([retired containsObject:identifier] || (renamedProvider && !bundledProvider)) {
+        if(error) *error = [NSError errorWithDomain:@"MZPluginController" code:errMZPluginFailedToLoadSource
+            userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:@"%@ is retired. Use the bundled TheTVDB 4 or The Movie DB instead.", identifier]}];
+        return NO;
+    }
+
     // the plugins are in the order they should be loaded
     // so if the same identifier is allready loaded we can skib to
     // next

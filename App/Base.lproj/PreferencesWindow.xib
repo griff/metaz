@@ -13,6 +13,8 @@
                 <outlet property="generalView" destination="88" id="94"/>
                 <outlet property="pluginsButton" destination="28" id="53"/>
                 <outlet property="pluginsView" destination="75" id="93"/>
+                <outlet property="pluginsController" destination="57" id="MZ-plugin-list"/>
+                <outlet property="pluginDetailView" destination="77" id="MZ-plugin-detail"/>
                 <outlet property="window" destination="1" id="62"/>
             </connections>
         </customObject>

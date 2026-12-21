@@ -8,3 +8,5 @@ junk
 sparkle_private.pem
 /Carthage/
 Secrets.xcconfig
+
+/Config/ProviderKeys.local.plist

@@ -48,10 +48,33 @@ import MetaZKit
         MZTag.register(MZIntegerTag(identifier: Plugin.TVDBSeriesIdTagIdent))
         //MZTag.register(MZIntegerTag(identifier: Plugin.TVDBSeasonIdTagIdent))
         MZTag.register(MZIntegerTag(identifier: Plugin.TVDBEpisodeIdTagIdent))
+        let item = NSMenuItem(title: "TheTVDB Settings…", action: #selector(configureCredentials(_:)), keyEquivalent: "")
+        item.target = self
+        NSApp.mainMenu?.items.first?.submenu?.addItem(item)
+        // Discard the obsolete v3 token; v4 tokens are kept only in memory.
+        UserDefaults.standard.removeObject(forKey: "TheTVDB3")
+        UserDefaults.standard.removeObject(forKey: "TheTVDB4")
         super.didLoad()
 
     }
     
+    @objc func configureCredentials(_ sender: Any?) {
+        let alert = NSAlert()
+        alert.messageText = "TheTVDB v4 Settings"
+        alert.informativeText = Token.projectAPIKey() == nil
+            ? "This build has no TheTVDB project key. The app publisher must configure it; individual users do not need to request an API key."
+            : "MetaZ includes a project API key. Enter your personal subscriber PIN only if this project's access model requires one. The PIN is stored in macOS Keychain."
+        alert.addButton(withTitle: "Save PIN"); alert.addButton(withTitle: "Cancel")
+        let view = NSView(frame: NSRect(x: 0, y: 0, width: 360, height: 50))
+        let pin = NSSecureTextField(frame: NSRect(x: 0, y: 15, width: 360, height: 24))
+        pin.placeholderString = "Subscriber PIN (only if required)"; pin.stringValue = Token.subscriberPIN() ?? ""
+        view.addSubview(pin); alert.accessoryView = view
+        if alert.runModal() == .alertFirstButtonReturn {
+            do { try Token.savePIN(pin.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)) }
+            catch { NSAlert(error: error).runModal() }
+        }
+    }
+
     override public func isBuiltIn() -> Bool {
         return true
     }

@@ -10,10 +10,61 @@
 #import "MZMetaSearcher.h"
 #import "FakeSearchResult.h"
 #import "SearchMeta.h"
+#import "UndoTableView.h"
+
+static NSString *MZResultProviderName(id result) {
+    if(![result respondsToSelector:@selector(owner)]) return @"File metadata";
+    MZPlugin *provider=[result owner];
+    id name=[[provider bundle] objectForInfoDictionaryKey:@"MZProviderAttributionName"];
+    if(![name isKindOfClass:[NSString class]] || ![name length]) name=[provider label];
+    return [name isKindOfClass:[NSString class]] && [name length] ? name : @"Unknown provider";
+}
+static NSURL *MZResultProviderWebsite(id result) {
+    if(![result respondsToSelector:@selector(owner)]) return nil;
+    MZPlugin *provider=[result owner];
+    id value=[[provider bundle] objectForInfoDictionaryKey:@"MZProviderWebsite"];
+    if(![value isKindOfClass:[NSString class]]) return nil;
+    NSURL *url=[NSURL URLWithString:value];
+    return url.host.length && ([@"https" isEqual:url.scheme.lowercaseString] || [@"http" isEqual:url.scheme.lowercaseString]) ? url : nil;
+}
+
+@interface MZProviderSortDescriptor : NSSortDescriptor @end
+@implementation MZProviderSortDescriptor
+- (NSComparisonResult)compareObject:(id)first toObject:(id)second {
+    NSComparisonResult order=[MZResultProviderName(first) localizedStandardCompare:MZResultProviderName(second)];
+    if(order==NSOrderedSame) return [[MZMetaSearcher sharedSearcher] compareResult:first toResult:second];
+    return self.ascending ? order : -order;
+}
+- (id)reversedSortDescriptor {
+    return [[MZProviderSortDescriptor alloc] initWithKey:self.key ascending:!self.ascending];
+}
+@end
+
+// Keep source links on the result that supplied the metadata, including unselected rows.
+@interface MZSearchResultsTableView : UndoTableView
+@property(nonatomic, assign) NSArrayController *sourceController;
+@end
+@implementation MZSearchResultsTableView
+- (void)mouseDown:(NSEvent *)event {
+    NSPoint point=[self convertPoint:event.locationInWindow fromView:nil];
+    NSInteger row=[self rowAtPoint:point], column=[self columnAtPoint:point];
+    NSArray *results=self.sourceController.arrangedObjects;
+    if(row>=0 && (NSUInteger)row<results.count && column>=0 &&
+       [((NSTableColumn *)self.tableColumns[column]).identifier isEqual:@"src"]) {
+        NSURL *url=MZResultProviderWebsite(results[row]);
+        if(url) {
+            [self selectRowIndexes:[NSIndexSet indexSetWithIndex:(NSUInteger)row] byExtendingSelection:NO];
+            [[NSWorkspace sharedWorkspace] openURL:url]; return;
+        }
+    }
+    [super mouseDown:event];
+}
+@end
 
 @interface SearchController ()
 - (void)updateSearchMenu;
 - (void)doSearch:(BOOL)force;
+- (void)configureSourceLinks;
 @end
 
 
@@ -104,8 +155,31 @@
         [view setFrame: [placeholder bounds]];
         [view setNeedsDisplay:YES];
     }
-    else
+    else {
         [self updateSearchMenu];
+        [self configureSourceLinks];
+    }
+}
+
+- (void)configureSourceLinks
+{
+    NSView *content=[(NSBox *)[self view] contentView];
+    for(NSView *child in [content subviews]) {
+        if([child isKindOfClass:[NSScrollView class]]) {
+            MZSearchResultsTableView *table=(MZSearchResultsTableView *)[(NSScrollView *)child documentView];
+            table.sourceController=arrayController; table.delegate=self;
+            NSTableColumn *source=[table tableColumnWithIdentifier:@"src"];
+            source.headerToolTip=NSLocalizedString(@"Sort by metadata provider; click again to reverse the order.", @"Source column header help");
+            source.sortDescriptorPrototype=[[MZProviderSortDescriptor alloc] initWithKey:@"self" ascending:YES];
+        }
+    }
+}
+
+- (NSString *)tableView:(NSTableView *)table toolTipForCell:(NSCell *)cell rect:(NSRectPointer)rect tableColumn:(NSTableColumn *)column row:(NSInteger)row mouseLocation:(NSPoint)point {
+    NSArray *results=arrayController.arrangedObjects;
+    if(row<0 || (NSUInteger)row>=results.count || ![column.identifier isEqual:@"src"]) return nil;
+    id result=results[row]; NSURL *url=MZResultProviderWebsite(result);
+    return url ? [NSString stringWithFormat:@"%@ — click to visit %@",MZResultProviderName(result),url.absoluteString] : MZResultProviderName(result);
 }
 
 - (NSString *)nibName

@@ -42,7 +42,7 @@
                             <rect key="frame" x="1" y="0.0" width="162" height="477"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" alternatingRowBackgroundColors="YES" multipleSelection="NO" emptySelection="NO" autosaveName="search" headerView="10" id="11" userLabel="Search Results Table View" customClass="UndoTableView">
+                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" alternatingRowBackgroundColors="YES" multipleSelection="NO" emptySelection="NO" autosaveName="search" headerView="10" id="11" userLabel="Search Results Table View" customClass="MZSearchResultsTableView">
                                     <rect key="frame" x="0.0" y="0.0" width="162" height="454"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <size key="intercellSpacing" width="3" height="2"/>

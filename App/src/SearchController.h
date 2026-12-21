@@ -7,10 +7,11 @@
 //
 
 #import <Cocoa/Cocoa.h>
+#import <MetaZKit/MZPluginController.h>
 #import "FilesArrayController.h"
 #import "SearchProfile.h"
 
-@interface SearchController : NSViewController <NSUserInterfaceValidations,MZPluginControllerDelegate>
+@interface SearchController : NSViewController <NSUserInterfaceValidations,MZPluginControllerDelegate,NSTableViewDelegate>
 {
     FilesArrayController* filesController;
     NSArrayController* arrayController;
@@ -21,11 +22,11 @@
     NSView* placeholder;
     NSDictionary* currentSearchTerms;
 }
-@property (nonatomic, retain) IBOutlet NSArrayController* arrayController;
-@property (nonatomic, retain) IBOutlet FilesArrayController* filesController;
-@property (nonatomic, retain) IBOutlet NSSearchField* searchField;
-@property (nonatomic, retain) IBOutlet NSProgressIndicator* searchIndicator;
-@property (nonatomic, retain) IBOutlet NSView* placeholder;
+@property (nonatomic, strong) IBOutlet NSArrayController* arrayController;
+@property (nonatomic, strong) IBOutlet FilesArrayController* filesController;
+@property (nonatomic, strong) IBOutlet NSSearchField* searchField;
+@property (nonatomic, strong) IBOutlet NSProgressIndicator* searchIndicator;
+@property (nonatomic, strong) IBOutlet NSView* placeholder;
 
 - (IBAction)startSearch:(id)sender;
 - (IBAction)selectNextResult:(id)sender;
