@@ -39,13 +39,13 @@ import MetaZKit
                                 keyEquivalent: "")
         item.tag = 0
         item.target = self
-    
+
         item = m.addItem(withTitle: "View season in Browser",
                             action: #selector(Plugin.viewSeason(_:)),
                             keyEquivalent: "")
         item.tag = 1
         item.target = self
-    
+
         item = m.addItem(withTitle: "View series in Browser",
                             action: #selector(Plugin.viewSeries(_:)),
                             keyEquivalent: "")
@@ -173,8 +173,8 @@ import MetaZKit
             else { return false }
         if videoType.intValue == MZTVShowVideoType.rawValue {
             guard let show = data[MZTVShowTagIdent] as? String else { return false }
-            guard let season = data[MZTVSeasonTagIdent] as? Int? else { return false }
-            guard let episode = data[MZTVEpisodeTagIdent] as? Int? else { return false }
+            let season = data[MZTVSeasonTagIdent] as? Int
+            let episode = data[MZTVEpisodeTagIdent] as? Int
             
             let actual = DefaultSearchDelegate(owner: self, delegate: delegate)
             let search = TVSearch(show: show, delegate: actual, season: season, episode: episode)

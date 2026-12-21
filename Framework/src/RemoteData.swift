@@ -7,6 +7,8 @@
 
 import Foundation
 
+public let NetworkRequestErrorDomain = "MetaZKit.NetworkRequest"
+
 // A URLSession that caches its results
 private let RemoteLoadSession: URLSession = {
     // Create URL Session Configuration

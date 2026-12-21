@@ -8,7 +8,6 @@
 import Foundation
 import MetaZKit
 
-
 @objc(TheTVDBPlugin) public class Plugin : MZSearchProviderPlugin {
     public static let TVDBSeriesIdTagIdent = "tvdbSeriesId"
     public static let TVDBSeriesSlugTagIdent = "tvdbSeriesSlug"
@@ -52,13 +51,15 @@ import MetaZKit
 
     }
     
+
     override public func isBuiltIn() -> Bool {
         return true
     }
     
     override public func supportedSearchTags() -> [MZTag] {
         return [
-            MZTag.lookup(withIdentifier: MZVideoTypeTagIdent)!,
+            MZTag.lookup(withIdentifier: MZTitleTagIdent)!,
+            MZTag.lookup(withIdentifier: MZDateTagIdent)!,
             MZTag.lookup(withIdentifier: MZVideoTypeTagIdent)!,
             MZTag.lookup(withIdentifier: MZTVShowTagIdent)!,
             MZTag.lookup(withIdentifier: MZTVSeasonTagIdent)!,
@@ -128,11 +129,12 @@ import MetaZKit
             return false
         }
         guard let show = data[MZTVShowTagIdent] as? String else { return false }
-        guard let season = data[MZTVSeasonTagIdent] as? Int? else { return false }
-        guard let episode = data[MZTVEpisodeTagIdent] as? Int? else { return false }
+        let season = data[MZTVSeasonTagIdent] as? Int
+        let episode = data[MZTVEpisodeTagIdent] as? Int
+        let year = (data[MZDateTagIdent] as? Date).map { Calendar(identifier: .gregorian).component(.year, from: $0) }
         
         let actual = DefaultSearchDelegate(owner: self, delegate: delegate)
-        let search = Search(show: show, delegate: actual, season: season, episode: episode)
+        let search = Search(show: show, delegate: actual, season: season, episode: episode, year: year)
         actual.search = search
         self.startSearch(search)
         search.search()

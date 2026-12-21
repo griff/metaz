@@ -14,7 +14,7 @@ public class HTTPError : LocalizedError {
     
     public var errorDescription: String? {
         get {
-            return "MetaZKit.HTTP(url:\(self.url.absoluteString), status: \(statusCode), \(description)"
+            return "\(url.host ?? "Server")\(url.path): \(description) (HTTP \(statusCode))"
         }
     }
     
@@ -47,8 +47,8 @@ extension URLSession {
             semaphore.signal()
         }.resume()
         semaphore.wait()
-        if let error = resultError as? HTTPError {
-            if error.statusCode == 404 {
+        if let error = resultError {
+            if (error as? HTTPError)?.statusCode == 404 {
                 return nil
             } else {
                 throw error
@@ -74,7 +74,7 @@ extension URLSession {
         return URLSession.shared.dataTask(with:request) { (data, response, error) in
             let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
             if let data = data {
-                if statusCode == 200 {
+                if (200..<300).contains(statusCode) {
                     completionHandler(data, response, error)
                 } else if error == nil && statusCode > 0 {
                     completionHandler(nil, response, HTTPError(url, statusCode))
