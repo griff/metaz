@@ -43,11 +43,14 @@
 {
     APWriteOperationsController* controller;
     NSString* pictureFile;
+    NSMutableString* progressOutput;
+    int lastPercent;
 }
 
 + (id)taskWithController:(APWriteOperationsController*)controller
              pictureFile:(NSString *)file;
 - (id)initWithController:(APWriteOperationsController*)controller
              pictureFile:(NSString *)file;
+- (void)consumeProgressData:(NSData *)data;
 
 @end

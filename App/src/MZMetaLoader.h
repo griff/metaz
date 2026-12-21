@@ -39,6 +39,8 @@
     MZVideoType lastSelection;
     NSUInteger loadingCount;
     NSMutableArray* loading;
+    NSMutableArray* completedLoads;
+    BOOL processingCompletedLoad;
 }
 @property(readonly) NSArray* files;
 
