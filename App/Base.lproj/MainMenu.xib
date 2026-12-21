@@ -2842,7 +2842,7 @@ DQ
                 <outlet property="undoController" destination="1313" id="1843"/>
             </connections>
         </customObject>
-        <customObject id="1198" customClass="SUUpdater"/>
+        <customObject id="1198" customClass="MZUpdater"/>
         <customObject id="1328" customClass="MZWriteQueue"/>
         <customObject id="1340" customClass="QueueController">
             <connections>

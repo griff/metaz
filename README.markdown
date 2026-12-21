@@ -33,24 +33,14 @@ respond to. To get the template [click here](https://github.com/downloads/griff/
 
 ## Building
 
-To build the project you need to have Xcode and
-[Carthage](https://github.com/Carthage/Carthage#quick-start) installed.
+Install Xcode, then run `./build.sh --universal` for a signed local build.
+`./build.sh --universal --dmg` also creates a drag-to-install disk image.
+The bootstrap verifies the pinned Sparkle release and initializes the required
+source submodule; Carthage is no longer required. The supported minimum is macOS 12.
 
-Before you can build the project with Xcode you first need to download the
-needed submodules:
-
-```
-git submodule update --init
-```
-
-And then bootstrap the dependencies managed by Carthage:
-
-```
-carthage bootstrap
-```
-
-After those two steps you should be able to compile the project with Xcode
-normally.
+For direct Xcode builds, run `./init.sh` first. Publisher signing, notarization,
+and the existing release workflow are documented in [universal builds](docs/universal-builds.md).
+Run `Tests/run-tests.sh` before submitting changes.
 
 ## Contribution steps
 

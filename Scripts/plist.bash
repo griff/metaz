@@ -1,5 +1,4 @@
 set -o errexit
-set -x
 
 [ -n "$CONFIGURATION_TEMP_DIR" ] || CONFIGURATION_TEMP_DIR="build/MetaZ.build/Debug"
 [ -n "$TARGET_TEMP_DIR" ] || TARGET_TEMP_DIR="$CONFIGURATION_TEMP_DIR/Plist Marcos.build"
@@ -17,7 +16,7 @@ minor="$(echo $release | cut -d . -f 2 -)"
 while git show-ref --tags --quiet --verify -- "refs/tags/v${major}.${minor}" ; do
   ((minor = $minor + 1))
 done
-if [[ -n "$GITHUB_REF" ]]; then
+if [[ -n "${GITHUB_REF:-}" ]]; then
   if [[ $GITHUB_REF = refs/tags/* ]]; then
     ((minors = $minor - 1))
     if [[ "$GITHUB_REF" == "refs/tags/v${major}.${minors}" ]]; then
