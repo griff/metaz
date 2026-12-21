@@ -35,9 +35,8 @@ public class Configuration {
     private func load() -> ConfigurationJSON? {
         guard let url = URL(string: "\(Plugin.BasePath)/configuration?api_key=\(Plugin.API_KEY)")
             else { return nil }
-        guard let data_o = try? URLSession.dataSync(url: url)
+        guard let data = try? URLSession.dataSync(url: url)
             else { return nil }
-        guard let data = data_o else { return nil }
         return try? JSONDecoder().decode(ConfigurationJSON.self, from: data)
     }
 }
