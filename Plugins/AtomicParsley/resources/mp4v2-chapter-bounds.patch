@@ -1,0 +1,15 @@
+--- a/src/mp4file.cpp
++++ b/src/mp4file.cpp
+@@ -2656,0 +2657,8 @@
++                    // Reject truncated chapter samples before reading the 16-bit title length.
++                    // CVE-2024-58397 / upstream issue #53.
++                    if (!sample || sampleSize < 2) {
++                        MP4Free(sample);
++                        MP4Free(chapters);
++                        return MP4ChapterTypeNone;
++                    }
++
+@@ -2662 +2670,2 @@
+-                    int titleLen = min((uint32_t)((sample[0] << 8) | sample[1]), (uint32_t)MP4V2_CHAPTER_TITLE_MAX);
++                    int titleLen = min(min((uint32_t)((sample[0] << 8) | sample[1]),
++                                           sampleSize - 2), (uint32_t)MP4V2_CHAPTER_TITLE_MAX);

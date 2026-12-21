@@ -103,7 +103,6 @@
 		1B35446915B1D96B0033DD74 /* MetaZ.sdef in Resources */ = {isa = PBXBuildFile; fileRef = 1B35446815B1D96B0033DD74 /* MetaZ.sdef */; };
 		1B3544E815B2160F0033DD74 /* MetaZApplication.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B3544E715B2160F0033DD74 /* MetaZApplication.m */; };
 		1B35453115B223BB0033DD74 /* MZMetaDataDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B35453015B223BB0033DD74 /* MZMetaDataDocument.m */; };
-		1B36E75E1406612F009F542A /* ASIDataCompressor.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B523B4D13F4B2B500C20B7D /* ASIDataCompressor.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		1B38FCDA1673F7E500C171F9 /* NSString+MimeTypePattern.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B38FCD81673F7E500C171F9 /* NSString+MimeTypePattern.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B38FCDB1673F7E500C171F9 /* NSString+MimeTypePattern.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B38FCD91673F7E500C171F9 /* NSString+MimeTypePattern.m */; settings = {COMPILER_FLAGS = "-Wno-comment"; }; };
 		1B3AD7D811057E9200B33F85 /* MZErrorOperation.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B3AD7D611057E9200B33F85 /* MZErrorOperation.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -119,22 +118,8 @@
 		1B4499D210D9A5CE00B9C751 /* PresetSegmentedControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4499D110D9A5CE00B9C751 /* PresetSegmentedControl.m */; };
 		1B449B8810DC7DE400B9C751 /* ChaptersTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B449B8710DC7DE400B9C751 /* ChaptersTableView.m */; };
 		1B492FAB1F65537800A2FD3F /* Quit MetaZ.scpt in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 1B492FA71F65537800A2FD3F /* Quit MetaZ.scpt */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		1B4C1F4016554B0100011621 /* MZHTTPRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B4C1F3C1655490D00011621 /* MZHTTPRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B4C1F4116554B0600011621 /* MZHTTPRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4C1F3D1655490D00011621 /* MZHTTPRequest.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		1B4CFFE8161CE0ED00B12009 /* AEVTBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B4CFF90161CDF0100B12009 /* AEVTBuilder.m */; };
 		1B523C0F13F4B3F500C20B7D /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B523B8813F4B39400C20B7D /* SystemConfiguration.framework */; };
-		1B523C1413FDCC9600C20B7D /* ASIHTTPRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5413F4B2B500C20B7D /* ASIHTTPRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C1513FDCC9600C20B7D /* ASIHTTPRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B523B5513F4B2B500C20B7D /* ASIHTTPRequest.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		1B523C4013FDCCC300C20B7D /* ASIDownloadCache.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5013F4B2B500C20B7D /* ASIDownloadCache.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C4113FDCCC300C20B7D /* ASIDownloadCache.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B523B5113F4B2B500C20B7D /* ASIDownloadCache.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		1B523C4513FDCCD000C20B7D /* ASIInputStream.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5813F4B2B500C20B7D /* ASIInputStream.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C4613FDCCD000C20B7D /* ASIInputStream.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B523B5913F4B2B500C20B7D /* ASIInputStream.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		1B523C4A13FDCCDA00C20B7D /* ASIDataDecompressor.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B4E13F4B2B500C20B7D /* ASIDataDecompressor.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C4B13FDCCDA00C20B7D /* ASIDataDecompressor.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B523B4F13F4B2B500C20B7D /* ASIDataDecompressor.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		1B523C4F13FDCD1A00C20B7D /* ASICacheDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B4B13F4B2B500C20B7D /* ASICacheDelegate.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C5013FDCD1A00C20B7D /* ASIHTTPRequestConfig.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5613F4B2B500C20B7D /* ASIHTTPRequestConfig.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C5113FDCD1A00C20B7D /* ASIHTTPRequestDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5713F4B2B500C20B7D /* ASIHTTPRequestDelegate.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		1B523C5213FDCD1A00C20B7D /* ASIProgressDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B523B5C13F4B2B500C20B7D /* ASIProgressDelegate.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B5AC76F10532E5200F9CE36 /* MetaEditPanel.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B5AC76E10532E5200F9CE36 /* MetaEditPanel.m */; };
 		1B63A1D31644D8D100461FC9 /* MZArrayController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B63A1D21644D8D100461FC9 /* MZArrayController.m */; };
 		1B6E43CB108468B100DFE165 /* MZSearchResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B6E43C9108468B100DFE165 /* MZSearchResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -287,6 +272,10 @@
 		7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */ = {isa = PBXBuildFile; fileRef = 7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */; };
 		8D11072D0486CEB800E47090 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 		8D11072F0486CEB800E47090 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */; };
+		912B697AB702D4286C5B4189 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 03271E3B4468CCB9DFF75061 /* MZUpdater.m */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -460,7 +449,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheTVDB.xcconfig; sourceTree = "<group>"; };
 		1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		13E42FB307B3F0F600E4EEF1 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		1B032FD910B0C5FE00B28E3A /* hmac_sha2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = hmac_sha2.c; path = Externals/hmac/hmac_sha2.c; sourceTree = "<group>"; };
@@ -600,63 +588,12 @@
 		1B492F981F65530500A2FD3F /* Update iTunes.applescript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.applescript; name = "Update iTunes.applescript"; path = "AppleScript/Update iTunes.applescript"; sourceTree = "<group>"; };
 		1B492FA61F65537800A2FD3F /* Example Actions.scpt */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Example Actions.scpt"; path = "AppleScript/Example Actions.scpt"; sourceTree = "<group>"; };
 		1B492FA71F65537800A2FD3F /* Quit MetaZ.scpt */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Quit MetaZ.scpt"; path = "AppleScript/Quit MetaZ.scpt"; sourceTree = "<group>"; };
-		1B4C1F3C1655490D00011621 /* MZHTTPRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MZHTTPRequest.h; sourceTree = "<group>"; };
-		1B4C1F3D1655490D00011621 /* MZHTTPRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MZHTTPRequest.m; sourceTree = "<group>"; };
 		1B4CFF8F161CDF0100B12009 /* AEVTBuilder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AEVTBuilder.h; sourceTree = "<group>"; };
 		1B4CFF90161CDF0100B12009 /* AEVTBuilder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AEVTBuilder.m; sourceTree = "<group>"; };
 		1B521CEA1F65558600979D60 /* document_types.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = document_types.bash; path = Scripts/document_types.bash; sourceTree = "<group>"; };
 		1B521CEB1F65558600979D60 /* make_diskimage.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = make_diskimage.bash; path = Scripts/make_diskimage.bash; sourceTree = "<group>"; };
 		1B521CEC1F65558600979D60 /* plist.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = plist.bash; path = Scripts/plist.bash; sourceTree = "<group>"; };
 		1B521CED1F65558600979D60 /* sparkle_sign.bash */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = sparkle_sign.bash; path = Scripts/sparkle_sign.bash; sourceTree = "<group>"; };
-		1B523B4913F4B2B500C20B7D /* ASIAuthenticationDialog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIAuthenticationDialog.h; path = "Externals/asi-http-request/Classes/ASIAuthenticationDialog.h"; sourceTree = "<group>"; };
-		1B523B4A13F4B2B500C20B7D /* ASIAuthenticationDialog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIAuthenticationDialog.m; path = "Externals/asi-http-request/Classes/ASIAuthenticationDialog.m"; sourceTree = "<group>"; };
-		1B523B4B13F4B2B500C20B7D /* ASICacheDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASICacheDelegate.h; path = "Externals/asi-http-request/Classes/ASICacheDelegate.h"; sourceTree = "<group>"; };
-		1B523B4C13F4B2B500C20B7D /* ASIDataCompressor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIDataCompressor.h; path = "Externals/asi-http-request/Classes/ASIDataCompressor.h"; sourceTree = "<group>"; };
-		1B523B4D13F4B2B500C20B7D /* ASIDataCompressor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIDataCompressor.m; path = "Externals/asi-http-request/Classes/ASIDataCompressor.m"; sourceTree = "<group>"; };
-		1B523B4E13F4B2B500C20B7D /* ASIDataDecompressor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIDataDecompressor.h; path = "Externals/asi-http-request/Classes/ASIDataDecompressor.h"; sourceTree = "<group>"; };
-		1B523B4F13F4B2B500C20B7D /* ASIDataDecompressor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIDataDecompressor.m; path = "Externals/asi-http-request/Classes/ASIDataDecompressor.m"; sourceTree = "<group>"; };
-		1B523B5013F4B2B500C20B7D /* ASIDownloadCache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIDownloadCache.h; path = "Externals/asi-http-request/Classes/ASIDownloadCache.h"; sourceTree = "<group>"; };
-		1B523B5113F4B2B500C20B7D /* ASIDownloadCache.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIDownloadCache.m; path = "Externals/asi-http-request/Classes/ASIDownloadCache.m"; sourceTree = "<group>"; };
-		1B523B5213F4B2B500C20B7D /* ASIFormDataRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIFormDataRequest.h; path = "Externals/asi-http-request/Classes/ASIFormDataRequest.h"; sourceTree = "<group>"; };
-		1B523B5313F4B2B500C20B7D /* ASIFormDataRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIFormDataRequest.m; path = "Externals/asi-http-request/Classes/ASIFormDataRequest.m"; sourceTree = "<group>"; };
-		1B523B5413F4B2B500C20B7D /* ASIHTTPRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIHTTPRequest.h; path = "Externals/asi-http-request/Classes/ASIHTTPRequest.h"; sourceTree = "<group>"; };
-		1B523B5513F4B2B500C20B7D /* ASIHTTPRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIHTTPRequest.m; path = "Externals/asi-http-request/Classes/ASIHTTPRequest.m"; sourceTree = "<group>"; };
-		1B523B5613F4B2B500C20B7D /* ASIHTTPRequestConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIHTTPRequestConfig.h; path = "Externals/asi-http-request/Classes/ASIHTTPRequestConfig.h"; sourceTree = "<group>"; };
-		1B523B5713F4B2B500C20B7D /* ASIHTTPRequestDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIHTTPRequestDelegate.h; path = "Externals/asi-http-request/Classes/ASIHTTPRequestDelegate.h"; sourceTree = "<group>"; };
-		1B523B5813F4B2B500C20B7D /* ASIInputStream.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIInputStream.h; path = "Externals/asi-http-request/Classes/ASIInputStream.h"; sourceTree = "<group>"; };
-		1B523B5913F4B2B500C20B7D /* ASIInputStream.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASIInputStream.m; path = "Externals/asi-http-request/Classes/ASIInputStream.m"; sourceTree = "<group>"; };
-		1B523B5A13F4B2B500C20B7D /* ASINetworkQueue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASINetworkQueue.h; path = "Externals/asi-http-request/Classes/ASINetworkQueue.h"; sourceTree = "<group>"; };
-		1B523B5B13F4B2B500C20B7D /* ASINetworkQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ASINetworkQueue.m; path = "Externals/asi-http-request/Classes/ASINetworkQueue.m"; sourceTree = "<group>"; };
-		1B523B5C13F4B2B500C20B7D /* ASIProgressDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ASIProgressDelegate.h; path = "Externals/asi-http-request/Classes/ASIProgressDelegate.h"; sourceTree = "<group>"; };
-		1B523B5E13F4B2B500C20B7D /* ASIWebPageRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIWebPageRequest.h; sourceTree = "<group>"; };
-		1B523B5F13F4B2B500C20B7D /* ASIWebPageRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIWebPageRequest.m; sourceTree = "<group>"; };
-		1B523B6113F4B2B500C20B7D /* ASICloudFilesCDNRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesCDNRequest.h; sourceTree = "<group>"; };
-		1B523B6213F4B2B500C20B7D /* ASICloudFilesCDNRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesCDNRequest.m; sourceTree = "<group>"; };
-		1B523B6313F4B2B500C20B7D /* ASICloudFilesContainer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesContainer.h; sourceTree = "<group>"; };
-		1B523B6413F4B2B500C20B7D /* ASICloudFilesContainer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesContainer.m; sourceTree = "<group>"; };
-		1B523B6513F4B2B500C20B7D /* ASICloudFilesContainerRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesContainerRequest.h; sourceTree = "<group>"; };
-		1B523B6613F4B2B500C20B7D /* ASICloudFilesContainerRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesContainerRequest.m; sourceTree = "<group>"; };
-		1B523B6713F4B2B500C20B7D /* ASICloudFilesContainerXMLParserDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesContainerXMLParserDelegate.h; sourceTree = "<group>"; };
-		1B523B6813F4B2B500C20B7D /* ASICloudFilesContainerXMLParserDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesContainerXMLParserDelegate.m; sourceTree = "<group>"; };
-		1B523B6913F4B2B500C20B7D /* ASICloudFilesObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesObject.h; sourceTree = "<group>"; };
-		1B523B6A13F4B2B500C20B7D /* ASICloudFilesObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesObject.m; sourceTree = "<group>"; };
-		1B523B6B13F4B2B500C20B7D /* ASICloudFilesObjectRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesObjectRequest.h; sourceTree = "<group>"; };
-		1B523B6C13F4B2B500C20B7D /* ASICloudFilesObjectRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesObjectRequest.m; sourceTree = "<group>"; };
-		1B523B6D13F4B2B500C20B7D /* ASICloudFilesRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASICloudFilesRequest.h; sourceTree = "<group>"; };
-		1B523B6E13F4B2B500C20B7D /* ASICloudFilesRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASICloudFilesRequest.m; sourceTree = "<group>"; };
-		1B523B7013F4B2B500C20B7D /* ASINSXMLParserCompat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASINSXMLParserCompat.h; sourceTree = "<group>"; };
-		1B523B7113F4B2B500C20B7D /* ASIS3Bucket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIS3Bucket.h; sourceTree = "<group>"; };
-		1B523B7213F4B2B500C20B7D /* ASIS3Bucket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIS3Bucket.m; sourceTree = "<group>"; };
-		1B523B7313F4B2B500C20B7D /* ASIS3BucketObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIS3BucketObject.h; sourceTree = "<group>"; };
-		1B523B7413F4B2B500C20B7D /* ASIS3BucketObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIS3BucketObject.m; sourceTree = "<group>"; };
-		1B523B7513F4B2B500C20B7D /* ASIS3BucketRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIS3BucketRequest.h; sourceTree = "<group>"; };
-		1B523B7613F4B2B500C20B7D /* ASIS3BucketRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIS3BucketRequest.m; sourceTree = "<group>"; };
-		1B523B7713F4B2B500C20B7D /* ASIS3ObjectRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIS3ObjectRequest.h; sourceTree = "<group>"; };
-		1B523B7813F4B2B500C20B7D /* ASIS3ObjectRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIS3ObjectRequest.m; sourceTree = "<group>"; };
-		1B523B7913F4B2B500C20B7D /* ASIS3Request.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIS3Request.h; sourceTree = "<group>"; };
-		1B523B7A13F4B2B500C20B7D /* ASIS3Request.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIS3Request.m; sourceTree = "<group>"; };
-		1B523B7B13F4B2B500C20B7D /* ASIS3ServiceRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASIS3ServiceRequest.h; sourceTree = "<group>"; };
-		1B523B7C13F4B2B500C20B7D /* ASIS3ServiceRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASIS3ServiceRequest.m; sourceTree = "<group>"; };
 		1B523B8813F4B39400C20B7D /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		1B523B9013F4B3BE00C20B7D /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
 		1B523B9613F4B3D900C20B7D /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
@@ -853,6 +790,22 @@
 		7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+NumericCompare.m"; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = App/Info.plist; sourceTree = "<group>"; };
 		8D1107320486CEB800E47090 /* MetaZ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MetaZ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C767929E0E309D717AAE1FFE /* MZUpdater.h */ = {
+			path = App/src/MZUpdater.h;
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = MZUpdater.h;
+			lastKnownFileType = sourcecode.c.h;
+			sourceTree = "<group>";
+		};
+		03271E3B4468CCB9DFF75061 /* MZUpdater.m */ = {
+			path = App/src/MZUpdater.m;
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = MZUpdater.m;
+			lastKnownFileType = sourcecode.c.objc;
+			sourceTree = "<group>";
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -985,8 +938,6 @@
 				1B6E43D610846BDA00DFE165 /* TagData.h */,
 				1B92BB1A10876FBA0057EFD7 /* PureMetaEdits.h */,
 				1B92BB1B10876FBA0057EFD7 /* PureMetaEdits.m */,
-				1B4C1F3C1655490D00011621 /* MZHTTPRequest.h */,
-				1B4C1F3D1655490D00011621 /* MZHTTPRequest.m */,
 				1B0330AB10B1010700B28E3A /* NSDate+UTC.h */,
 				1B0330AC10B1010700B28E3A /* NSDate+UTC.m */,
 				1BAD35FC118D4C470052DE3B /* NSFileManager+MZCreate.h */,
@@ -1250,26 +1201,6 @@
 		1B523B4813F4B24E00C20B7D /* asi-http-request */ = {
 			isa = PBXGroup;
 			children = (
-				1B523B4913F4B2B500C20B7D /* ASIAuthenticationDialog.h */,
-				1B523B4A13F4B2B500C20B7D /* ASIAuthenticationDialog.m */,
-				1B523B4B13F4B2B500C20B7D /* ASICacheDelegate.h */,
-				1B523B4C13F4B2B500C20B7D /* ASIDataCompressor.h */,
-				1B523B4D13F4B2B500C20B7D /* ASIDataCompressor.m */,
-				1B523B4E13F4B2B500C20B7D /* ASIDataDecompressor.h */,
-				1B523B4F13F4B2B500C20B7D /* ASIDataDecompressor.m */,
-				1B523B5013F4B2B500C20B7D /* ASIDownloadCache.h */,
-				1B523B5113F4B2B500C20B7D /* ASIDownloadCache.m */,
-				1B523B5213F4B2B500C20B7D /* ASIFormDataRequest.h */,
-				1B523B5313F4B2B500C20B7D /* ASIFormDataRequest.m */,
-				1B523B5413F4B2B500C20B7D /* ASIHTTPRequest.h */,
-				1B523B5513F4B2B500C20B7D /* ASIHTTPRequest.m */,
-				1B523B5613F4B2B500C20B7D /* ASIHTTPRequestConfig.h */,
-				1B523B5713F4B2B500C20B7D /* ASIHTTPRequestDelegate.h */,
-				1B523B5813F4B2B500C20B7D /* ASIInputStream.h */,
-				1B523B5913F4B2B500C20B7D /* ASIInputStream.m */,
-				1B523B5A13F4B2B500C20B7D /* ASINetworkQueue.h */,
-				1B523B5B13F4B2B500C20B7D /* ASINetworkQueue.m */,
-				1B523B5C13F4B2B500C20B7D /* ASIProgressDelegate.h */,
 				1B523B5D13F4B2B500C20B7D /* ASIWebPageRequest */,
 				1B523B6013F4B2B500C20B7D /* CloudFiles */,
 				1B523B6F13F4B2B500C20B7D /* S3 */,
@@ -1280,8 +1211,6 @@
 		1B523B5D13F4B2B500C20B7D /* ASIWebPageRequest */ = {
 			isa = PBXGroup;
 			children = (
-				1B523B5E13F4B2B500C20B7D /* ASIWebPageRequest.h */,
-				1B523B5F13F4B2B500C20B7D /* ASIWebPageRequest.m */,
 			);
 			name = ASIWebPageRequest;
 			path = "Externals/asi-http-request/Classes/ASIWebPageRequest";
@@ -1290,20 +1219,6 @@
 		1B523B6013F4B2B500C20B7D /* CloudFiles */ = {
 			isa = PBXGroup;
 			children = (
-				1B523B6113F4B2B500C20B7D /* ASICloudFilesCDNRequest.h */,
-				1B523B6213F4B2B500C20B7D /* ASICloudFilesCDNRequest.m */,
-				1B523B6313F4B2B500C20B7D /* ASICloudFilesContainer.h */,
-				1B523B6413F4B2B500C20B7D /* ASICloudFilesContainer.m */,
-				1B523B6513F4B2B500C20B7D /* ASICloudFilesContainerRequest.h */,
-				1B523B6613F4B2B500C20B7D /* ASICloudFilesContainerRequest.m */,
-				1B523B6713F4B2B500C20B7D /* ASICloudFilesContainerXMLParserDelegate.h */,
-				1B523B6813F4B2B500C20B7D /* ASICloudFilesContainerXMLParserDelegate.m */,
-				1B523B6913F4B2B500C20B7D /* ASICloudFilesObject.h */,
-				1B523B6A13F4B2B500C20B7D /* ASICloudFilesObject.m */,
-				1B523B6B13F4B2B500C20B7D /* ASICloudFilesObjectRequest.h */,
-				1B523B6C13F4B2B500C20B7D /* ASICloudFilesObjectRequest.m */,
-				1B523B6D13F4B2B500C20B7D /* ASICloudFilesRequest.h */,
-				1B523B6E13F4B2B500C20B7D /* ASICloudFilesRequest.m */,
 			);
 			name = CloudFiles;
 			path = "Externals/asi-http-request/Classes/CloudFiles";
@@ -1312,19 +1227,6 @@
 		1B523B6F13F4B2B500C20B7D /* S3 */ = {
 			isa = PBXGroup;
 			children = (
-				1B523B7013F4B2B500C20B7D /* ASINSXMLParserCompat.h */,
-				1B523B7113F4B2B500C20B7D /* ASIS3Bucket.h */,
-				1B523B7213F4B2B500C20B7D /* ASIS3Bucket.m */,
-				1B523B7313F4B2B500C20B7D /* ASIS3BucketObject.h */,
-				1B523B7413F4B2B500C20B7D /* ASIS3BucketObject.m */,
-				1B523B7513F4B2B500C20B7D /* ASIS3BucketRequest.h */,
-				1B523B7613F4B2B500C20B7D /* ASIS3BucketRequest.m */,
-				1B523B7713F4B2B500C20B7D /* ASIS3ObjectRequest.h */,
-				1B523B7813F4B2B500C20B7D /* ASIS3ObjectRequest.m */,
-				1B523B7913F4B2B500C20B7D /* ASIS3Request.h */,
-				1B523B7A13F4B2B500C20B7D /* ASIS3Request.m */,
-				1B523B7B13F4B2B500C20B7D /* ASIS3ServiceRequest.h */,
-				1B523B7C13F4B2B500C20B7D /* ASIS3ServiceRequest.m */,
 			);
 			name = S3;
 			path = "Externals/asi-http-request/Classes/S3";
@@ -1357,7 +1259,6 @@
 			isa = PBXGroup;
 			children = (
 				1B7FF3FC24048024001457CE /* Info.plist */,
-				1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */,
 				1B7FF3FD24048024001457CE /* resources */,
 				1B7FF3FF24048024001457CE /* src */,
 			);
@@ -1635,6 +1536,8 @@
 				1B449CEE10DCCAD500B9C751 /* External Sources */,
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
+				C767929E0E309D717AAE1FFE /* MZUpdater.h */,
+				03271E3B4468CCB9DFF75061 /* MZUpdater.m */,
 			);
 			name = MetaZ;
 			sourceTree = "<group>";
@@ -1750,14 +1653,6 @@
 				1B0F08A71F632A2D00032E83 /* GTMNSString+URLArguments.h in Headers */,
 				1B0604AD1199E24700589ACE /* MZSearchProviderPlugin.h in Headers */,
 				1BAC91BD13F060300022D625 /* NSString+MZAllInCharacterSet.h in Headers */,
-				1B523C1413FDCC9600C20B7D /* ASIHTTPRequest.h in Headers */,
-				1B523C4013FDCCC300C20B7D /* ASIDownloadCache.h in Headers */,
-				1B523C4513FDCCD000C20B7D /* ASIInputStream.h in Headers */,
-				1B523C4A13FDCCDA00C20B7D /* ASIDataDecompressor.h in Headers */,
-				1B523C4F13FDCD1A00C20B7D /* ASICacheDelegate.h in Headers */,
-				1B523C5013FDCD1A00C20B7D /* ASIHTTPRequestConfig.h in Headers */,
-				1B523C5113FDCD1A00C20B7D /* ASIHTTPRequestDelegate.h in Headers */,
-				1B523C5213FDCD1A00C20B7D /* ASIProgressDelegate.h in Headers */,
 				1B0696D7149BFB2D00B5FA90 /* NSString+MZQueryString.h in Headers */,
 				1BDEC5ED1620DE160051D656 /* AEVTBuilder.h in Headers */,
 				1BD55C5E16483F5E00F9C579 /* MZActionsPlugin.h in Headers */,
@@ -1766,7 +1661,6 @@
 				1B3185871841E167001EDE79 /* NSData+MZCleanUTF8.h in Headers */,
 				1B3185BE1841F5A1001EDE79 /* MZVersion.h in Headers */,
 				1BD55C661648466700F9C579 /* NSError+MZScriptError.h in Headers */,
-				1B4C1F4016554B0100011621 /* MZHTTPRequest.h in Headers */,
 				1B38FCDA1673F7E500C171F9 /* NSString+MimeTypePattern.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1918,7 +1812,6 @@
 				8D11072C0486CEB800E47090 /* Sources */,
 				8D11072E0486CEB800E47090 /* Frameworks */,
 				1B56A4BB17065FC300BDE79D /* Copy document types from plugins */,
-				1B76F8EE24169B9900CB8810 /* Sign AppleScript */,
 			);
 			buildRules = (
 			);
@@ -2198,32 +2091,6 @@
 			shellScript = "set -o errexit\nbash \"$SRCROOT/Scripts/sparkle_sign.bash\"\n";
 			showEnvVarsInLog = 0;
 		};
-		1B76F8EE24169B9900CB8810 /* Sign AppleScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/$(PLUGINS_FOLDER_PATH)/Add to iTunes.scptd",
-				"$(BUILT_PRODUCTS_DIR)/$(PLUGINS_FOLDER_PATH)/Quit MetaZ.scpt",
-				"$(BUILT_PRODUCTS_DIR)/$(PLUGINS_FOLDER_PATH)/Update iTunes.scptd",
-				"$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Return iTunes selected.scptd",
-				"$(BUILT_PRODUCTS_DIR)/$(PLUGINS_FOLDER_PATH)/Add to TV app.scptd",
-				"$(BUILT_PRODUCTS_DIR)/$(PLUGINS_FOLDER_PATH)/Update TV app.scptd",
-				"$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Return TV app selected.scptd",
-			);
-			name = "Sign AppleScript";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "set -o errexit\nbash \"$SRCROOT/Scripts/sign_applescript.bash\"\n";
-			showEnvVarsInLog = 0;
-		};
 		1BA9B57B2089550F00DDC17F /* carthage copy-frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2232,13 +2099,13 @@
 			inputPaths = (
 				"$(SRCROOT)/Carthage/Build/Mac/Sparkle.framework",
 			);
-			name = "carthage copy-frameworks";
+			name = "Embed Sparkle";
 			outputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Sparkle.framework",
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Sparkle.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "PATH=${PATH}:/usr/local/bin:/opt/local/bin\ncarthage copy-frameworks\n";
+			shellScript = "set -eu\nditto \"$SRCROOT/Carthage/Build/Mac/Sparkle.framework\" \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Sparkle.framework\"\n";
 		};
 		1BEA6D70106EA6D1004B1A7F /* Build Documentation */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2339,12 +2206,7 @@
 				1BAD3601118D4C470052DE3B /* NSFileManager+MZCreate.m in Sources */,
 				1B0604AE1199E24700589ACE /* MZSearchProviderPlugin.m in Sources */,
 				1BAC91BE13F060300022D625 /* NSString+MZAllInCharacterSet.m in Sources */,
-				1B523C1513FDCC9600C20B7D /* ASIHTTPRequest.m in Sources */,
 				1B27653A240B5F2900723C13 /* Data+Base64URL.swift in Sources */,
-				1B523C4113FDCCC300C20B7D /* ASIDownloadCache.m in Sources */,
-				1B523C4613FDCCD000C20B7D /* ASIInputStream.m in Sources */,
-				1B523C4B13FDCCDA00C20B7D /* ASIDataDecompressor.m in Sources */,
-				1B36E75E1406612F009F542A /* ASIDataCompressor.m in Sources */,
 				1B7FF3E224047DE5001457CE /* String-matches-mimetype-pattern.swift in Sources */,
 				1B0696D8149BFB2D00B5FA90 /* NSString+MZQueryString.m in Sources */,
 				1B3185BF1841F5A1001EDE79 /* MZVersion.m in Sources */,
@@ -2355,7 +2217,6 @@
 				1B7FF3DE24047DE4001457CE /* RemoteData.swift in Sources */,
 				1BD55C631648431D00F9C579 /* MZScriptActionsPlugin.m in Sources */,
 				1BD55C671648466700F9C579 /* NSError+MZScriptError.m in Sources */,
-				1B4C1F4116554B0600011621 /* MZHTTPRequest.m in Sources */,
 				1B09EB0C165843BF0017FED3 /* MZDataProviderPlugin.m in Sources */,
 				1B38FCDB1673F7E500C171F9 /* NSString+MimeTypePattern.m in Sources */,
 				7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */,
@@ -2441,6 +2302,7 @@
 				1B26BA8B164B687B00238517 /* MZComboBox.m in Sources */,
 				1B26BAC3164C3BA400238517 /* FilesArrayController.m in Sources */,
 				1B31C310165378CE00853E10 /* PicturesArrayController.m in Sources */,
+				912B697AB702D4286C5B4189 /* PBXBuildFile */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2645,7 +2507,6 @@
 				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Cocoa.framework/Headers/Cocoa.h";
@@ -2672,7 +2533,6 @@
 				COPY_PHASE_STRIP = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Cocoa.framework/Headers/Cocoa.h";
 				INFOPLIST_FILE = "Framework/Test-Info.plist";
@@ -2716,7 +2576,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
@@ -2746,7 +2605,6 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_ARC_EXCEPTIONS = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/OSXNotification/Info.plist;
@@ -2776,7 +2634,6 @@
 				CLANG_ENABLE_OBJC_ARC_EXCEPTIONS = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/OSXNotification/Info.plist;
@@ -2834,14 +2691,16 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = NO;
 				STRIP_SWIFT_SYMBOLS = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				USE_HEADERMAP = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = "Remote Debug";
 		};
@@ -2861,7 +2720,6 @@
 					"\"$(PROJECT_DIR)/Carthage/Build/Mac\"",
 				);
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = App/MetaZ_Prefix.pch;
@@ -2871,7 +2729,6 @@
 					Externals/AEVTBuilder,
 					"Externals/google-toolbox-for-mac/**",
 				);
-				IBC_OTHER_FLAGS = "--plugin /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Resources/ImageKitIBPlugin.ibplugin";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
@@ -2898,7 +2755,6 @@
 				DYLIB_CURRENT_VERSION = 1;
 				FRAMEWORK_VERSION = A;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = Framework/MetaZKit_Prefix.pch;
@@ -2925,7 +2781,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
 				PRODUCT_NAME = MetaZKit;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				SYMROOT = /Volumes/ibsoar/Documents/MetaZ;
 				USER_HEADER_SEARCH_PATHS = Framework/src;
 			};
@@ -2940,7 +2796,6 @@
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/**";
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
@@ -2975,7 +2830,6 @@
 				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Cocoa.framework/Headers/Cocoa.h";
@@ -3035,7 +2889,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
@@ -3063,7 +2916,6 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
@@ -3091,7 +2943,6 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/TheMovieDb/Info.plist;
@@ -3121,7 +2972,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
@@ -3150,7 +3000,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				HEADER_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/include";
 				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
@@ -3180,7 +3029,6 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = YES;
-				GCC_MODEL_TUNING = G5;
 				HEADER_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/include";
 				INFOPLIST_FILE = Plugins/TheTVDB/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
@@ -3217,7 +3065,6 @@
 				DYLIB_CURRENT_VERSION = 1;
 				FRAMEWORK_VERSION = A;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = Framework/MetaZKit_Prefix.pch;
@@ -3245,7 +3092,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
 				PRODUCT_NAME = MetaZKit;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				USER_HEADER_SEARCH_PATHS = Framework/src;
 			};
 			name = Debug;
@@ -3263,7 +3110,6 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				FRAMEWORK_VERSION = A;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = Framework/MetaZKit_Prefix.pch;
 				HEADER_SEARCH_PATHS = (
@@ -3288,7 +3134,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
 				PRODUCT_NAME = MetaZKit;
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				USER_HEADER_SEARCH_PATHS = Framework/src;
 				ZERO_LINK = NO;
 			};
@@ -3303,7 +3149,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
@@ -3332,7 +3177,6 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_ARC_EXCEPTIONS = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/AlertWindow/Info.plist;
@@ -3361,7 +3205,6 @@
 				CLANG_ENABLE_OBJC_ARC_EXCEPTIONS = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = YES;
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/AlertWindow/Info.plist;
@@ -3392,7 +3235,6 @@
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/**";
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
@@ -3425,7 +3267,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(TARGET_BUILD_DIR)/**";
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/AppKit.framework/Headers/AppKit.h";
 				INFOPLIST_FILE = Plugins/AtomicParsley/Info.plist;
@@ -3466,7 +3307,6 @@
 					"\"$(PROJECT_DIR)/Carthage/Build/Mac\"",
 				);
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = App/MetaZ_Prefix.pch;
@@ -3476,7 +3316,6 @@
 					Externals/AEVTBuilder,
 					"Externals/google-toolbox-for-mac/**",
 				);
-				IBC_OTHER_FLAGS = "--plugin /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Resources/ImageKitIBPlugin.ibplugin";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
@@ -3504,7 +3343,6 @@
 					"\"$(SRCROOT)/Externals\"",
 					"\"$(PROJECT_DIR)/Carthage/Build/Mac\"",
 				);
-				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = App/MetaZ_Prefix.pch;
 				HEADER_SEARCH_PATHS = (
@@ -3513,7 +3351,6 @@
 					Externals/AEVTBuilder,
 					"Externals/google-toolbox-for-mac/**",
 				);
-				IBC_OTHER_FLAGS = "--plugin /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Resources/ImageKitIBPlugin.ibplugin";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
 				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
@@ -3560,14 +3397,16 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = NO;
 				STRIP_SWIFT_SYMBOLS = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				USE_HEADERMAP = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = Debug;
 		};
@@ -3605,12 +3444,14 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = YES;
 				STRIP_SWIFT_SYMBOLS = YES;
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				USE_HEADERMAP = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = Release;
 		};

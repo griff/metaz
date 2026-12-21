@@ -65,7 +65,7 @@
                 <binding destination="-2" name="contentArray" keyPath="pluginController.loadedPlugins" id="66"/>
             </connections>
         </arrayController>
-        <customObject id="68" customClass="SUUpdater"/>
+        <customObject id="68" customClass="MZUpdater"/>
         <view id="75" userLabel="Plug-ins View">
             <rect key="frame" x="0.0" y="0.0" width="595" height="354"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

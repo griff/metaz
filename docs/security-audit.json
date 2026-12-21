@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-21T04:10:14.537205+00:00",
+  "scope": {
+    "RubyGems": {
+      "addressable": "2.10.0",
+      "faraday": "1.10.6",
+      "faraday-em_http": "1.0.0",
+      "faraday-em_synchrony": "1.0.1",
+      "faraday-excon": "1.1.0",
+      "faraday-httpclient": "1.0.1",
+      "faraday-multipart": "1.2.0",
+      "faraday-net_http": "1.0.2",
+      "faraday-net_http_persistent": "1.2.0",
+      "faraday-patron": "1.0.0",
+      "faraday-rack": "1.0.0",
+      "faraday-retry": "1.0.4",
+      "multipart-post": "2.4.1",
+      "octokit": "4.25.1",
+      "public_suffix": "5.1.1",
+      "ruby2_keywords": "0.0.5",
+      "sawyer": "0.9.3"
+    },
+    "Sparkle": "2.11.0"
+  },
+  "findings": [
+    {
+      "component": "Sparkle",
+      "version": "2.11.0",
+      "id": "GHSA-gcjm-h3jh-p2vc",
+      "severity": "MEDIUM",
+      "summary": "Package install updates perform no downgrade/product check: an attacker controlling feed content can replay an older, legitimately EdDSA-signed `.pkg` as a \"new\" update and have it installed",
+      "url": "https://github.com/sparkle-project/Sparkle/security/advisories/GHSA-gcjm-h3jh-p2vc",
+      "range": "All"
+    }
+  ],
+  "limitations": [
+    "Native media-tool binaries and vendored Objective-C sources require manual review.",
+    "Version matches do not establish exploitability; review SECURITY.md for reachability and mitigations."
+  ]
+}

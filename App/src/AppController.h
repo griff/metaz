@@ -7,7 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import <Sparkle/Sparkle.h>
+#import "MZUpdater.h"
 #import "MZMetaLoader.h"
 #import "FilesUndoController.h"
 #import "ResizeController.h"
@@ -47,7 +47,7 @@
     NSProgressIndicator* loadingIndicator;
     NSInteger loadings;
     NSArrayController* picturesController;
-    SUUpdater* updater;
+    MZUpdater* updater;
     BOOL usingiTunesTVStandard_;
     
     MZFileNameTextStorage* fileNameStorage;
@@ -69,7 +69,7 @@
 @property (nonatomic, strong) IBOutlet ChapterEditor* chapterEditor;
 @property (nonatomic, strong) IBOutlet NSProgressIndicator* loadingIndicator;
 @property (nonatomic, strong) IBOutlet NSArrayController* picturesController;
-@property (nonatomic, strong) IBOutlet SUUpdater* updater;
+@property (nonatomic, strong) IBOutlet MZUpdater* updater;
 @property (readonly) NSInteger remainingInShortDescription;
 @property (nonatomic, strong) IBOutlet NSTextField *tvShow;
 @property (nonatomic, strong) IBOutlet NSTextField *tvSeason;

@@ -2,12 +2,14 @@ name: "Build and deploy"
 on:
   push:
   pull_request:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-15
     steps:
     - name: Setup | Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
       with:
         submodules: recursive
         fetch-depth: '0'
@@ -17,22 +19,33 @@ jobs:
         ruby-version: '3.3'
     - name: Setup | Install
       run: |
-        carthage bootstrap
-        gem install xcpretty-travis-formatter
+        bash Scripts/bootstrap.bash
     - name: Build
       env:
-          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          METAZ_UPDATE_PUBLIC_KEY: ${{ secrets.METAZ_UPDATE_PUBLIC_KEY }}
+          METAZ_UPDATE_FEED_URL: ${{ secrets.METAZ_UPDATE_FEED_URL }}
           TVDB_API_KEY: ${{ secrets.TVDB_API_KEY }}
       run: |
-        xcodebuild -version
-        xcodebuild -target Package
+        ./build.sh --universal --dmg --skip-bootstrap
+        bash Scripts/package-release.bash
+    - name: Retain build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: MetaZ-universal
+        path: |
+          build/Release/MetaZ-*.zip
+          build/Release/MetaZ-*.dmg
+          build/Release/MetaZ-*.json
     - name: Tag release
-      if: "github.ref == 'refs/heads/develop'"
+      if: "github.ref == 'refs/heads/develop' && env.RELEASE_READY == 'true'"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         . Scripts/tag-beta.bash
 
     - name: Release | Setup
-      if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/develop'
+      if: env.RELEASE_READY == 'true' && (startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/develop')
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
@@ -50,8 +63,8 @@ jobs:
         mv Upload/MetaZ-*.json Upload/Sparkle.json
         rm Upload/*.dmg
     - name: Pre-Release
-      if: github.ref == 'refs/heads/develop'
-      uses: softprops/action-gh-release@v1
+      if: github.ref == 'refs/heads/develop' && env.RELEASE_READY == 'true'
+      uses: softprops/action-gh-release@v2
       with:
         body_path: build/Release/Release-notes.md
         token: ${{ secrets.SITE_TOKEN }}
@@ -60,8 +73,8 @@ jobs:
         name: ${{ env.RELEASE_NAME }}
         tag_name: v${{ env.VERSION }}
     - name: Release
-      if: startsWith(github.ref, 'refs/tags/')
-      uses: softprops/action-gh-release@v1
+      if: startsWith(github.ref, 'refs/tags/') && env.RELEASE_READY == 'true'
+      uses: softprops/action-gh-release@v2
       with:
         body_path: build/Release/Release-notes.md
         token: ${{ secrets.SITE_TOKEN }}

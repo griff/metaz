@@ -5,7 +5,7 @@ require 'open-uri'
 require 'fileutils'
 require 'date'
 
-if ENV['GITHUB_TOKEN'] != ''
+if ENV['GITHUB_TOKEN'] && !ENV['GITHUB_TOKEN'].empty?
   all_releases = URI.open('https://api.github.com/repos/griff/metaz/releases',
       "authorization" => "Bearer " + ENV['GITHUB_TOKEN']) do |f|
     JSON.parse(f.read, symbolize_names: true)

@@ -135,7 +135,7 @@ NSDictionary* findBinding(NSWindow* window) {
                                                options:NSKeyValueChangeOldKey
                                                context:nil];
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"SUFeedURL"];
-    updater.sendsSystemProfile = YES;
+    updater.sendsSystemProfile = NO;
 }
 
 -(void)dealloc {
