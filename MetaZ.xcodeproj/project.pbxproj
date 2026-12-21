@@ -287,6 +287,23 @@
 		7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */ = {isa = PBXBuildFile; fileRef = 7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */; };
 		8D11072D0486CEB800E47090 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 		8D11072F0486CEB800E47090 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */; };
+		6D0C1732E453CF2148234612 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = B647833C7E43F189E3D24D51 /* MZSubtitleFile.h */;
+			settings = {
+				ATTRIBUTES = (
+					Public,
+				);
+			};
+		};
+		D35A435769B9E943140AA120 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 407296A5211B1260828E9E41 /* MZSubtitleEditor.m */;
+		};
+		DF6A7E6716E5E9F0A957B152 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 99FEAC18081435037CD30673 /* MZSubtitleFile.m */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -853,6 +870,38 @@
 		7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+NumericCompare.m"; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = App/Info.plist; sourceTree = "<group>"; };
 		8D1107320486CEB800E47090 /* MetaZ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MetaZ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		99FEAC18081435037CD30673 /* MZSubtitleFile.m */ = {
+			path = App/src/MZSubtitleFile.m;
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = MZSubtitleFile.m;
+			lastKnownFileType = sourcecode.c.objc;
+			sourceTree = "<group>";
+		};
+		407296A5211B1260828E9E41 /* MZSubtitleEditor.m */ = {
+			path = App/src/MZSubtitleEditor.m;
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = MZSubtitleEditor.m;
+			lastKnownFileType = sourcecode.c.objc;
+			sourceTree = "<group>";
+		};
+		16B1AC3D52648B98561DF3F2 /* MZSubtitleEditor.h */ = {
+			path = App/src/MZSubtitleEditor.h;
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = MZSubtitleEditor.h;
+			lastKnownFileType = sourcecode.c.h;
+			sourceTree = "<group>";
+		};
+		B647833C7E43F189E3D24D51 /* MZSubtitleFile.h */ = {
+			path = App/src/MZSubtitleFile.h;
+			isa = PBXFileReference;
+			includeInIndex = 1;
+			name = MZSubtitleFile.h;
+			lastKnownFileType = sourcecode.c.h;
+			sourceTree = "<group>";
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1635,6 +1684,10 @@
 				1B449CEE10DCCAD500B9C751 /* External Sources */,
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
+				B647833C7E43F189E3D24D51 /* MZSubtitleFile.h */,
+				99FEAC18081435037CD30673 /* MZSubtitleFile.m */,
+				16B1AC3D52648B98561DF3F2 /* MZSubtitleEditor.h */,
+				407296A5211B1260828E9E41 /* MZSubtitleEditor.m */,
 			);
 			name = MetaZ;
 			sourceTree = "<group>";
@@ -1768,6 +1821,7 @@
 				1BD55C661648466700F9C579 /* NSError+MZScriptError.h in Headers */,
 				1B4C1F4016554B0100011621 /* MZHTTPRequest.h in Headers */,
 				1B38FCDA1673F7E500C171F9 /* NSString+MimeTypePattern.h in Headers */,
+				6D0C1732E453CF2148234612 /* PBXBuildFile */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2359,6 +2413,7 @@
 				1B09EB0C165843BF0017FED3 /* MZDataProviderPlugin.m in Sources */,
 				1B38FCDB1673F7E500C171F9 /* NSString+MimeTypePattern.m in Sources */,
 				7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */,
+				DF6A7E6716E5E9F0A957B152 /* PBXBuildFile */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2441,6 +2496,7 @@
 				1B26BA8B164B687B00238517 /* MZComboBox.m in Sources */,
 				1B26BAC3164C3BA400238517 /* FilesArrayController.m in Sources */,
 				1B31C310165378CE00853E10 /* PicturesArrayController.m in Sources */,
+				D35A435769B9E943140AA120 /* PBXBuildFile */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
