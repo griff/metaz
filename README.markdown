@@ -80,3 +80,81 @@ commits reviewed before merging that branch into master).
 
 We reserve the right to take away this permission, but in general we trust you
 to give it to you.
+
+
+## Fix forced subtitles
+
+
+1. Open the **Subtitles** tab.
+2. Select one video in MetaZ's file list. Its embedded subtitle tracks load
+   automatically, including when you switch between videos. **Use Selected File**
+   reloads the selection; **Open File…** still lets you inspect a file directly.
+3. Find the subtitle by its **Track Name**, language, and track number. Select its row and choose
+   **No forced samples**, **Some samples are forced**, or **All samples are forced**
+   below the table. The **Forced** checkbox switches between all and none.
+4. Use **Write** to save the selected file, or **Save Copy…** to export a separate file.
+
+For a separate full-subtitle/forced-narrative pair (the Subler workflow):
+
+1. Select the **regular** track, for example **track 5 — English [CC]**.
+2. In **Forced companion**, choose **track 4 — English forced narrative**.
+3. Click **Configure Pair**. This copies the regular track's language code and
+   extended language tag to its companion, marks every companion sample forced,
+   clears all-samples-forced on the regular track, puts editable subtitle tracks
+   in one nonzero alternate group separate from audio/video, and enables only
+   the selected regular subtitle track. Any audio track that already defaults to
+   this regular subtitle now points to its forced companion.
+4. If an audio track needs an explicit default, open **Audio defaults**, choose
+   the audio track, then select the **forced companion**. This is useful when
+   the spoken and subtitle language tags differ. Choose **None** to remove an
+   existing audio default and let the player select by language.
+5. When the status says **Pair valid**, use **Write** or **Save Copy…**.
+
+The selector reads existing `forc` references. Choose **None** to remove a link.
+It never guesses a companion from its name or language. **Language** accepts a
+three-letter code such as `eng`; **Language tag** accepts an optional extended
+tag such as `en-US`; **Group** and **Enabled** expose the track-header settings.
+You can edit these manually instead of using **Configure Pair**.
+
+Saving is blocked for self-links, missing or unsupported companions, multiple
+references, chains/cycles, mismatched languages/tags, incorrect forced roles,
+zero/mismatched subtitle groups, a subtitle group shared with audio/video/chapters,
+or a group without exactly one enabled regular track. The status explains what
+needs fixing. **Configure Pair** normalizes all editable subtitle groups and
+their enabled flags; it does not change other subtitle languages except that of
+the chosen companion. Unsupported tracks and unrelated references are preserved.
+
+The editor changes MP4 `tx3g` display flags and pairing metadata without re-encoding or moving media
+samples. **Write** and **Write All** include pending subtitle settings along with
+the file’s other metadata edits. **Save Copy…** applies only the subtitle
+settings to a new file and preserves the original.
+Existing destination files cannot be overwritten.
+When references or language tags enlarge or shrink the movie metadata, the saved
+copy replaces the old movie box with free space and appends the updated movie
+box. Sample offsets and media bytes remain intact; the file may grow and its
+metadata may move from the beginning to the end. Files ending in an open-ended
+media atom larger than 4 GiB require remuxing before metadata growth is possible.
+
+The table lists each embedded subtitle track's format and name (when present in
+track-name metadata or the media handler label). Files without a name show
+**Unnamed subtitle track**. Names are displayed as supplied by the file; the app
+does not infer forced status from a name such as “English (Forced).” The forced
+controls read the actual flags and remain accessible at narrow tab widths.
+Unsupported formats (including bitmap subtitles, closed captions, WebVTT, and
+TTML) remain visible. Selecting an unsupported track shows why its forced
+controls are disabled beneath the table.
+Only `tx3g` timed text is editable; unsupported tracks are preserved unchanged
+when saving a copy. The subtitle table excludes audio, video, and chapter tracks. If no editable
+subtitles are present, **Save Copy…** is disabled.
+
+Pending subtitle changes stay with their entry in the file list when you switch
+videos or add them to the write queue. For a video opened separately using
+**Open File…**, use **Save Copy…** before switching videos. Empty or multiple selections clear the table. Loading failures
+appear in the tab instead of leaving the previous video's subtitles visible.
+
+**Some samples are forced** uses individual `frcd` markers already present in
+the subtitle samples. **All samples are forced** sets both required display
+flags on the track. **No forced samples** clears both flags. All three choices
+preserve the sample data. Fragmented
+MP4s and movie metadata larger than 64 MiB are rejected explicitly. Player behavior
+also depends on language selection and subtitle-track associations.
