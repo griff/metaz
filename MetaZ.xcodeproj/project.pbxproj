@@ -287,6 +287,12 @@
 		7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */ = {isa = PBXBuildFile; fileRef = 7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */; };
 		8D11072D0486CEB800E47090 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 		8D11072F0486CEB800E47090 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */; };
+		5D0000012AF0000000000001 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0000022AF0000000000001 /* JSON.swift */; };
+		5D0000032AF0000000000001 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0000042AF0000000000001 /* Plugin.swift */; };
+		5D0000052AF0000000000001 /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0000062AF0000000000001 /* Search.swift */; };
+		5D0000072AF0000000000001 /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 5D0000082AF0000000000001 /* logo.png */; };
+		5D0000092AF0000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
+		5D00000A2AF0000000000001 /* TheSportsDB.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -423,6 +429,27 @@
 			remoteGlobalIDString = 1BEA6E71106EF2A0004B1A7F;
 			remoteInfo = AtomicParsleyPlugin;
 		};
+		5D00000C2AF0000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B2022F810B393CA00EE548A;
+			remoteInfo = "Plist Marcos";
+		};
+		5D00000D2AF0000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BA325C310545ACA00276F57;
+			remoteInfo = MetaZKit;
+		};
+		5D00000F2AF0000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5D00000E2AF0000000000001;
+			remoteInfo = TheSportsDB;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -449,6 +476,7 @@
 				1B80F1B624208527006D4D94 /* Update iTunes.scptd in Copy Plugins */,
 				1B7B1052240605820018DB18 /* TheMovieDb.mzsearchprovider in Copy Plugins */,
 				1B7FF3F724047F27001457CE /* TheTVDB.mzsearchprovider in Copy Plugins */,
+				5D00000A2AF0000000000001 /* TheSportsDB.mzsearchprovider in Copy Plugins */,
 				1B492FAB1F65537800A2FD3F /* Quit MetaZ.scpt in Copy Plugins */,
 				1B3185B81841EB18001EDE79 /* OSXNotification.mzactions in Copy Plugins */,
 				1BD562471648F43A00F9C579 /* AlertWindow.mzactions in Copy Plugins */,
@@ -853,6 +881,13 @@
 		7F4F84D618CD1F8000D002DA /* NSString+NumericCompare.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+NumericCompare.m"; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = App/Info.plist; sourceTree = "<group>"; };
 		8D1107320486CEB800E47090 /* MetaZ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MetaZ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D0000022AF0000000000001 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
+		5D0000042AF0000000000001 /* Plugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plugin.swift; sourceTree = "<group>"; };
+		5D0000062AF0000000000001 /* Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
+		5D0000102AF0000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5D0000112AF0000000000001 /* TheSportsDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheSportsDB.xcconfig; sourceTree = "<group>"; };
+		5D0000082AF0000000000001 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
+		5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheSportsDB.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -923,6 +958,14 @@
 				8D11072F0486CEB800E47090 /* Cocoa.framework in Frameworks */,
 				1B0DEDE010610412009D293F /* Quartz.framework in Frameworks */,
 				1BA9B57C2089578D00DDC17F /* Sparkle.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5D0000122AF0000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0000092AF0000000000001 /* MetaZKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1058,6 +1101,7 @@
 				1BD562071648F17C00F9C579 /* AlertWindow.mzactions */,
 				1B3185B21841E9D6001EDE79 /* OSXNotification.mzactions */,
 				1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */,
+				5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */,
 				1B7B1041240603930018DB18 /* TheMovieDb.mzsearchprovider */,
 			);
 			name = Products;
@@ -1581,6 +1625,7 @@
 			children = (
 				1B7B1043240604020018DB18 /* TheMovieDb */,
 				1B7FF3FB24048024001457CE /* TheTVDB */,
+				5D0000172AF0000000000001 /* TheSportsDB */,
 				1B492F901F654FC800A2FD3F /* AppleScript */,
 				1B31858B1841E7A8001EDE79 /* OSXNotification */,
 				1BD561F01648F06700F9C579 /* AlertWindow */,
@@ -1706,6 +1751,35 @@
 				1058C7A2FEA54F0111CA2CBB /* Other Frameworks */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5D0000172AF0000000000001 /* TheSportsDB */ = {
+			isa = PBXGroup;
+			children = (
+				5D0000112AF0000000000001 /* TheSportsDB.xcconfig */,
+				5D0000102AF0000000000001 /* Info.plist */,
+				5D0000152AF0000000000001 /* resources */,
+				5D0000162AF0000000000001 /* src */,
+			);
+			path = TheSportsDB;
+			sourceTree = "<group>";
+		};
+		5D0000152AF0000000000001 /* resources */ = {
+			isa = PBXGroup;
+			children = (
+				5D0000082AF0000000000001 /* logo.png */,
+			);
+			path = resources;
+			sourceTree = "<group>";
+		};
+		5D0000162AF0000000000001 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				5D0000022AF0000000000001 /* JSON.swift */,
+				5D0000042AF0000000000001 /* Plugin.swift */,
+				5D0000062AF0000000000001 /* Search.swift */,
+			);
+			path = src;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1925,6 +1999,7 @@
 			dependencies = (
 				1B7B1051240605780018DB18 /* PBXTargetDependency */,
 				1B7FF3F624047F16001457CE /* PBXTargetDependency */,
+				5D00001B2AF0000000000001 /* PBXTargetDependency */,
 				1B3185B71841EAF5001EDE79 /* PBXTargetDependency */,
 				1BA325CC10545BAE00276F57 /* PBXTargetDependency */,
 				1BEA6F2A106EF693004B1A7F /* PBXTargetDependency */,
@@ -1936,6 +2011,25 @@
 			productName = MetaZ;
 			productReference = 8D1107320486CEB800E47090 /* MetaZ.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5D00000E2AF0000000000001 /* TheSportsDB */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5D0000182AF0000000000001 /* Build configuration list for PBXNativeTarget "TheSportsDB" */;
+			buildPhases = (
+				5D0000132AF0000000000001 /* Resources */,
+				5D0000142AF0000000000001 /* Sources */,
+				5D0000122AF0000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5D0000192AF0000000000001 /* PBXTargetDependency */,
+				5D00001A2AF0000000000001 /* PBXTargetDependency */,
+			);
+			name = TheSportsDB;
+			productName = TheSportsDB;
+			productReference = 5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */;
+			productType = "com.apple.product-type.bundle";
 		};
 /* End PBXNativeTarget section */
 
@@ -1993,6 +2087,7 @@
 				1BD562061648F17C00F9C579 /* AlertWindowPlugin */,
 				1B3185A01841E9D6001EDE79 /* OSXNotificationPlugin */,
 				1B7FF3E324047EE3001457CE /* TheTVDB */,
+				5D00000E2AF0000000000001 /* TheSportsDB */,
 				1B7B1032240603930018DB18 /* TheMovieDb */,
 				1B76F8E32415C09F00CB8810 /* Package */,
 			);
@@ -2100,6 +2195,14 @@
 				1B8CB5E414AA31C500F859F7 /* modified.tiff in Resources */,
 				1B35446915B1D96B0033DD74 /* MetaZ.sdef in Resources */,
 				1B31C37E16538DC300853E10 /* SearchView.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5D0000132AF0000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0000072AF0000000000001 /* logo.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2444,6 +2547,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5D0000142AF0000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0000012AF0000000000001 /* JSON.swift in Sources */,
+				5D0000032AF0000000000001 /* Plugin.swift in Sources */,
+				5D0000052AF0000000000001 /* Search.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -2541,6 +2654,21 @@
 			isa = PBXTargetDependency;
 			target = 1BEA6E71106EF2A0004B1A7F /* AtomicParsley */;
 			targetProxy = 1BEA6F29106EF693004B1A7F /* PBXContainerItemProxy */;
+		};
+		5D0000192AF0000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B2022F810B393CA00EE548A /* Plist Marcos */;
+			targetProxy = 5D00000C2AF0000000000001 /* PBXContainerItemProxy */;
+		};
+		5D00001A2AF0000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
+			targetProxy = 5D00000D2AF0000000000001 /* PBXContainerItemProxy */;
+		};
+		5D00001B2AF0000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5D00000E2AF0000000000001 /* TheSportsDB */;
+			targetProxy = 5D00000F2AF0000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3614,6 +3742,89 @@
 			};
 			name = Release;
 		};
+		5D00001C2AF0000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5D0000112AF0000000000001 /* TheSportsDB.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INFOPLIST_FILE = Plugins/TheSportsDB/Info.plist;
+				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
+				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
+				INFOPLIST_PREPROCESS = YES;
+				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
+				OTHER_LDFLAGS = (
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				USER_HEADER_SEARCH_PATHS = "Plugins/TheSportsDB/**";
+				WRAPPER_EXTENSION = mzsearchprovider;
+			};
+			name = Debug;
+		};
+		5D00001D2AF0000000000001 /* Remote Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5D0000112AF0000000000001 /* TheSportsDB.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INFOPLIST_FILE = Plugins/TheSportsDB/Info.plist;
+				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
+				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
+				INFOPLIST_PREPROCESS = YES;
+				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
+				OTHER_LDFLAGS = (
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				USER_HEADER_SEARCH_PATHS = "Plugins/TheSportsDB/**";
+				WRAPPER_EXTENSION = mzsearchprovider;
+			};
+			name = "Remote Debug";
+		};
+		5D00001E2AF0000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5D0000112AF0000000000001 /* TheSportsDB.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = YES;
+				GCC_MODEL_TUNING = G5;
+				INFOPLIST_FILE = Plugins/TheSportsDB/Info.plist;
+				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
+				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
+				INFOPLIST_PREPROCESS = YES;
+				INSTALL_PATH = "$(HOME)/Library/Application Support/MetaZ/Plugins";
+				OTHER_LDFLAGS = (
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.metaz.plugin.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				USER_HEADER_SEARCH_PATHS = "Plugins/TheSportsDB/**";
+				WRAPPER_EXTENSION = mzsearchprovider;
+				ZERO_LINK = NO;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -3723,6 +3934,16 @@
 				C01FCF4F08A954540054247B /* Debug */,
 				1B44937E10C95B0A00B9C751 /* Remote Debug */,
 				C01FCF5008A954540054247B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5D0000182AF0000000000001 /* Build configuration list for PBXNativeTarget "TheSportsDB" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D00001C2AF0000000000001 /* Debug */,
+				5D00001D2AF0000000000001 /* Remote Debug */,
+				5D00001E2AF0000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -1,0 +1,15 @@
+// Build settings for the TheSportsDB plugin.
+//
+// A key is optional. Without one the plugin uses TheSportsDB's public free
+// key, which returns a single event per search and allows 30 requests per
+// minute. To use a premium key copy Secrets.xcconfig.example to
+// Secrets.xcconfig (which is gitignored) and put your key in it.
+//
+// Note that the key is still compiled into the built app's Info.plist, so it
+// cannot be kept secret from people who have the app. Only the repository is
+// kept clean.
+
+// If SPORTSDB_API_KEY is set in the environment (as in CI) it is picked up
+// automatically; Secrets.xcconfig, when present, takes precedence.
+// Do not give SPORTSDB_API_KEY a default here: that would override the environment.
+#include? "Secrets.xcconfig"
