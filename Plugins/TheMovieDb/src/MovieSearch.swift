@@ -26,7 +26,7 @@ import MetaZKit
     // MARK: -
 
     func fetch(movies: String, year: Int? = nil) throws -> [Int64] {
-        guard let name = movies.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+        guard let name = movies.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(movies) }
         var url_s = "\(Plugin.BasePath)/search/movie?api_key=\(Plugin.API_KEY)&query=\(name)"
         if let y = year {

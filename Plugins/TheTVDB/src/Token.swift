@@ -61,12 +61,11 @@ class Token {
             guard let url = URL(string: "\(Search.basePath)/login") else { return nil }
             let headers = ["Content-Type": "application/json",
                            "Accept": "application/json"]
-            guard let data_o = try? URLSession.dataSync(url: url,
+            guard let data = try? URLSession.dataSync(url: url,
                                                         method: "POST",
                                                         body: key,
                                                         headers: headers)
                 else { return nil }
-            guard let data = data_o else { return nil }
             guard let response = try? JSONDecoder().decode(LoginResponseJSON.self, from: data)
                 else { return nil }
             return Token(response.data.token)
