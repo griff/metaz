@@ -2,7 +2,10 @@
 //
 // A key is optional. Without one the plugin uses TheSportsDB's public free
 // key, which returns a single event per search and allows 30 requests per
-// minute. To use a premium key copy Secrets.xcconfig.example to
+// minute. Users can enter their own key in the plugin's settings, which takes
+// precedence over the one set here.
+//
+// To build with a premium key as the default, copy Secrets.xcconfig.example to
 // Secrets.xcconfig (which is gitignored) and put your key in it.
 //
 // Note that the key is still compiled into the built app's Info.plist, so it

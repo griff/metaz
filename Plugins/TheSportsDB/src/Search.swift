@@ -16,12 +16,18 @@ import MetaZKit
     /// TheSportsDB's public key for free users. It returns one event per search.
     static let freeAPIKey = "123"
 
-    /// Premium API key injected into the plugin's Info.plist at build time (see
-    /// Plugins/TheSportsDB/TheSportsDB.xcconfig), or the free key without one.
+    /// User default holding the key entered in the plugin's settings.
+    static let apiKeyDefault = "TheSportsDBAPIKey"
+
+    /// The key entered in the plugin's settings, else the one injected into the
+    /// plugin's Info.plist at build time (see
+    /// Plugins/TheSportsDB/TheSportsDB.xcconfig), else the free key.
     static var apiKey : String {
-        let key = Bundle(for: Search.self).object(forInfoDictionaryKey: "TheSportsDBAPIKey") as? String
-        let trimmed = key?.normalize() ?? ""
-        return trimmed.isEmpty ? freeAPIKey : trimmed
+        let entered = UserDefaults.standard.string(forKey: apiKeyDefault)
+        let builtIn = Bundle(for: Search.self).object(forInfoDictionaryKey: "TheSportsDBAPIKey") as? String
+        return [entered, builtIn]
+            .compactMap { $0?.normalize() }
+            .first { !$0.isEmpty } ?? freeAPIKey
     }
 
     /// `.urlQueryAllowed` keeps the characters that separate query parameters,
@@ -81,7 +87,10 @@ import MetaZKit
     func fetch(events title: String, date: String? = nil) throws -> [EventJSON] {
         guard let name = title.addingPercentEncoding(withAllowedCharacters: Search.queryValueAllowed)
             else { throw SearchError.PercentEncoding(title) }
-        var url_s = "\(Search.basePath)/\(Search.apiKey)/searchevents.php?e=\(name)"
+        // The key can be anything the user typed
+        guard let key = Search.apiKey.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+            else { throw SearchError.PercentEncoding(title) }
+        var url_s = "\(Search.basePath)/\(key)/searchevents.php?e=\(name)"
         if let date = date {
             url_s += "&d=\(date)"
         }
