@@ -69,14 +69,6 @@
     [[self window] setFrame:frame display:YES animate:YES];
 }
 
-- (IBAction)addPlugin:(id)sender
-{
-}
-
-- (IBAction)removePlugin:(id)sender
-{
-}
-
 - (MZPluginController *)pluginController
 {
     return [MZPluginController sharedInstance];

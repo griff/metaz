@@ -71,14 +71,14 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" id="79">
-                    <rect key="frame" x="20" y="38" width="158" height="296"/>
+                    <rect key="frame" x="20" y="20" width="158" height="314"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" heightSizable="YES"/>
                     <clipView key="contentView" id="EL1-4g-HF4">
-                        <rect key="frame" x="1" y="0.0" width="156" height="295"/>
+                        <rect key="frame" x="1" y="0.0" width="156" height="313"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveColumns="NO" headerView="80" id="81">
-                                <rect key="frame" x="0.0" y="0.0" width="156" height="272"/>
+                                <rect key="frame" x="0.0" y="0.0" width="156" height="290"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <size key="intercellSpacing" width="3" height="2"/>
                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -103,13 +103,13 @@
                                             </binding>
                                         </connections>
                                     </tableColumn>
-                                    <tableColumn width="136" minWidth="40" maxWidth="1000" id="84">
+                                    <tableColumn editable="NO" width="136" minWidth="40" maxWidth="1000" id="84">
                                         <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Plug-in preferences">
                                             <font key="font" metaFont="smallSystem"/>
                                             <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                             <color key="backgroundColor" white="0.33333299" alpha="1" colorSpace="calibratedWhite"/>
                                         </tableHeaderCell>
-                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="85">
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" alignment="left" title="Text Cell" id="85">
                                             <font key="font" metaFont="system"/>
                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -119,6 +119,7 @@
                                             <binding destination="57" name="value" keyPath="arrangedObjects.label" id="167">
                                                 <dictionary key="options">
                                                     <bool key="NSAllowsEditingMultipleValuesSelection" value="NO"/>
+                                                    <bool key="NSConditionallySetsEditable" value="NO"/>
                                                 </dictionary>
                                             </binding>
                                         </connections>
@@ -141,19 +142,9 @@
                     </tableHeaderView>
                 </scrollView>
                 <customView id="77">
-                    <rect key="frame" x="186" y="38" width="389" height="296"/>
+                    <rect key="frame" x="186" y="20" width="389" height="314"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </customView>
-                <segmentedControl verticalHuggingPriority="750" id="226">
-                    <rect key="frame" x="20" y="8" width="25" height="23"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <segmentedCell key="cell" borderStyle="border" alignment="left" style="smallSquare" trackingMode="momentary" id="227">
-                        <font key="font" metaFont="system"/>
-                        <segments>
-                            <segment image="NSAddTemplate" width="23"/>
-                        </segments>
-                    </segmentedCell>
-                </segmentedControl>
             </subviews>
         </view>
         <view id="88" userLabel="General View">
@@ -522,7 +513,6 @@
         </arrayController>
     </objects>
     <resources>
-        <image name="NSAddTemplate" width="11" height="11"/>
         <image name="NSPreferencesGeneral" width="32" height="32"/>
     </resources>
 </document>
