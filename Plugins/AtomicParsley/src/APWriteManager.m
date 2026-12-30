@@ -116,6 +116,7 @@
     {
         controller = theController;
         pictureFile = file;
+        unreadOutput = [[NSMutableString alloc] init];
     }
     return self;
 }
@@ -139,24 +140,45 @@
     self.finished = YES;
 }
 
+// AtomicParsley ends each progress line with a carriage return:
+//  Progress: ==============> 26% ---------------------|
+// One read can hold part of a line or several lines.
+- (void)readProgress:(NSData *)data
+{
+    NSString* str = [[NSString alloc]
+            initWithData:data
+                encoding:NSISOLatin1StringEncoding];
+    [unreadOutput appendString:str];
+
+    NSArray* lines = [unreadOutput componentsSeparatedByCharactersInSet:
+        [NSCharacterSet newlineCharacterSet]];
+    [unreadOutput setString:[lines lastObject]];
+
+    int percent = 0;
+    for(NSString* line in [lines subarrayWithRange:NSMakeRange(0, [lines count]-1)])
+    {
+        NSScanner* scanner = [NSScanner scannerWithString:line];
+        int value = 0;
+        if([scanner scanString:@"Progress:" intoString:NULL] &&
+            [scanner scanUpToCharactersFromSet:[NSCharacterSet decimalDigitCharacterSet] intoString:NULL] &&
+            [scanner scanInt:&value] &&
+            [scanner scanString:@"%" intoString:NULL])
+        {
+            percent = value;
+        }
+    }
+    MZLoggerDebug(@"Got data: %d '%@'", percent, str);
+    if(percent > 0)
+        [controller notifyPercent:percent];
+}
+
 - (void)standardOutputGotData:(NSNotification *)note
 {
     if(self.finished)
         return;
     NSData* data = [[note userInfo]
             objectForKey:NSFileHandleNotificationDataItem];
-    NSString* str = [[NSString alloc]
-            initWithData:data
-                encoding:NSUTF8StringEncoding];
-    NSString* origStr = str;
-    str = [str stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    if([str hasPrefix:@"Started writing to temp file."])
-        str = [str substringFromIndex:29];
-    str = [str stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    int percent = [str intValue];
-    MZLoggerDebug(@"Got data: %d '%@'", percent, origStr);
-    if(percent > 0)
-        [controller notifyPercent:percent];
+    [self readProgress:data];
         
     if([task isRunning])
     {
