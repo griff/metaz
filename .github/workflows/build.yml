@@ -13,10 +13,6 @@ jobs:
       with:
         submodules: recursive
         fetch-depth: '0'
-    - name: Setup | Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.3'
     - name: Setup | Install
       run: |
         carthage bootstrap
