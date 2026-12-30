@@ -74,11 +74,11 @@
                     <rect key="frame" x="20" y="20" width="158" height="314"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" heightSizable="YES"/>
                     <clipView key="contentView" id="EL1-4g-HF4">
-                        <rect key="frame" x="1" y="0.0" width="156" height="313"/>
+                        <rect key="frame" x="1" y="1" width="156" height="312"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveColumns="NO" headerView="80" id="81">
-                                <rect key="frame" x="0.0" y="0.0" width="156" height="290"/>
+                            <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveColumns="NO" id="81">
+                                <rect key="frame" x="0.0" y="0.0" width="156" height="312"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <size key="intercellSpacing" width="3" height="2"/>
                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -136,10 +136,6 @@
                         <rect key="frame" x="142" y="17" width="15" height="262"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <tableHeaderView key="headerView" id="80">
-                        <rect key="frame" x="0.0" y="0.0" width="156" height="23"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </tableHeaderView>
                 </scrollView>
                 <customView id="77">
                     <rect key="frame" x="186" y="20" width="389" height="314"/>
