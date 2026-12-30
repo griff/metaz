@@ -36,8 +36,6 @@
 - (IBAction)clearAlerts:(id)sender;
 
 - (IBAction)selectTabFromTag:(id)sender;
-- (IBAction)addPlugin:(id)sender;
-- (IBAction)removePlugin:(id)sender;
 
 - (MZPluginController *)pluginController;
 - (NSArray *)toolbarSelectableItemIdentifiers:(NSToolbar *)toolbar;
