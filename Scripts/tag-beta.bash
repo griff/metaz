@@ -17,15 +17,5 @@ else
   echo "Build is a tag"
   VERSION=$(/usr/libexec/PlistBuddy -c "print :CFBundleShortVersionString" "build/Release/MetaZ.app/Contents/Info.plist")
   #export RELEASE_NAME="$(echo "$VERSION" | sed -e 's/.beta-/ Beta /')"
-  #export GIT_TAG="$TRAVIS_TAG"
   git fetch --tags
 fi
-#if [ -z "$SKIP" ]; then
-#    Scripts/release-notes.rb
-#    Scripts/release-notes.rb > build/Release/Release-notes.md
-#    bundle exec Scripts/github_release.rb \
-#        --secret "$GITHUB_TOKEN" \
-#        --repo-slug griff/metaz \
-#        --changelog-file build/Release/Release-notes.md \
-#        --tag $GIT_TAG
-#fi

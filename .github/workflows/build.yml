@@ -13,14 +13,9 @@ jobs:
       with:
         submodules: recursive
         fetch-depth: '0'
-    - name: Setup | Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.3'
     - name: Setup | Install
       run: |
         carthage bootstrap
-        gem install xcpretty-travis-formatter
     - name: Build
       env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
