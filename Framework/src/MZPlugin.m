@@ -113,6 +113,9 @@
     if(![self preferencesView])
     {
         NSString* nibName = [self preferencesNibName];
+        // NSNib throws an exception if the nib does not exist
+        if(![self.bundle pathForResource:nibName ofType:@"nib"])
+            return nil;
         nib = [[NSNib alloc] 
             initWithNibNamed:nibName 
                       bundle:self.bundle];

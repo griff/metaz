@@ -10,6 +10,8 @@
 #import <MetaZKit/MZLogger.h>
 #import <MetaZKit/MZVersion.h>
 #import <sys/stat.h>
+#import <fcntl.h>
+#import <unistd.h>
 
 int main(int argc, const char *argv[])
 {
@@ -23,15 +25,25 @@ int main(int argc, const char *argv[])
         NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
         if([paths count] > 0)
         {
-            NSString* path = [[[paths objectAtIndex:0] 
-                stringByAppendingPathComponent:@"Logs"] 
-                stringByAppendingPathComponent:@"MetaZ.log"];
+            NSString* directory = [[paths objectAtIndex:0] 
+                stringByAppendingPathComponent:@"Logs"];
+            NSString* path = [directory stringByAppendingPathComponent:@"MetaZ.log"];
 
             umask(022);
+            [[NSFileManager defaultManager] createDirectoryAtPath:directory
+                                      withIntermediateDirectories:YES
+                                                       attributes:nil
+                                                            error:NULL];
         
-            // Send stderr & stdout to our file
-            FILE* file = freopen([path fileSystemRepresentation], "a", stderr);
-            dup2(fileno(file), fileno(stdout));
+            // Send stderr & stdout to our file. If it can't be opened leave them as they are.
+            int file = open([path fileSystemRepresentation], O_WRONLY | O_CREAT | O_APPEND, 0644);
+            if(file >= 0)
+            {
+                dup2(file, STDERR_FILENO);
+                dup2(file, STDOUT_FILENO);
+                if(file > STDERR_FILENO)
+                    close(file);
+            }
         }
     }
 

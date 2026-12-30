@@ -8,16 +8,34 @@
 
 #import "PreferencesWindowController.h"
 
+static void* PluginSelectionContext = &PluginSelectionContext;
+
+@interface PreferencesWindowController ()
+
+- (void)updatePluginSettings;
+- (void)showPluginSettings:(NSView *)view;
+- (void)showNoPluginSettings;
+
+@end
+
 @implementation PreferencesWindowController
 @synthesize pluginsButton;
 @synthesize foldersButton;
 @synthesize generalView;
 @synthesize fileView;
 @synthesize pluginsView;
+@synthesize pluginsController;
+@synthesize pluginSettingsView;
 
 - (id)init
 {
     return [super initWithWindowNibName:@"PreferencesWindow"];
+}
+
+- (void)dealloc
+{
+    if(observingPlugins)
+        [pluginsController removeObserver:self forKeyPath:@"selectedObjects" context:PluginSelectionContext];
 }
 
 - (void)awakeFromNib
@@ -37,6 +55,104 @@
     NSSize size = [view frame].size;
     [[self window] setContentView:view];
     [[self window] setContentSize:size];
+
+    if(!observingPlugins)
+    {
+        observingPlugins = YES;
+        [pluginsController addObserver:self
+                            forKeyPath:@"selectedObjects"
+                               options:NSKeyValueObservingOptionInitial
+                               context:PluginSelectionContext];
+    }
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath
+                      ofObject:(id)object
+                        change:(NSDictionary *)change
+                       context:(void *)context
+{
+    if(context == PluginSelectionContext)
+        [self updatePluginSettings];
+    else
+        [super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
+}
+
+#pragma mark - Plug-in settings
+
+- (void)updatePluginSettings
+{
+    NSArray* selected = [pluginsController selectedObjects];
+    MZPlugin* plugin = [selected count] == 1 ? [selected objectAtIndex:0] : nil;
+    // The selection is also reported as changed when the list is reloaded
+    if(plugin && plugin == displayedPlugin)
+        return;
+
+    // Finish any edit in the old settings so that it is saved
+    NSResponder* responder = [[self window] firstResponder];
+    if([responder isKindOfClass:[NSView class]] && [(NSView *)responder isDescendantOf:pluginSettingsView])
+        [[self window] makeFirstResponder:nil];
+
+    [pluginSettingsView setSubviews:[NSArray array]];
+    displayedPlugin = plugin;
+    if(!plugin)
+        return;
+
+    NSView* view = [plugin loadPreferencesView];
+    if(view)
+        [self showPluginSettings:view];
+    else
+        [self showNoPluginSettings];
+}
+
+- (void)showPluginSettings:(NSView *)view
+{
+    NSScrollView* scroll = [[NSScrollView alloc] initWithFrame:[pluginSettingsView bounds]];
+    [scroll setAutoresizingMask:NSViewWidthSizable|NSViewHeightSizable];
+    [scroll setDrawsBackground:NO];
+    [scroll setAutohidesScrollers:YES];
+    [scroll setHasVerticalScroller:YES];
+    [scroll setHasHorizontalScroller:YES];
+
+    // Views made in code can use Auto Layout and have no frame of their own.
+    // Fill the pane, and scroll when the settings need more room than that.
+    [view setTranslatesAutoresizingMaskIntoConstraints:YES];
+    NSSize available = [scroll contentSize];
+    NSSize fitting = [view fittingSize];
+    NSSize size = [view frame].size;
+    size.width = MAX(size.width, fitting.width);
+    size.height = MAX(size.height, fitting.height);
+    NSUInteger mask = NSViewNotSizable;
+    if(size.width <= available.width)
+    {
+        size.width = available.width;
+        mask |= NSViewWidthSizable;
+    }
+    if(size.height <= available.height)
+    {
+        size.height = available.height;
+        mask |= NSViewHeightSizable;
+    }
+    [view setFrame:NSMakeRect(0, 0, size.width, size.height)];
+    [view setAutoresizingMask:mask];
+
+    [pluginSettingsView addSubview:scroll];
+    [scroll setDocumentView:view];
+    [scroll tile];
+    // Start at the top, which is the far end in views that are not flipped
+    [view scrollPoint:NSMakePoint(0, [view isFlipped] ? 0 : size.height)];
+}
+
+- (void)showNoPluginSettings
+{
+    NSTextField* label = [NSTextField labelWithString:
+        NSLocalizedString(@"This plug-in has no settings.", @"Plug-in settings placeholder")];
+    [label setTextColor:[NSColor secondaryLabelColor]];
+    [label setAlignment:NSTextAlignmentCenter];
+    NSRect bounds = [pluginSettingsView bounds];
+    CGFloat height = [label frame].size.height;
+    [label setFrame:NSMakeRect(0, floor((bounds.size.height-height)/2), bounds.size.width, height)];
+    [label setAutoresizingMask:NSViewWidthSizable|NSViewMinYMargin|NSViewMaxYMargin];
+    [pluginSettingsView addSubview:label];
 }
 
 - (IBAction)clearGenres:(id)sender

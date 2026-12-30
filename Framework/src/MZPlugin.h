@@ -131,8 +131,11 @@
  @discussion If your plug-in supports configurable preferences, you can
     override this method to return the view used to display those preferences.
     When your plug-in is selected in the MetaZ preferences window, your custom
-    view replaces the list of plug-ins and frameworks normally displayed for
-    plug-ins.
+    view is shown next to the list of plug-ins. It is stretched to fill the
+    space there, and scrolls if it is larger. Return nil for no settings.
+
+    The view can come from a nib or be created in code by overriding
+    loadPreferencesView, in both Objective-C and Swift plug-ins.
  */
 - (NSView *)preferencesView;
 
