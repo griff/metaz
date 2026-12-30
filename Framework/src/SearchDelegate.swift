@@ -52,7 +52,8 @@ public class DefaultSearchDelegate : SearchProviderDelegate {
         if let loc_error = error as? LocalizedError {
             print("Unexpected error: \(loc_error) \(loc_error.errorDescription ?? loc_error.localizedDescription).")
         } else {
-            print("Unexpected error: \(error) \(error.localizedDescription).")
+            // The error itself can contain the URL with the API key
+            print("Unexpected error: \(error.localizedDescription)")
         }
     }
 
