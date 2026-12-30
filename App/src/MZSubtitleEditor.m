@@ -164,7 +164,11 @@ static void *MZSubtitleSelectionContext=&MZSubtitleSelectionContext;
 }
 - (void)updateSelectedTrack {
     MZSubtitleTrack *track=[self selectedTrack];
-     _settingsError=nil;
+    if(_settingsError) {
+        // The invalid text is about to be replaced, so it must not block writing.
+        _settingsError=nil;
+        [self recordEdits];
+    }
     _forcedMode.enabled=track.editable;
     [_forcedMode selectItemAtIndex:track.forcedMode];
     [self updateAudioDefaults];

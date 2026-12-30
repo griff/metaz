@@ -35,6 +35,9 @@
             self.error=error;
             return;
         }
+        // An earlier write that couldn't be moved into place leaves its output behind.
+        // The original is still here, so it can be made again.
+        [[NSFileManager defaultManager] removeItemAtURL:_outputURL error:NULL];
         // AtomicParsley can legitimately produce no file when no tags changed.
         BOOL hasMetadataOutput=[[NSFileManager defaultManager] fileExistsAtPath:_metadataURL.path];
         NSURL *input=(_expectsOutput || hasMetadataOutput) ? _metadataURL : _sourceURL;

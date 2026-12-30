@@ -164,4 +164,22 @@ static NSData *fixture(NSString *format) {
     XCTAssertTrue(releasedEditor==nil,@"ARC releases the editor after pending loads and autoreleases finish");
 }
 
+- (void)testReplacedInvalidGroupDoesNotBlockWriting {
+    SubtitleTestSelection *text=[[SubtitleTestSelection alloc] init];
+    text.loadedFileName=source.path;
+    [fixture(@"tx3g") writeToURL:source atomically:YES];
+    SubtitleTestFiles *files=[[SubtitleTestFiles alloc] init]; files.selectedObjects=@[text];
+    NSTabView *tabs=[[NSTabView alloc] initWithFrame:NSMakeRect(0,0,1000,500)];
+    MZSubtitleEditor *editor=[[MZSubtitleEditor alloc] initWithTabView:tabs filesController:(FilesArrayController *)files];
+    NSTableView *table=[editor valueForKey:@"table"];
+    [self waitFor:^BOOL{ return table.numberOfRows==2; }];
+    NSTextField *group=[editor valueForKey:@"group"];
+    group.stringValue=@"32768";
+    [editor controlTextDidEndEditing:[NSNotification notificationWithName:NSControlTextDidEndEditingNotification object:group]];
+    XCTAssertNotNil(text.subtitleEdits[@"inputError"],@"invalid text blocks writing");
+    // Selecting another subtitle replaces the text with a valid group.
+    [table selectRowIndexes:[NSIndexSet indexSetWithIndex:1] byExtendingSelection:NO];
+    XCTAssertNil(text.subtitleEdits[@"inputError"]);
+}
+
 @end

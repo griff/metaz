@@ -35,7 +35,7 @@
     NSArrayController *files=[[NSArrayController alloc] init];
     NSTabView *tabs=[[NSTabView alloc] initWithFrame:NSMakeRect(0,0,600,500)];
     MZSubtitleEditor *editor=[[MZSubtitleEditor alloc] initWithTabView:tabs filesController:(id)files];
-    for(NSString *name in @[@"subtitles.mp4",@"tagged.mp4"]) {
+    for(NSString *name in @[@"subtitles.mp4",@"tagged.mp4",@"retried.mp4"]) {
         NSString *path=[dir stringByAppendingPathComponent:name];
         XCTAssertTrue([manager copyItemAtPath:input toPath:path error:&error],@"%@",error);
         MetaLoaded *loaded=[MetaLoaded metaWithOwner:provider filename:path dictionary:@{MZFileNameTagIdent:name}];
@@ -57,6 +57,8 @@
         XCTAssertTrue(entry.changed && entry.subtitleEdits.count,@"Configure Pair stages changes on the file-list entry");
         MetaEdits *decoded=[NSKeyedUnarchiver unarchiveObjectWithData:[NSKeyedArchiver archivedDataWithRootObject:entry]];
         XCTAssertTrue([decoded.subtitleEdits isEqual:entry.subtitleEdits],@"pending track IDs and settings survive a queue archive");
+        if([name isEqual:@"retried.mp4"]) // Left behind when an earlier write couldn't be moved into place.
+            XCTAssertTrue([manager copyItemAtPath:input toPath:entry.savedTempFileName error:&error],@"%@",error);
         [queue addQueueItems:@[entry]];
         [files removeObject:entry];
         [queue start];
