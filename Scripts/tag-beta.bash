@@ -17,6 +17,5 @@ else
   echo "Build is a tag"
   VERSION=$(/usr/libexec/PlistBuddy -c "print :CFBundleShortVersionString" "build/Release/MetaZ.app/Contents/Info.plist")
   #export RELEASE_NAME="$(echo "$VERSION" | sed -e 's/.beta-/ Beta /')"
-  #export GIT_TAG="$TRAVIS_TAG"
   git fetch --tags
 fi

@@ -1,4 +1,4 @@
-# Introduction [![Build Status](https://travis-ci.org/griff/metaz.svg?branch=develop)](https://travis-ci.org/griff/metaz)
+# Introduction [![Build Status](https://github.com/griff/metaz/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/griff/metaz/actions/workflows/build.yml)
 
 MetaZ is an mp4 meta-data editor for macOS.  
 It started its life when another great meta-data editor MetaX stopped getting
