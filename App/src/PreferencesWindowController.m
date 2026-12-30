@@ -58,6 +58,12 @@ static void* PluginSelectionContext = &PluginSelectionContext;
 
     if(!observingPlugins)
     {
+        NSSortDescriptor* byLabel = [NSSortDescriptor sortDescriptorWithKey:@"label"
+                                                                  ascending:YES
+                                                                   selector:@selector(localizedStandardCompare:)];
+        [pluginsController setSortDescriptors:[NSArray arrayWithObject:byLabel]];
+        [pluginsController setSelectionIndex:0];
+
         observingPlugins = YES;
         [pluginsController addObserver:self
                             forKeyPath:@"selectedObjects"
