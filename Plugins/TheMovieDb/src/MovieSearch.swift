@@ -65,7 +65,7 @@ import MetaZKit
                 values[MZTitleTagIdent] = info.title
                 values.setNormalized(value: info.imdb_id, forKey: MZIMDBTagIdent)
                 values.setNormalized(value: info.tagline, forKey: MZShortDescriptionTagIdent)
-                values.setNormalized(value: info.overview, forKey: MZLongDescriptionTagIdent)
+                values.setNormalized(value: fixQuotes(info.overview), forKey: MZLongDescriptionTagIdent)
                 let genres = info.genres.map { $0.name }.join()
                 values.setNormalized(value: genres, forKey: MZGenreTagIdent)
 

@@ -139,3 +139,9 @@ class MovieDetailsJSON : Codable {
     let credits : CreditsJSON?
     let images : ImagesJSON?
 }
+
+/// Some descriptions on TheMovieDb have every quotation mark doubled,
+/// like ""this"".
+func fixQuotes(_ text: String?) -> String? {
+    return text?.replacingOccurrences(of: "\"{2,}", with: "\"", options: .regularExpression)
+}

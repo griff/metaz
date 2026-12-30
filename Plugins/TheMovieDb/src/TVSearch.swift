@@ -74,8 +74,8 @@ import MetaZKit
             result[MZTVEpisodeTagIdent] = episode.episode_number
             result.setNormalized(value: episode.name, forKey: MZTitleTagIdent)
             //result[MZIMDBTagIdent] = episode.imdbId
-            result.setNormalized(value: episode.overview, forKey: MZShortDescriptionTagIdent)
-            result.setNormalized(value: episode.overview, forKey: MZLongDescriptionTagIdent)
+            result.setNormalized(value: fixQuotes(episode.overview), forKey: MZShortDescriptionTagIdent)
+            result.setNormalized(value: fixQuotes(episode.overview), forKey: MZLongDescriptionTagIdent)
 
             let director = episode.crew.filter { $0.department == "Directing" }.map{ $0.name }.join()
             result.setNormalized(value: director, forKey: MZDirectorTagIdent)
@@ -128,8 +128,8 @@ import MetaZKit
                 //values[MZIMDBTagIdent] = info.imdbId
                 let networks = info.networks.map { $0.name }.join()
                 values.setNormalized(value: networks, forKey: MZTVNetworkTagIdent)
-                values.setNormalized(value: info.overview, forKey: MZShortDescriptionTagIdent)
-                values.setNormalized(value: info.overview, forKey: MZLongDescriptionTagIdent)
+                values.setNormalized(value: fixQuotes(info.overview), forKey: MZShortDescriptionTagIdent)
+                values.setNormalized(value: fixQuotes(info.overview), forKey: MZLongDescriptionTagIdent)
                 let genres = info.genres.map { $0.name }.join()
                 values.setNormalized(value: genres, forKey: MZGenreTagIdent)
 
