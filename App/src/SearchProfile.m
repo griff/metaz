@@ -36,7 +36,7 @@
 {
     return [self profileWithIdentifier:@"tvShow" mainTag:MZTitleTagIdent
         tag:[NSArray arrayWithObjects:
-            MZTitleTagIdent, MZVideoTypeTagIdent, MZTVShowTagIdent, 
+            MZTitleTagIdent, MZVideoTypeTagIdent, MZDateTagIdent, MZTVShowTagIdent,
             MZTVSeasonTagIdent, MZTVEpisodeTagIdent, MZChaptersTagIdent, nil]];
 }
 

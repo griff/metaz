@@ -597,7 +597,7 @@ CA
                                                         </binding>
                                                     </connections>
                                                 </textField>
-                                                <textField verticalHuggingPriority="750" id="567" userLabel="Artist" customClass="MZTextField">
+                                                <textField verticalHuggingPriority="750" id="567" userLabel="Artist" customClass="MZTextField" toolTip="With Use iTunes Standard for TV enabled, changing Show or Season fills this field automatically. You can also edit it directly.">
                                                     <rect key="frame" x="222" y="446" width="228" height="37"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                     <textFieldCell key="cell" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" placeholderString="Artist (Show)" drawsBackground="YES" id="568">
@@ -612,12 +612,6 @@ CA
                                                                 <string key="NSNoSelectionPlaceholder">Artist (Show)</string>
                                                                 <string key="NSNotApplicablePlaceholder">Not Applicable</string>
                                                                 <integer key="NSRaisesForNotApplicableKeys" value="0"/>
-                                                            </dictionary>
-                                                        </binding>
-                                                        <binding destination="1294" name="editable" keyPath="usingiTunesTVStandard" id="bV6-4t-9n4">
-                                                            <dictionary key="options">
-                                                                <integer key="NSNullPlaceholder" value="0"/>
-                                                                <string key="NSValueTransformerName">NSNegateBoolean</string>
                                                             </dictionary>
                                                         </binding>
                                                     </connections>
@@ -958,7 +952,7 @@ CA
                                                         <outlet property="dataSource" destination="1504" id="1505"/>
                                                     </connections>
                                                 </comboBox>
-                                                <textField verticalHuggingPriority="750" id="588" userLabel="Album" customClass="MZTextField">
+                                                <textField verticalHuggingPriority="750" id="588" userLabel="Album" customClass="MZTextField" toolTip="With Use iTunes Standard for TV enabled, changing Show or Season fills this field automatically. You can also edit it directly.">
                                                     <rect key="frame" x="222" y="325" width="228" height="22"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" placeholderString="Album" drawsBackground="YES" id="589">
@@ -975,15 +969,9 @@ CA
                                                                 <integer key="NSRaisesForNotApplicableKeys" value="0"/>
                                                             </dictionary>
                                                         </binding>
-                                                        <binding destination="1294" name="editable" keyPath="usingiTunesTVStandard" id="RCg-yh-ity">
-                                                            <dictionary key="options">
-                                                                <integer key="NSNullPlaceholder" value="0"/>
-                                                                <string key="NSValueTransformerName">NSNegateBoolean</string>
-                                                            </dictionary>
-                                                        </binding>
                                                     </connections>
                                                 </textField>
-                                                <textField verticalHuggingPriority="750" id="590" userLabel="Album Artist" customClass="MZTextField">
+                                                <textField verticalHuggingPriority="750" id="590" userLabel="Album Artist" customClass="MZTextField" toolTip="With Use iTunes Standard for TV enabled, changing Show or Season fills this field automatically. You can also edit it directly.">
                                                     <rect key="frame" x="222" y="293" width="228" height="22"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" placeholderString="Album Artist" drawsBackground="YES" id="591">
@@ -998,12 +986,6 @@ CA
                                                                 <string key="NSNoSelectionPlaceholder">Album Artist</string>
                                                                 <string key="NSNotApplicablePlaceholder">Not Applicable</string>
                                                                 <integer key="NSRaisesForNotApplicableKeys" value="0"/>
-                                                            </dictionary>
-                                                        </binding>
-                                                        <binding destination="1294" name="editable" keyPath="usingiTunesTVStandard" id="oJY-fv-RkH">
-                                                            <dictionary key="options">
-                                                                <integer key="NSNullPlaceholder" value="0"/>
-                                                                <string key="NSValueTransformerName">NSNegateBoolean</string>
                                                             </dictionary>
                                                         </binding>
                                                     </connections>

@@ -26,6 +26,11 @@
 @interface MZMetaLoader ()
 
 - (void)loadedFile:(MZLoadOperation *)operation;
+- (void)processCompletedLoads;
+- (void)finishLoadedFile:(MZLoadOperation *)operation;
+- (void)insertLoadedFile:(MZLoadOperation *)operation;
+- (void)didFinishLoadedFile:(MZLoadOperation *)operation;
+- (void)presentLoadAlert:(NSAlert *)alert completionHandler:(void (^)(NSModalResponse))handler;
 - (void)notifyLoadedFile:(MZLoadOperation *)operation;
 
 @end
@@ -56,6 +61,7 @@ static MZMetaLoader* sharedLoader = nil;
     {
         files = [[NSMutableArray alloc] init];
         loading = [[NSMutableArray alloc] init];
+        completedLoads = [[NSMutableArray alloc] init];
         sharedLoader = self;
     }
     return self;
@@ -286,6 +292,43 @@ static MZMetaLoader* sharedLoader = nil;
 
 - (void)loadedFile:(MZLoadOperation *)operation
 {
+    // Keep one pending decision per batch, including while an alert is open.
+    [completedLoads addObject:operation];
+    if(!processingCompletedLoad) [self processCompletedLoads];
+}
+
+- (void)processCompletedLoads
+{
+    if(processingCompletedLoad || !completedLoads.count) return;
+    processingCompletedLoad = YES;
+    MZLoadOperation *operation = [completedLoads firstObject];
+    [completedLoads removeObjectAtIndex:0];
+    [self finishLoadedFile:operation];
+}
+
+- (void)didFinishLoadedFile:(MZLoadOperation *)operation
+{
+    processingCompletedLoad = NO;
+
+    if(completedLoads.count)
+        [self performSelector:@selector(processCompletedLoads) withObject:nil afterDelay:0];
+}
+
+- (void)presentLoadAlert:(NSAlert *)alert completionHandler:(void (^)(NSModalResponse))handler
+{
+    NSWindow *window = NSApp.mainWindow ?: NSApp.keyWindow;
+    if(window) {
+        // Anchor the decision to the editor so a separate modal window cannot
+        // disappear behind it and leave every metadata field blocked.
+        [alert beginSheetModalForWindow:window completionHandler:handler];
+    } else {
+        // A script can open a file before the main window has been shown.
+        handler([alert runModal]);
+    }
+}
+
+- (void)finishLoadedFile:(MZLoadOperation *)operation
+{
     MZVideoType currentVideoType = defaultVideoType;
     if( operation.scriptCommand )
     {
@@ -303,28 +346,17 @@ static MZMetaLoader* sharedLoader = nil;
         NSString* errMsg = [NSString stringWithFormat:
             NSLocalizedString(@"The file '%@' is in an unsupported format.", @"Bad file title"), baseFile];
         
-        NSAlert *alerts = [NSAlert alertWithError:operation.error];
-        [alerts runModal];
-
-        /*
-        NSAlert *alert = [NSAlert new];
-        alert.alertStyle = NSAlertStyleCritical;
-        alert.messageText = errMsg;
-        alert.informativeText = @"";
-        [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Button text")];
-        [alert runModal];
-         */
-        
-        /*NSRunCriticalAlertPanel(errMsg,
-            @"", NSLocalizedString(@"OK", @"Button text"), nil, nil);*/
-        MZLoggerError(@"Could no load file '%@'", operation.filePath);
-        [self notifyLoadedFile:operation];
-        if( operation.scriptCommand )
-        {
-            [operation.scriptCommand setScriptErrorNumber:kENOENTErr];
-            [operation.scriptCommand setScriptErrorString:errMsg];
-            [operation.scriptCommand resumeExecutionWithResult:nil];
-        }
+        NSAlert *alert = [NSAlert alertWithError:operation.error];
+        [self presentLoadAlert:alert completionHandler:^(NSModalResponse response) {
+            MZLoggerError(@"Could not load file '%@'", operation.filePath);
+            [self notifyLoadedFile:operation];
+            if(operation.scriptCommand) {
+                [operation.scriptCommand setScriptErrorNumber:kENOENTErr];
+                [operation.scriptCommand setScriptErrorString:errMsg];
+                [operation.scriptCommand resumeExecutionWithResult:nil];
+            }
+            [self didFinishLoadedFile:operation];
+        }];
         return;
     }
 
@@ -359,30 +391,37 @@ static MZMetaLoader* sharedLoader = nil;
                     NSLocalizedString(@"Apply to all", @"Confirmation text")];
             }
             
-            NSInteger returnCode = [alert runModal];
-            lastSelection = [[sel selectedItem] tag];
-            BOOL applyAll = [loading count]>1 && [[alert suppressionButton] state] == NSOnState;
-
-            if(returnCode != NSAlertFirstButtonReturn)
-            {
-                [loading removeObject:operation];
-                [self notifyLoadedFile:operation];
-                if( operation.scriptCommand )
-                {
-                    [operation.scriptCommand setScriptErrorNumber:userCanceledErr];
-                    [operation.scriptCommand resumeExecutionWithResult:nil];
+            [self presentLoadAlert:alert completionHandler:^(NSModalResponse returnCode) {
+                lastSelection = [[sel selectedItem] tag];
+                BOOL applyAll = [loading count]>1 && alert.suppressionButton.state == NSControlStateValueOn;
+                if(returnCode != NSAlertFirstButtonReturn) {
+                    [loading removeObject:operation];
+                    [self notifyLoadedFile:operation];
+                    if(operation.scriptCommand) {
+                        [operation.scriptCommand setScriptErrorNumber:userCanceledErr];
+                        [operation.scriptCommand resumeExecutionWithResult:nil];
+                    }
+                    [self didFinishLoadedFile:operation];
+                    return;
                 }
-                return;
-            }
-                
-            [edits setVideoType:lastSelection];
-            if(applyAll)
-                defaultVideoType = lastSelection;
+                [edits setVideoType:lastSelection];
+                if(applyAll) defaultVideoType = lastSelection;
+                [self insertLoadedFile:operation];
+            }];
+
+
+            return;
         }
         else
             [edits setVideoType:currentVideoType];
     }
     
+    [self insertLoadedFile:operation];
+}
+
+- (void)insertLoadedFile:(MZLoadOperation *)operation
+{
+    MetaEdits *edits = operation.edits;
     NSUInteger index = operation.index;
     if(index > [files count])
         index = [files count];
@@ -397,6 +436,8 @@ static MZMetaLoader* sharedLoader = nil;
         MZMetaDataDocument* doc = [MZMetaDataDocument documentWithEdit:edits];
         [operation.scriptCommand resumeExecutionWithResult:doc];
     }
+
+    [self didFinishLoadedFile:operation];
 }
 
 - (void)notifyLoadedFile:(MZLoadOperation *)operation;
@@ -482,12 +523,13 @@ static MZMetaLoader* sharedLoader = nil;
     edits = theEdits;
     error = theError;
     
-    // loadedFile: runs a modeal alert so we use NSEventTrackingRunLoopMode
-    // to avoid showing more than one alert at a time
+    // Leave the read operation's completion/KVO stack before presenting UI.
+    // The loader serializes prompts; event-tracking mode is for menus and must
+    // not be used to gate file loading or present alerts inside a tracking loop.
     [[MZMetaLoader sharedLoader] performSelectorOnMainThread:@selector(loadedFile:) 
                 withObject:self
-                waitUntilDone:YES
-                modes:[NSArray arrayWithObject:NSEventTrackingRunLoopMode]]; 
+                waitUntilDone:NO
+                modes:[NSArray arrayWithObject:NSDefaultRunLoopMode]];
 }
 
 @end

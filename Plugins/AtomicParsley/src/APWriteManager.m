@@ -116,12 +116,49 @@
     {
         controller = theController;
         pictureFile = file;
+        progressOutput = [[NSMutableString alloc] init];
     }
     return self;
 }
 
+- (void)setupStandardOutput
+{
+    [self setStandardOutput:[NSPipe pipe]];
+    NSFileHandle *handle=[[self standardOutput] fileHandleForReading];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(standardOutputGotData:)
+                                               name:NSFileHandleReadCompletionNotification object:handle];
+    [handle readInBackgroundAndNotifyForModes:@[NSRunLoopCommonModes]];
+}
+
+- (void)consumeProgressData:(NSData *)data
+{
+    // Pipe reads may split a percentage, or contain many CR-delimited updates.
+    NSString *text=[[NSString alloc] initWithData:data encoding:NSISOLatin1StringEncoding];
+    if(text) [progressOutput appendString:text];
+    NSCharacterSet *ends=[NSCharacterSet characterSetWithCharactersInString:@"\r\n"];
+    NSRange end;
+    while((end=[progressOutput rangeOfCharacterFromSet:ends]).location!=NSNotFound) {
+        NSString *line=[progressOutput substringToIndex:end.location];
+        [progressOutput deleteCharactersInRange:NSMakeRange(0,end.location+1)];
+        static NSRegularExpression *pattern=nil;
+        if(!pattern) pattern=[[NSRegularExpression alloc] initWithPattern:@"^\\s*Progress:[^\\r\\n]*?([0-9]+)%" options:0 error:NULL];
+        NSTextCheckingResult *match=[pattern firstMatchInString:line options:0 range:NSMakeRange(0,line.length)];
+        if(match) {
+            int percent=[[line substringWithRange:[match rangeAtIndex:1]] intValue];
+            if(percent>=0 && percent<=100 && MIN(percent,99)>lastPercent) {
+                // Chapter validation and publishing still follow the helper's write.
+                lastPercent=MIN(percent,99);
+                [controller notifyPercent:lastPercent];
+            }
+        }
+    }
+    // Bound retained diagnostic text even if a helper emits an unterminated line.
+    if(progressOutput.length>8192) [progressOutput deleteCharactersInRange:NSMakeRange(0,progressOutput.length-8192)];
+}
+
 - (void)taskTerminatedWithStatus:(int)status
 {
+    [self consumeProgressData:[@"\n" dataUsingEncoding:NSASCIIStringEncoding]];
     NSError* tempError = nil;
     NSFileManager* mgr = [NSFileManager manager];
 
@@ -145,23 +182,12 @@
         return;
     NSData* data = [[note userInfo]
             objectForKey:NSFileHandleNotificationDataItem];
-    NSString* str = [[NSString alloc]
-            initWithData:data
-                encoding:NSUTF8StringEncoding];
-    NSString* origStr = str;
-    str = [str stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    if([str hasPrefix:@"Started writing to temp file."])
-        str = [str substringFromIndex:29];
-    str = [str stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    int percent = [str intValue];
-    MZLoggerDebug(@"Got data: %d '%@'", percent, origStr);
-    if(percent > 0)
-        [controller notifyPercent:percent];
+    [self consumeProgressData:data];
         
     if([task isRunning])
     {
         [[[task standardOutput] fileHandleForReading]
-            readInBackgroundAndNotify];
+            readInBackgroundAndNotifyForModes:@[NSRunLoopCommonModes]];
     }
 }
 

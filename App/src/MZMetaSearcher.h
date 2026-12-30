@@ -12,6 +12,8 @@
 @interface MZMetaSearcher : NSObject <MZSearchProviderDelegate> {
     NSMutableArray* results;
     BOOL hasFake;
+    NSDictionary* searchTerms;
+    NSMapTable* resultRanks;
 }
 @property(readonly) NSArray* results;
 @property(strong) id fakeResult;
@@ -20,5 +22,7 @@
 
 - (void)startSearchWithData:(NSDictionary *)data;
 - (void)clearResults;
+- (NSComparisonResult)compareResult:(id)first toResult:(id)second;
++ (NSComparisonResult)compareResult:(id)first toResult:(id)second searchTerms:(NSDictionary *)terms;
 
 @end
