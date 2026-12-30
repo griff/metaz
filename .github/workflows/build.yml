@@ -23,6 +23,7 @@ jobs:
       env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
           TVDB_API_KEY: ${{ secrets.TVDB_API_KEY }}
+          SPORTSDB_API_KEY: ${{ secrets.SPORTSDB_API_KEY }}
       run: |
         xcodebuild -version
         xcodebuild -target Package
