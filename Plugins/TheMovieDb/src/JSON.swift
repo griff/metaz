@@ -109,7 +109,7 @@ class EpisodeJSON : Codable {
     let name : String
     let episode_number : Int
     let overview : String
-    let production_code : String
+    let production_code : String?
     let crew : [CrewJSON]
     let credits : CreditsJSON?
     let images : ImagesJSON?
