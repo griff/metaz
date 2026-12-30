@@ -20,12 +20,3 @@ else
   #export GIT_TAG="$TRAVIS_TAG"
   git fetch --tags
 fi
-#if [ -z "$SKIP" ]; then
-#    Scripts/release-notes.rb
-#    Scripts/release-notes.rb > build/Release/Release-notes.md
-#    bundle exec Scripts/github_release.rb \
-#        --secret "$GITHUB_TOKEN" \
-#        --repo-slug griff/metaz \
-#        --changelog-file build/Release/Release-notes.md \
-#        --tag $GIT_TAG
-#fi

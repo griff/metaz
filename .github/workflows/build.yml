@@ -20,7 +20,6 @@ jobs:
     - name: Setup | Install
       run: |
         carthage bootstrap
-        gem install xcpretty-travis-formatter
     - name: Build
       env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
