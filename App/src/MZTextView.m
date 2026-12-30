@@ -266,6 +266,12 @@
 -(void)awakeFromNib {
     self.textColor = NSColor.textColor;
     self.insertionPointColor = NSColor.textColor;
+
+    // The view is loaded wider than the visible part of its scroll view, and
+    // resizing keeps that difference, which cuts off the ends of the lines.
+    NSClipView* clipView = self.enclosingScrollView.contentView;
+    if(clipView)
+        [self setFrameSize:NSMakeSize(clipView.bounds.size.width, self.frame.size.height)];
 }
 
 -(void)setString:(NSString *)string
