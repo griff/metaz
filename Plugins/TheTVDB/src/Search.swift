@@ -170,11 +170,6 @@ import MetaZKit
             .compactMap { $0.personName ?? $0.name }
     }
 
-    static func contentRating(_ ratings: [ContentRatingJSON]?) -> String? {
-        let usa = ratings?.first(where: { $0.country == "usa" })
-        return (usa ?? ratings?.first)?.name
-    }
-
     // MARK: -
 
     func merge(episodes: [EpisodeJSON],
@@ -266,13 +261,9 @@ import MetaZKit
                 values.setNormalized(value: (info.genres ?? []).map { $0.name }.join(),
                                      forKey: MZGenreTagIdent)
 
-                let ratingTag = MZTag.lookup(withIdentifier: MZRatingTagIdent)!
-                let rating = Search.contentRating(info.contentRatings)
-                let ratingNr : NSNumber? = ratingTag.object(from: rating) as? NSNumber? ?? nil
-                if let rating = ratingNr {
-                    if rating.intValue != MZNoRating.rawValue {
-                        values[MZRatingTagIdent] = ratingNr
-                    }
+                let ratings = (info.contentRatings ?? []).map { (country: $0.country, name: $0.name) }
+                if let rating = Search.tvRating(from: ratings) {
+                    values[MZRatingTagIdent] = rating
                 }
 
                 values.setNormalized(value: Search.people(info.characters, type: "Actor").join(),

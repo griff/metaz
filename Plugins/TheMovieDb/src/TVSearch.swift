@@ -134,17 +134,11 @@ import MetaZKit
                 let genres = info.genres.map { $0.name }.join()
                 values.setNormalized(value: genres, forKey: MZGenreTagIdent)
 
-                let ratingTag = MZTag.lookup(withIdentifier: MZRatingTagIdent)!
-                if let content_ratings = info.content_ratings {
-                    for rating in content_ratings.results {
-                        let ratingNr : NSNumber? = ratingTag.object(from: rating.rating) as? NSNumber? ?? nil
-                        if let rating = ratingNr {
-                            if rating.intValue != MZNoRating.rawValue {
-                                values[MZRatingTagIdent] = ratingNr
-                                break
-                            }
-                        }
-                    }
+                let ratings = (info.content_ratings?.results ?? []).map {
+                    (country: $0.iso_3166_1 as String?, name: $0.rating as String?)
+                }
+                if let rating = Search.tvRating(from: ratings) {
+                    values[MZRatingTagIdent] = rating
                 }
 
                 if let credits = info.credits {

@@ -101,3 +101,54 @@ public enum SearchError: LocalizedError {
         self.isFinished = true
     }
 }
+
+// MARK: - Content ratings
+
+extension Search {
+    /// The ratings MetaZ has for a country. The same name, like PG, is used by several countries.
+    private static let countryRatings : [(codes: [String], suffix: String, ratings: ClosedRange<UInt32>)] = [
+        (["US", "USA"], "US", MZ_G_Rating.rawValue...MZ_TVMA_Rating.rawValue),
+        (["GB", "GBR"], "UK", MZ_U_Rating.rawValue...MZ_Unrated_UK_Rating.rawValue),
+        (["DE", "DEU"], "DE", MZ_FSK0_Rating.rawValue...MZ_FSK18_Rating.rawValue),
+        (["IE", "IRL"], "IE", MZ_G_IE_Rating.rawValue...MZ_Unrated_IETV_Rating.rawValue),
+        (["CA", "CAN"], "CA", MZ_G_CA_Rating.rawValue...MZ_Unrated_CATV_Rating.rawValue),
+        (["AU", "AUS"], "AU", MZ_E_AU_Rating.rawValue...MZ_Unrated_AUTV_Rating.rawValue),
+        (["NZ", "NZL"], "NZ", MZ_E_NZ_Rating.rawValue...MZ_Unrated_NZTV_Rating.rawValue)
+    ]
+
+    /// Finds the rating for a TV show from the ratings it has been given in different countries.
+    /// Prefers the US rating, then the first one that MetaZ knows.
+    public static func tvRating(from ratings: [(country: String?, name: String?)]) -> NSNumber? {
+        let isUS = { (country: String?) in ["US", "USA"].contains(country?.uppercased() ?? "") }
+        let ordered = ratings.filter { isUS($0.country) } + ratings.filter { !isUS($0.country) }
+        for rating in ordered {
+            if let country = rating.country, let name = rating.name,
+                let found = tvRating(country: country, name: name)
+            {
+                return found
+            }
+        }
+        return nil
+    }
+
+    private static func tvRating(country: String, name: String) -> NSNumber? {
+        guard let known = countryRatings.first(where: { $0.codes.contains(country.uppercased()) }),
+            let tag = MZTag.lookup(withIdentifier: MZRatingTagIdent) as? MZEnumTag,
+            let names = tag.valueNames() as? [String]
+            else { return nil }
+        // Providers write "MA15+" where MetaZ has "MA 15+"
+        let compact = { (s: String) in s.uppercased().replacingOccurrences(of: " ", with: "") }
+
+        var candidates = ["\(name) (\(known.suffix)-TV)", "\(name) (\(known.suffix))", name]
+        if known.suffix == "DE" {
+            // Written as "12" or "12+"
+            candidates.append("FSK-\(name.replacingOccurrences(of: "+", with: ""))")
+        }
+        for candidate in candidates.map(compact) {
+            if let value = known.ratings.first(where: { compact(names[Int($0)]) == candidate }) {
+                return NSNumber(value: value)
+            }
+        }
+        return nil
+    }
+}
