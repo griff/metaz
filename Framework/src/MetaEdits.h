@@ -21,6 +21,7 @@
 }
 @property(readonly) MetaEditsUndoManager* undoManager;
 @property(readonly) NSDictionary* changes;
+@property(nonatomic, copy) NSDictionary *subtitleEdits;
 @property(readonly) NSObject<MetaData>* provider;
 @property(readonly) id<TagData> pure;
 

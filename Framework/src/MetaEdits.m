@@ -14,7 +14,9 @@
 //#import <MetaZKit/MetaChangeNotification.h>
 
 
-@implementation MetaEdits
+@implementation MetaEdits {
+    NSString *_subtitleTempIdentifier;
+}
 @synthesize undoManager;
 @synthesize changes;
 @synthesize provider;
@@ -90,6 +92,10 @@
     NSString* tempFile = [self savedFileName];
     NSString* ext = [tempFile pathExtension];
     tempFile = [[tempFile stringByDeletingPathExtension] stringByAppendingString:@" MetaZ"];
+    if(self.subtitleEdits.count) {
+        if(!_subtitleTempIdentifier) _subtitleTempIdentifier=[NSUUID.UUID.UUIDString copy];
+        tempFile=[tempFile stringByAppendingFormat:@"-%@",_subtitleTempIdentifier];
+    }
     if(ext && [ext length] > 0)
         return [tempFile stringByAppendingFormat:@".%@", ext];
     return tempFile;
@@ -107,7 +113,12 @@
 
 -(BOOL)changed
 {
-    return [changes count] > 0;
+    return [changes count] > 0 || self.subtitleEdits.count > 0;
+}
+
++ (NSSet *)keyPathsForValuesAffectingChanged
+{
+    return [NSSet setWithObject:@"subtitleEdits"];
 }
 
 -(id)getterValueForKey:(NSString *)aKey
@@ -349,7 +360,10 @@
     self = [self initWithProvider:aProvider];
     
     if([decoder allowsKeyedCoding])
+    {
         [changes addEntriesFromDictionary:[decoder decodeObjectForKey:@"changes"]];
+        self.subtitleEdits = [decoder decodeObjectForKey:@"subtitleEdits"];
+    }
     else
         [changes addEntriesFromDictionary:[decoder decodeObject]];
     return self;
@@ -361,6 +375,7 @@
     {
         [encoder encodeObject:provider forKey:@"provider"];
         [encoder encodeObject:changes forKey:@"changes"];
+        if(self.subtitleEdits) [encoder encodeObject:self.subtitleEdits forKey:@"subtitleEdits"];
     }
     else
     {
@@ -376,6 +391,7 @@
     id ret = [provider copyWithZone:zone];
     MetaEdits* copy = [[MetaEdits allocWithZone:zone] initWithProvider:ret];
     [copy->changes addEntriesFromDictionary:changes];
+    copy.subtitleEdits = self.subtitleEdits;
     return copy;
 }
 

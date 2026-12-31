@@ -19,12 +19,17 @@
 
 @end
 
+@interface APSubtitleWriteTask : MZErrorOperation
+- (instancetype)initWithEdits:(MetaEdits *)edits metadataURL:(NSURL *)metadataURL expectsMetadataOutput:(BOOL)expectsOutput;
+@end
+
 @interface APWriteOperationsController : MZOperationsController
 {
     id<MZDataWriteDelegate> delegate;
     AtomicParsleyPlugin* provider;
     MetaEdits* edits;
 }
+@property(nonatomic, copy) NSURL *intermediateMetadataURL;
 
 + (id)controllerWithProvider:(AtomicParsleyPlugin *)provider
                     delegate:(id<MZDataWriteDelegate>)delegate

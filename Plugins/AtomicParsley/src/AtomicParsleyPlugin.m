@@ -969,18 +969,35 @@ void sortTags(NSMutableArray* args, NSDictionary* changes, NSString* tag, NSStri
                                                    delegate:delegate
                                                       edits:data];
 
-    APMainWriteTask* mainWrite = [APMainWriteTask taskWithController:ctrl pictureFile:pictureFile];
-    [mainWrite setLaunchPath:[self launchPath]];
-    [mainWrite setArguments:args];
-    [ctrl addOperation:mainWrite];
-
+    if(data.subtitleEdits.count) {
+        NSURL *directory=[[NSURL fileURLWithPath:data.savedTempFileName] URLByDeletingLastPathComponent];
+        NSString *name=[NSString stringWithFormat:@".metaz-tags-%@.%@", NSUUID.UUID.UUIDString, data.loadedFileName.pathExtension];
+        ctrl.intermediateMetadataURL=[directory URLByAppendingPathComponent:name];
+        args[2]=ctrl.intermediateMetadataURL.path;
+    }
+    NSOperation *mediaWrite=nil;
+    if(!data.subtitleEdits.count || changes.count) {
+        APMainWriteTask* mainWrite = [APMainWriteTask taskWithController:ctrl pictureFile:pictureFile];
+        [mainWrite setLaunchPath:[self launchPath]];
+        [mainWrite setArguments:args];
+        [ctrl addOperation:mainWrite];
+        mediaWrite=mainWrite;
+    }
+    if(ctrl.intermediateMetadataURL) {
+        APSubtitleWriteTask *subtitles=[[APSubtitleWriteTask alloc] initWithEdits:data metadataURL:ctrl.intermediateMetadataURL
+            expectsMetadataOutput:mediaWrite && [fileName isEqualToString:data.savedTempFileName]];
+        if(mediaWrite) [subtitles addDependency:mediaWrite];
+        [ctrl addOperation:subtitles];
+        mediaWrite=subtitles;
+        fileName=data.savedTempFileName;
+    }
     // Sometimes when writing to a network drive the file is left in a state
     // (I think it is a cache flush issue) so that a subsequent chapter write
     // breaks the file. I hope (have not encountered the issue in a long time)
     // that this extra chapter read at least detects the issue.
     APChapterReadDataTask* chapterRead = [APChapterReadDataTask taskWithFileName:fileName dictionary:nil];
     [chapterRead setLaunchPath:[self launchChapsPath]];
-    [chapterRead addDependency:mainWrite];
+    [chapterRead addDependency:mediaWrite];
     [ctrl addOperation:chapterRead];
 
     // Special chapters handling

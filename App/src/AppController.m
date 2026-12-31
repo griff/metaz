@@ -7,6 +7,7 @@
 //
 
 #import "AppController.h"
+#import "MZSubtitleEditor.h"
 #import "UndoTableView.h"
 #import "PosterView.h"
 #import "MZWriteQueue.h"
@@ -136,6 +137,7 @@ NSDictionary* findBinding(NSWindow* window) {
                                                context:nil];
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"SUFeedURL"];
     updater.sendsSystemProfile = YES;
+    subtitleEditor = [[MZSubtitleEditor alloc] initWithTabView:tabView filesController:filesController];
 }
 
 -(void)dealloc {

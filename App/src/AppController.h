@@ -48,6 +48,7 @@
     NSInteger loadings;
     NSArrayController* picturesController;
     SUUpdater* updater;
+    id subtitleEditor;
     BOOL usingiTunesTVStandard_;
     
     MZFileNameTextStorage* fileNameStorage;

@@ -34,6 +34,17 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
+		5E0000032C00000000000001 /* SubtitleTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000022C00000000000001 /* SubtitleTestCase.m */; };
+		5E0000052C00000000000001 /* SubtitleTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000042C00000000000001 /* SubtitleTests.m */; };
+		5E0000072C00000000000001 /* SubtitlePairingTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000062C00000000000001 /* SubtitlePairingTests.m */; };
+		5E0000092C00000000000001 /* SubtitleEditorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000082C00000000000001 /* SubtitleEditorTests.m */; };
+		5E00000B2C00000000000001 /* SubtitleQueueTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E00000A2C00000000000001 /* SubtitleQueueTests.m */; };
+		5E00000D2C00000000000001 /* subtitles-movie-box-end.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 5E00000C2C00000000000001 /* subtitles-movie-box-end.mp4 */; };
+		5E00000F2C00000000000001 /* subtitles-movie-box-front.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 5E00000E2C00000000000001 /* subtitles-movie-box-front.mp4 */; };
+		5E0000102C00000000000001 /* MZSubtitleEditor.m in Sources */ = {isa = PBXBuildFile; fileRef = 407296A5211B1260828E9E41 /* MZSubtitleEditor.m */; };
+		5E0000112C00000000000001 /* MZWriteQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BA326EF1054823100276F57 /* MZWriteQueue.m */; };
+		5E0000122C00000000000001 /* MZWriteQueueStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BEA71D010717785004B1A7F /* MZWriteQueueStatus.m */; };
+		5E0000132C00000000000001 /* NSUserDefaults+KeyPath.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B92C0A2108A23BA0057EFD7 /* NSUserDefaults+KeyPath.m */; };
 		5E0000032B00000000000001 /* MimeTypePatternTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000012B00000000000001 /* MimeTypePatternTests.m */; };
 		5E0000042B00000000000001 /* Base64URLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000022B00000000000001 /* Base64URLTests.swift */; };
 		5E0000052B00000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
@@ -279,9 +290,19 @@
 		5D0000072AF0000000000001 /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 5D0000082AF0000000000001 /* logo.png */; };
 		5D0000092AF0000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
 		5D00000A2AF0000000000001 /* TheSportsDB.mzsearchprovider in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		6D0C1732E453CF2148234612 /* MZSubtitleFile.h in Headers */ = {isa = PBXBuildFile; fileRef = B647833C7E43F189E3D24D51 /* MZSubtitleFile.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D35A435769B9E943140AA120 /* MZSubtitleEditor.m in Sources */ = {isa = PBXBuildFile; fileRef = 407296A5211B1260828E9E41 /* MZSubtitleEditor.m */; };
+		DF6A7E6716E5E9F0A957B152 /* MZSubtitleFile.m in Sources */ = {isa = PBXBuildFile; fileRef = 99FEAC18081435037CD30673 /* MZSubtitleFile.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		5E0000142C00000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BEA6E71106EF2A0004B1A7F;
+			remoteInfo = AtomicParsley;
+		};
 		5E0000062B00000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
@@ -481,6 +502,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5E0000012C00000000000001 /* SubtitleTestCase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubtitleTestCase.h; sourceTree = "<group>"; };
+		5E0000022C00000000000001 /* SubtitleTestCase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubtitleTestCase.m; sourceTree = "<group>"; };
+		5E0000042C00000000000001 /* SubtitleTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubtitleTests.m; sourceTree = "<group>"; };
+		5E0000062C00000000000001 /* SubtitlePairingTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubtitlePairingTests.m; sourceTree = "<group>"; };
+		5E0000082C00000000000001 /* SubtitleEditorTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubtitleEditorTests.m; sourceTree = "<group>"; };
+		5E00000A2C00000000000001 /* SubtitleQueueTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubtitleQueueTests.m; sourceTree = "<group>"; };
+		5E00000C2C00000000000001 /* subtitles-movie-box-end.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; name = "subtitles-movie-box-end.mp4"; path = "Samples/subtitles-movie-box-end.mp4"; sourceTree = "<group>"; };
+		5E00000E2C00000000000001 /* subtitles-movie-box-front.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; name = "subtitles-movie-box-front.mp4"; path = "Samples/subtitles-movie-box-front.mp4"; sourceTree = "<group>"; };
 		5E0000012B00000000000001 /* MimeTypePatternTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MimeTypePatternTests.m; sourceTree = "<group>"; };
 		5E0000022B00000000000001 /* Base64URLTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Base64URLTests.swift; sourceTree = "<group>"; };
 		1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheTVDB.xcconfig; sourceTree = "<group>"; };
@@ -827,6 +856,10 @@
 		5D0000112AF0000000000001 /* TheSportsDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheSportsDB.xcconfig; sourceTree = "<group>"; };
 		5D0000082AF0000000000001 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
 		5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheSportsDB.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
+		99FEAC18081435037CD30673 /* MZSubtitleFile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MZSubtitleFile.m; path = App/src/MZSubtitleFile.m; sourceTree = "<group>"; };
+		407296A5211B1260828E9E41 /* MZSubtitleEditor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MZSubtitleEditor.m; path = App/src/MZSubtitleEditor.m; sourceTree = "<group>"; };
+		16B1AC3D52648B98561DF3F2 /* MZSubtitleEditor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MZSubtitleEditor.h; path = App/src/MZSubtitleEditor.h; sourceTree = "<group>"; };
+		B647833C7E43F189E3D24D51 /* MZSubtitleFile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MZSubtitleFile.h; path = App/src/MZSubtitleFile.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1046,6 +1079,14 @@
 			children = (
 				5E0000022B00000000000001 /* Base64URLTests.swift */,
 				5E0000012B00000000000001 /* MimeTypePatternTests.m */,
+				5E0000012C00000000000001 /* SubtitleTestCase.h */,
+				5E0000022C00000000000001 /* SubtitleTestCase.m */,
+				5E0000042C00000000000001 /* SubtitleTests.m */,
+				5E0000062C00000000000001 /* SubtitlePairingTests.m */,
+				5E0000082C00000000000001 /* SubtitleEditorTests.m */,
+				5E00000A2C00000000000001 /* SubtitleQueueTests.m */,
+				5E00000C2C00000000000001 /* subtitles-movie-box-end.mp4 */,
+				5E00000E2C00000000000001 /* subtitles-movie-box-front.mp4 */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -1529,6 +1570,10 @@
 				1B449CEE10DCCAD500B9C751 /* External Sources */,
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
+				B647833C7E43F189E3D24D51 /* MZSubtitleFile.h */,
+				99FEAC18081435037CD30673 /* MZSubtitleFile.m */,
+				16B1AC3D52648B98561DF3F2 /* MZSubtitleEditor.h */,
+				407296A5211B1260828E9E41 /* MZSubtitleEditor.m */,
 			);
 			name = MetaZ;
 			sourceTree = "<group>";
@@ -1682,6 +1727,7 @@
 				1B3185BE1841F5A1001EDE79 /* MZVersion.h in Headers */,
 				1BD55C661648466700F9C579 /* NSError+MZScriptError.h in Headers */,
 				1B38FCDA1673F7E500C171F9 /* NSString+MimeTypePattern.h in Headers */,
+				6D0C1732E453CF2148234612 /* MZSubtitleFile.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1700,6 +1746,7 @@
 			);
 			dependencies = (
 				5E0000072B00000000000001 /* PBXTargetDependency */,
+				5E0000152C00000000000001 /* PBXTargetDependency */,
 			);
 			name = MetaZTests;
 			productName = MetaZTests;
@@ -1939,6 +1986,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E00000D2C00000000000001 /* subtitles-movie-box-end.mp4 in Resources */,
+				5E00000F2C00000000000001 /* subtitles-movie-box-front.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2196,6 +2245,15 @@
 			files = (
 				5E0000032B00000000000001 /* MimeTypePatternTests.m in Sources */,
 				5E0000042B00000000000001 /* Base64URLTests.swift in Sources */,
+				5E0000032C00000000000001 /* SubtitleTestCase.m in Sources */,
+				5E0000052C00000000000001 /* SubtitleTests.m in Sources */,
+				5E0000072C00000000000001 /* SubtitlePairingTests.m in Sources */,
+				5E0000092C00000000000001 /* SubtitleEditorTests.m in Sources */,
+				5E00000B2C00000000000001 /* SubtitleQueueTests.m in Sources */,
+				5E0000102C00000000000001 /* MZSubtitleEditor.m in Sources */,
+				5E0000112C00000000000001 /* MZWriteQueue.m in Sources */,
+				5E0000122C00000000000001 /* MZWriteQueueStatus.m in Sources */,
+				5E0000132C00000000000001 /* NSUserDefaults+KeyPath.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2285,6 +2343,7 @@
 				1B09EB0C165843BF0017FED3 /* MZDataProviderPlugin.m in Sources */,
 				1B38FCDB1673F7E500C171F9 /* NSString+MimeTypePattern.m in Sources */,
 				7F4F84D818CD1F8A00D002DA /* NSString+NumericCompare.m in Sources */,
+				DF6A7E6716E5E9F0A957B152 /* MZSubtitleFile.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2367,6 +2426,7 @@
 				1B26BA8B164B687B00238517 /* MZComboBox.m in Sources */,
 				1B26BAC3164C3BA400238517 /* FilesArrayController.m in Sources */,
 				1B31C310165378CE00853E10 /* PicturesArrayController.m in Sources */,
+				D35A435769B9E943140AA120 /* MZSubtitleEditor.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2383,6 +2443,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		5E0000152C00000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BEA6E71106EF2A0004B1A7F /* AtomicParsley */;
+			targetProxy = 5E0000142C00000000000001 /* PBXContainerItemProxy */;
+		};
 		5E0000072B00000000000001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
@@ -2595,18 +2660,34 @@
 		1B03304510B0CD3D00B28E3A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = (
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreMedia,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
 				PRODUCT_NAME = MetaZTests;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/App/src";
 			};
 			name = Debug;
 		};
 		1B03304610B0CD3D00B28E3A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = (
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreMedia,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
 				PRODUCT_NAME = MetaZTests;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/App/src";
 			};
 			name = Release;
 		};
@@ -2888,9 +2969,17 @@
 		1B44938410C95B0A00B9C751 /* Remote Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = (
+					"-framework",
+					AVFoundation,
+					"-framework",
+					CoreMedia,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
 				PRODUCT_NAME = MetaZTests;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/App/src";
 			};
 			name = "Remote Debug";
 		};

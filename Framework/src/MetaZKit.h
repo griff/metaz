@@ -29,6 +29,7 @@
 #import <MetaZKit/MZDynamicObject.h>
 #import <MetaZKit/MZLogger.h>
 #import <MetaZKit/MZErrorOperation.h>
+#import <MetaZKit/MZSubtitleFile.h>
 #import <MetaZKit/MZTaskOperation.h>
 #import <MetaZKit/MZOperationsController.h>
 #import <MetaZKit/MZReadOperationsController.h>
