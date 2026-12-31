@@ -49,12 +49,8 @@ public class DefaultSearchDelegate : SearchProviderDelegate {
     }
     
     public func reportSearch(error: Error ) {
-        if let loc_error = error as? LocalizedError {
-            print("Unexpected error: \(loc_error) \(loc_error.errorDescription ?? loc_error.localizedDescription).")
-        } else {
-            // The error itself can contain the URL with the API key
-            print("Unexpected error: \(error.localizedDescription)")
-        }
+        // Don't print the error itself, it can contain the URL with the API key
+        print("Unexpected error: \(error.localizedDescription)")
     }
 
     public func searchFinished() {

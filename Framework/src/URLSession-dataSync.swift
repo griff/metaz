@@ -12,9 +12,10 @@ public class HTTPError : LocalizedError {
     public let statusCode : Int
     public let description : String
     
+    /// Leaves out the rest of the URL, which can contain an API key
     public var errorDescription: String? {
         get {
-            return "MetaZKit.HTTP(url:\(self.url.absoluteString), status: \(statusCode), \(description)"
+            return "\(url.host ?? "The server") answered with status \(statusCode) (\(description))"
         }
     }
     
