@@ -47,8 +47,8 @@ extension URLSession {
             semaphore.signal()
         }.resume()
         semaphore.wait()
-        if let error = resultError as? HTTPError {
-            if error.statusCode == 404 {
+        if let error = resultError {
+            if let httpError = error as? HTTPError, httpError.statusCode == 404 {
                 return nil
             } else {
                 throw error
