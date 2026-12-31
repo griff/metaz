@@ -15,6 +15,26 @@ public enum SearchError: LocalizedError {
     case JSONDecoding(URL, String)
     case JSONEncoding(URL)
     case Canceled
+
+    /// Only names the host of a URL, since the rest can contain an API key
+    public var errorDescription: String? {
+        switch self {
+        case .URL:
+            return "Invalid URL"
+        case .PercentEncoding(let text):
+            return "Unable to use '\(text)' in a URL"
+        case .URLSession(let url):
+            return "No data from \(url.host ?? "the server")"
+        case .UTF8Decoding(let url):
+            return "The response from \(url.host ?? "the server") is not UTF-8"
+        case .JSONDecoding(let url, let response):
+            return "Unexpected response from \(url.host ?? "the server"): \(response)"
+        case .JSONEncoding(let url):
+            return "Unable to encode the request to \(url.host ?? "the server")"
+        case .Canceled:
+            return "Canceled"
+        }
+    }
 }
 
 @objc open class Search : NSObject {

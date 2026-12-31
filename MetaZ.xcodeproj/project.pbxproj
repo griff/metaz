@@ -35,6 +35,7 @@
 
 /* Begin PBXBuildFile section */
 		5E0000032B00000000000001 /* MimeTypePatternTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000012B00000000000001 /* MimeTypePatternTests.m */; };
+		5E0000013000000000000001 /* SearchErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000023000000000000001 /* SearchErrorTests.swift */; };
 		5E0000042B00000000000001 /* Base64URLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000022B00000000000001 /* Base64URLTests.swift */; };
 		5E0000052B00000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
 		1B0330AD10B1010700B28E3A /* NSDate+UTC.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B0330AB10B1010700B28E3A /* NSDate+UTC.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -482,6 +483,7 @@
 
 /* Begin PBXFileReference section */
 		5E0000012B00000000000001 /* MimeTypePatternTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MimeTypePatternTests.m; sourceTree = "<group>"; };
+		5E0000023000000000000001 /* SearchErrorTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchErrorTests.swift; sourceTree = "<group>"; };
 		5E0000022B00000000000001 /* Base64URLTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Base64URLTests.swift; sourceTree = "<group>"; };
 		1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheTVDB.xcconfig; sourceTree = "<group>"; };
 		1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -1045,6 +1047,7 @@
 			isa = PBXGroup;
 			children = (
 				5E0000022B00000000000001 /* Base64URLTests.swift */,
+				5E0000023000000000000001 /* SearchErrorTests.swift */,
 				5E0000012B00000000000001 /* MimeTypePatternTests.m */,
 			);
 			path = Tests;
@@ -2194,6 +2197,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E0000013000000000000001 /* SearchErrorTests.swift in Sources */,
 				5E0000032B00000000000001 /* MimeTypePatternTests.m in Sources */,
 				5E0000042B00000000000001 /* Base64URLTests.swift in Sources */,
 			);
