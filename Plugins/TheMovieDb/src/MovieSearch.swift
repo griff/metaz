@@ -26,7 +26,8 @@ import MetaZKit
     // MARK: -
 
     func fetch(movies: String, year: Int? = nil) throws -> [Int64] {
-        guard let name = movies.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+        // `.urlQueryAllowed` keeps characters like & that end the query
+        guard let name = movies.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(movies) }
         var url_s = "\(Plugin.BasePath)/search/movie?api_key=\(Plugin.API_KEY)&query=\(name)"
         if let y = year {
@@ -65,7 +66,7 @@ import MetaZKit
                 values[MZTitleTagIdent] = info.title
                 values.setNormalized(value: info.imdb_id, forKey: MZIMDBTagIdent)
                 values.setNormalized(value: info.tagline, forKey: MZShortDescriptionTagIdent)
-                values.setNormalized(value: info.overview, forKey: MZLongDescriptionTagIdent)
+                values.setNormalized(value: fixQuotes(info.overview), forKey: MZLongDescriptionTagIdent)
                 let genres = info.genres.map { $0.name }.join()
                 values.setNormalized(value: genres, forKey: MZGenreTagIdent)
 

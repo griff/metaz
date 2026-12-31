@@ -26,6 +26,7 @@
 @interface MZMetaLoader ()
 
 - (void)loadedFile:(MZLoadOperation *)operation;
+- (void)handleLoadedFile:(MZLoadOperation *)operation;
 - (void)notifyLoadedFile:(MZLoadOperation *)operation;
 
 @end
@@ -56,6 +57,7 @@ static MZMetaLoader* sharedLoader = nil;
     {
         files = [[NSMutableArray alloc] init];
         loading = [[NSMutableArray alloc] init];
+        loaded = [[NSMutableArray alloc] init];
         sharedLoader = self;
     }
     return self;
@@ -286,6 +288,30 @@ static MZMetaLoader* sharedLoader = nil;
 
 - (void)loadedFile:(MZLoadOperation *)operation
 {
+    // Other files can finish loading while an alert is showing.
+    // They wait here so only one alert is shown at a time.
+    [loaded addObject:operation];
+    if(handlingLoaded)
+        return;
+
+    handlingLoaded = YES;
+    @try
+    {
+        while([loaded count] > 0)
+        {
+            MZLoadOperation* next = [loaded objectAtIndex:0];
+            [loaded removeObjectAtIndex:0];
+            [self handleLoadedFile:next];
+        }
+    }
+    @finally
+    {
+        handlingLoaded = NO;
+    }
+}
+
+- (void)handleLoadedFile:(MZLoadOperation *)operation
+{
     MZVideoType currentVideoType = defaultVideoType;
     if( operation.scriptCommand )
     {
@@ -482,12 +508,9 @@ static MZMetaLoader* sharedLoader = nil;
     edits = theEdits;
     error = theError;
     
-    // loadedFile: runs a modeal alert so we use NSEventTrackingRunLoopMode
-    // to avoid showing more than one alert at a time
     [[MZMetaLoader sharedLoader] performSelectorOnMainThread:@selector(loadedFile:) 
                 withObject:self
-                waitUntilDone:YES
-                modes:[NSArray arrayWithObject:NSEventTrackingRunLoopMode]]; 
+                waitUntilDone:YES];
 }
 
 @end

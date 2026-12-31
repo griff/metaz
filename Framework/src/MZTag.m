@@ -799,6 +799,11 @@ static NSMutableDictionary *sharedTagScriptNames = nil;
     return @"rating";
 }
 
+- (NSArray *)valueNames
+{
+    return ratingNames;
+}
+
 - (NSCell *)editorCell
 {
     NSPopUpButtonCell* cell = [[NSPopUpButtonCell alloc] initTextCell:@"" pullsDown:NO];

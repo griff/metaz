@@ -29,7 +29,8 @@ import MetaZKit
     // MARK: -
 
     func fetch(series: String) throws -> [Int64] {
-        guard let name = series.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+        // `.urlQueryAllowed` keeps characters like & that end the query
+        guard let name = series.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(series) }
         let url_s = "\(Plugin.BasePath)/search/tv?api_key=\(Plugin.API_KEY)&query=\(name)"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
@@ -74,8 +75,8 @@ import MetaZKit
             result[MZTVEpisodeTagIdent] = episode.episode_number
             result.setNormalized(value: episode.name, forKey: MZTitleTagIdent)
             //result[MZIMDBTagIdent] = episode.imdbId
-            result.setNormalized(value: episode.overview, forKey: MZShortDescriptionTagIdent)
-            result.setNormalized(value: episode.overview, forKey: MZLongDescriptionTagIdent)
+            result.setNormalized(value: fixQuotes(episode.overview), forKey: MZShortDescriptionTagIdent)
+            result.setNormalized(value: fixQuotes(episode.overview), forKey: MZLongDescriptionTagIdent)
 
             let director = episode.crew.filter { $0.department == "Directing" }.map{ $0.name }.join()
             result.setNormalized(value: director, forKey: MZDirectorTagIdent)
@@ -128,22 +129,16 @@ import MetaZKit
                 //values[MZIMDBTagIdent] = info.imdbId
                 let networks = info.networks.map { $0.name }.join()
                 values.setNormalized(value: networks, forKey: MZTVNetworkTagIdent)
-                values.setNormalized(value: info.overview, forKey: MZShortDescriptionTagIdent)
-                values.setNormalized(value: info.overview, forKey: MZLongDescriptionTagIdent)
+                values.setNormalized(value: fixQuotes(info.overview), forKey: MZShortDescriptionTagIdent)
+                values.setNormalized(value: fixQuotes(info.overview), forKey: MZLongDescriptionTagIdent)
                 let genres = info.genres.map { $0.name }.join()
                 values.setNormalized(value: genres, forKey: MZGenreTagIdent)
 
-                let ratingTag = MZTag.lookup(withIdentifier: MZRatingTagIdent)!
-                if let content_ratings = info.content_ratings {
-                    for rating in content_ratings.results {
-                        let ratingNr : NSNumber? = ratingTag.object(from: rating.rating) as? NSNumber? ?? nil
-                        if let rating = ratingNr {
-                            if rating.intValue != MZNoRating.rawValue {
-                                values[MZRatingTagIdent] = ratingNr
-                                break
-                            }
-                        }
-                    }
+                let ratings = (info.content_ratings?.results ?? []).map {
+                    (country: $0.iso_3166_1 as String?, name: $0.rating as String?)
+                }
+                if let rating = Search.tvRating(from: ratings) {
+                    values[MZRatingTagIdent] = rating
                 }
 
                 if let credits = info.credits {

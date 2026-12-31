@@ -1,4 +1,4 @@
-# Introduction [![Build Status](https://travis-ci.org/griff/metaz.svg?branch=develop)](https://travis-ci.org/griff/metaz)
+# Introduction [![Build Status](https://github.com/griff/metaz/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/griff/metaz/actions/workflows/build.yml)
 
 MetaZ is an mp4 meta-data editor for macOS.  
 It started its life when another great meta-data editor MetaX stopped getting
@@ -51,6 +51,18 @@ carthage bootstrap
 
 After those two steps you should be able to compile the project with Xcode
 normally.
+
+## Testing
+
+The tests are in the `Tests` folder and can be written in Objective-C or Swift
+with XCTest. Add new files to the `MetaZTests` target. To run the tests, choose
+the `MetaZTests` scheme in Xcode and press Command-U, or use:
+
+```
+xcodebuild test -scheme MetaZTests -destination platform=macOS
+```
+
+They also run on GitHub for every pull request.
 
 ## Contribution steps
 

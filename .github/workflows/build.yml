@@ -1,6 +1,8 @@
 name: "Build and deploy"
 on:
   push:
+    branches: [develop]
+    tags: ['**']
   pull_request:
 jobs:
   build:
@@ -11,18 +13,17 @@ jobs:
       with:
         submodules: recursive
         fetch-depth: '0'
-    - name: Setup | Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.3'
     - name: Setup | Install
       run: |
         carthage bootstrap
-        gem install xcpretty-travis-formatter
+    - name: Test
+      run: |
+        xcodebuild test -scheme MetaZTests -destination platform=macOS
     - name: Build
       env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
           TVDB_API_KEY: ${{ secrets.TVDB_API_KEY }}
+          SPORTSDB_API_KEY: ${{ secrets.SPORTSDB_API_KEY }}
       run: |
         xcodebuild -version
         xcodebuild -target Package

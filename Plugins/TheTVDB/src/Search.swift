@@ -67,7 +67,8 @@ import MetaZKit
     // MARK: -
 
     func fetch(series: String) throws -> [Int64] {
-        guard let name = series.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+        // `.urlQueryAllowed` keeps characters like & that end the query
+        guard let name = series.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(series) }
         let url_s = "\(Search.basePath)/search?query=\(name)&type=series"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
@@ -104,8 +105,11 @@ import MetaZKit
             guard let response = try request(url, type: PagedDataJSON<EpisodesJSON>.self)
                 else { break }
             result.append(contentsOf: response.data.episodes)
-            guard let next = response.links?.next, next > page else { break }
-            page = next
+            // The next link doesn't keep the season and episode filters, so only
+            // use it to see if there are more pages.
+            guard let next = response.links?.next, !next.isEmpty, !response.data.episodes.isEmpty
+                else { break }
+            page += 1
         }
         return result
     }
@@ -164,11 +168,6 @@ import MetaZKit
             .filter { $0.peopleType == type }
             .sorted { ($0.sort ?? 0) < ($1.sort ?? 0) }
             .compactMap { $0.personName ?? $0.name }
-    }
-
-    static func contentRating(_ ratings: [ContentRatingJSON]?) -> String? {
-        let usa = ratings?.first(where: { $0.country == "usa" })
-        return (usa ?? ratings?.first)?.name
     }
 
     // MARK: -
@@ -262,13 +261,9 @@ import MetaZKit
                 values.setNormalized(value: (info.genres ?? []).map { $0.name }.join(),
                                      forKey: MZGenreTagIdent)
 
-                let ratingTag = MZTag.lookup(withIdentifier: MZRatingTagIdent)!
-                let rating = Search.contentRating(info.contentRatings)
-                let ratingNr : NSNumber? = ratingTag.object(from: rating) as? NSNumber? ?? nil
-                if let rating = ratingNr {
-                    if rating.intValue != MZNoRating.rawValue {
-                        values[MZRatingTagIdent] = ratingNr
-                    }
+                let ratings = (info.contentRatings ?? []).map { (country: $0.country, name: $0.name) }
+                if let rating = Search.tvRating(from: ratings) {
+                    values[MZRatingTagIdent] = rating
                 }
 
                 values.setNormalized(value: Search.people(info.characters, type: "Actor").join(),
