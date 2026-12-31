@@ -34,6 +34,9 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
+		5E0000032B00000000000001 /* MimeTypePatternTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000012B00000000000001 /* MimeTypePatternTests.m */; };
+		5E0000042B00000000000001 /* Base64URLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000022B00000000000001 /* Base64URLTests.swift */; };
+		5E0000052B00000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
 		1B0330AD10B1010700B28E3A /* NSDate+UTC.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B0330AB10B1010700B28E3A /* NSDate+UTC.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B0330AE10B1010700B28E3A /* NSDate+UTC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B0330AC10B1010700B28E3A /* NSDate+UTC.m */; };
 		1B0331A610B13DC800B28E3A /* ToolTipLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B0331A510B13DC800B28E3A /* ToolTipLabel.m */; };
@@ -279,6 +282,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		5E0000062B00000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BA325C310545ACA00276F57;
+			remoteInfo = MetaZKit;
+		};
 		1B20239210B395FA00EE548A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
@@ -471,6 +481,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5E0000012B00000000000001 /* MimeTypePatternTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MimeTypePatternTests.m; sourceTree = "<group>"; };
+		5E0000022B00000000000001 /* Base64URLTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Base64URLTests.swift; sourceTree = "<group>"; };
 		1B7FF4FA24048024001457CE /* TheTVDB.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = TheTVDB.xcconfig; sourceTree = "<group>"; };
 		1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		13E42FB307B3F0F600E4EEF1 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
@@ -478,7 +490,7 @@
 		1B032FDA10B0C5FE00B28E3A /* hmac_sha2.c */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.c.preprocessed; fileEncoding = 4; name = hmac_sha2.c; path = Externals/hmac/hmac_sha2.c; sourceTree = "<group>"; };
 		1B032FDC10B0C62800B28E3A /* sha2.h */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.h; fileEncoding = 4; name = sha2.h; path = Externals/hmac/sha2.h; sourceTree = "<group>"; };
 		1B032FDD10B0C62800B28E3A /* sha2.c */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.c.preprocessed; fileEncoding = 4; name = sha2.c; path = Externals/hmac/sha2.c; sourceTree = "<group>"; };
-		1B03304310B0CD3C00B28E3A /* MetaZKitTest.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MetaZKitTest.octest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B03304310B0CD3C00B28E3A /* MetaZTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MetaZTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B0330AB10B1010700B28E3A /* NSDate+UTC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDate+UTC.h"; sourceTree = "<group>"; };
 		1B0330AC10B1010700B28E3A /* NSDate+UTC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDate+UTC.m"; sourceTree = "<group>"; };
 		1B0331A410B13DC800B28E3A /* ToolTipLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ToolTipLabel.h; sourceTree = "<group>"; };
@@ -822,6 +834,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E0000052B00000000000001 /* MetaZKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1018,7 +1031,7 @@
 				1BA325C410545ACA00276F57 /* MetaZKit.framework */,
 				8D1107320486CEB800E47090 /* MetaZ.app */,
 				1BEA6E72106EF2A0004B1A7F /* AtomicParsley.mzdataprovider */,
-				1B03304310B0CD3C00B28E3A /* MetaZKitTest.octest */,
+				1B03304310B0CD3C00B28E3A /* MetaZTests.xctest */,
 				1BD562071648F17C00F9C579 /* AlertWindow.mzactions */,
 				1B3185B21841E9D6001EDE79 /* OSXNotification.mzactions */,
 				1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */,
@@ -1028,11 +1041,13 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		1B03304810B0CD6D00B28E3A /* Test Cases */ = {
+		1B03304810B0CD6D00B28E3A /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				5E0000022B00000000000001 /* Base64URLTests.swift */,
+				5E0000012B00000000000001 /* MimeTypePatternTests.m */,
 			);
-			name = "Test Cases";
+			path = Tests;
 			sourceTree = "<group>";
 		};
 		1B069665149BD32D00B5FA90 /* MGViewAnimation */ = {
@@ -1340,7 +1355,7 @@
 		1BA32591105458EE00276F57 /* Framework */ = {
 			isa = PBXGroup;
 			children = (
-				1B03304810B0CD6D00B28E3A /* Test Cases */,
+				1B03304810B0CD6D00B28E3A /* Tests */,
 				080E96DDFE201D6D7F000001 /* Classes */,
 				1BA3268110546C9700276F57 /* Other Sources */,
 				1BA325D210545CA600276F57 /* Resources */,
@@ -1673,23 +1688,23 @@
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		1B03304210B0CD3C00B28E3A /* MetaZKitTest */ = {
+		1B03304210B0CD3C00B28E3A /* MetaZTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1B03304710B0CD3D00B28E3A /* Build configuration list for PBXNativeTarget "MetaZKitTest" */;
+			buildConfigurationList = 1B03304710B0CD3D00B28E3A /* Build configuration list for PBXNativeTarget "MetaZTests" */;
 			buildPhases = (
 				1B03303E10B0CD3C00B28E3A /* Resources */,
 				1B03303F10B0CD3C00B28E3A /* Sources */,
 				1B03304010B0CD3C00B28E3A /* Frameworks */,
-				1B03304110B0CD3C00B28E3A /* ShellScript */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5E0000072B00000000000001 /* PBXTargetDependency */,
 			);
-			name = MetaZKitTest;
-			productName = MetaZKitTest;
-			productReference = 1B03304310B0CD3C00B28E3A /* MetaZKitTest.octest */;
-			productType = "com.apple.product-type.bundle";
+			name = MetaZTests;
+			productName = MetaZTests;
+			productReference = 1B03304310B0CD3C00B28E3A /* MetaZTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		1B3185A01841E9D6001EDE79 /* OSXNotificationPlugin */ = {
 			isa = PBXNativeTarget;
@@ -1907,7 +1922,7 @@
 				8D1107260486CEB800E47090 /* MetaZ */,
 				1BA325C310545ACA00276F57 /* MetaZKit */,
 				1BEA6E71106EF2A0004B1A7F /* AtomicParsley */,
-				1B03304210B0CD3C00B28E3A /* MetaZKitTest */,
+				1B03304210B0CD3C00B28E3A /* MetaZTests */,
 				1B2022F810B393CA00EE548A /* Plist Marcos */,
 				1BD562061648F17C00F9C579 /* AlertWindowPlugin */,
 				1B3185A01841E9D6001EDE79 /* OSXNotificationPlugin */,
@@ -2034,19 +2049,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		1B03304110B0CD3C00B28E3A /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
-		};
 		1B2022FC10B393FD00EE548A /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2192,6 +2194,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E0000032B00000000000001 /* MimeTypePatternTests.m in Sources */,
+				5E0000042B00000000000001 /* Base64URLTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2379,6 +2383,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		5E0000072B00000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
+			targetProxy = 5E0000062B00000000000001 /* PBXContainerItemProxy */;
+		};
 		1B20239310B395FA00EE548A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1B2022F810B393CA00EE548A /* Plist Marcos */;
@@ -2586,55 +2595,18 @@
 		1B03304510B0CD3D00B28E3A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Cocoa.framework/Headers/Cocoa.h";
-				INFOPLIST_FILE = "Framework/Test-Info.plist";
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INSTALL_PATH = "$(USER_LIBRARY_DIR)/Bundles";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Cocoa,
-					"-framework",
-					SenTestingKit,
-				);
-				PRODUCT_NAME = MetaZKitTest;
-				WRAPPER_EXTENSION = octest;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = MetaZTests;
 			};
 			name = Debug;
 		};
 		1B03304610B0CD3D00B28E3A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
-				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Cocoa.framework/Headers/Cocoa.h";
-				INFOPLIST_FILE = "Framework/Test-Info.plist";
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INSTALL_PATH = "$(USER_LIBRARY_DIR)/Bundles";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Cocoa,
-					"-framework",
-					SenTestingKit,
-				);
-				PRODUCT_NAME = MetaZKitTest;
-				WRAPPER_EXTENSION = octest;
-				ZERO_LINK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = MetaZTests;
 			};
 			name = Release;
 		};
@@ -2916,29 +2888,9 @@
 		1B44938410C95B0A00B9C751 /* Remote Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
-				GCC_MODEL_TUNING = G5;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Cocoa.framework/Headers/Cocoa.h";
-				INFOPLIST_FILE = "Framework/Test-Info.plist";
-				INFOPLIST_OTHER_PREPROCESSOR_FLAGS = "-C";
-				INFOPLIST_PREFIX_HEADER = "$(CONFIGURATION_TEMP_DIR)/Plist Marcos.build/PlistMacros.h";
-				INSTALL_PATH = "$(USER_LIBRARY_DIR)/Bundles";
-				OTHER_LDFLAGS = (
-					"-framework",
-					Cocoa,
-					"-framework",
-					SenTestingKit,
-				);
-				PRODUCT_NAME = MetaZKitTest;
-				SYMROOT = /Volumes/ibsoar/Documents/MetaZ;
-				WRAPPER_EXTENSION = octest;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = MetaZTests;
 			};
 			name = "Remote Debug";
 		};
@@ -3647,7 +3599,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1B03304710B0CD3D00B28E3A /* Build configuration list for PBXNativeTarget "MetaZKitTest" */ = {
+		1B03304710B0CD3D00B28E3A /* Build configuration list for PBXNativeTarget "MetaZTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1B03304510B0CD3D00B28E3A /* Debug */,
