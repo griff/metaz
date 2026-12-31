@@ -52,6 +52,18 @@ carthage bootstrap
 After those two steps you should be able to compile the project with Xcode
 normally.
 
+## Testing
+
+The tests are in the `Tests` folder and can be written in Objective-C or Swift
+with XCTest. Add new files to the `MetaZTests` target. To run the tests, choose
+the `MetaZTests` scheme in Xcode and press Command-U, or use:
+
+```
+xcodebuild test -scheme MetaZTests -destination platform=macOS
+```
+
+They also run on GitHub for every pull request.
+
 ## Contribution steps
 
 We follow [GitHub flow][flow], as a workflow. Basically:

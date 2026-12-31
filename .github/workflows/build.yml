@@ -16,6 +16,9 @@ jobs:
     - name: Setup | Install
       run: |
         carthage bootstrap
+    - name: Test
+      run: |
+        xcodebuild test -scheme MetaZTests -destination platform=macOS
     - name: Build
       env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}

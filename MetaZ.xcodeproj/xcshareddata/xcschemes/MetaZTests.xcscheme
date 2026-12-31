@@ -17,8 +17,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1B03304210B0CD3C00B28E3A"
-               BuildableName = "MetaZKitTest.octest"
-               BlueprintName = "MetaZKitTest"
+               BuildableName = "MetaZTests.xctest"
+               BlueprintName = "MetaZTests"
                ReferencedContainer = "container:MetaZ.xcodeproj">
             </BuildableReference>
          </TestableReference>
