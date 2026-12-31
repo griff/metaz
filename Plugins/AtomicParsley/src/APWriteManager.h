@@ -43,6 +43,7 @@
 {
     APWriteOperationsController* controller;
     NSString* pictureFile;
+    NSMutableString* unreadOutput;
 }
 
 + (id)taskWithController:(APWriteOperationsController*)controller
