@@ -49,6 +49,20 @@
 		1B03325610B15FF100B28E3A /* StopProgressOn.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B03325510B15FF100B28E3A /* StopProgressOn.png */; };
 		1B040C14107F9DA20027FA0D /* mp4chaps in Resources */ = {isa = PBXBuildFile; fileRef = 1B040C13107F9DA20027FA0D /* mp4chaps */; };
 		1B040C3E107FC7480027FA0D /* MZTimeCode.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B040C3C107FC7480027FA0D /* MZTimeCode.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5E0000022D00000000000001 /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF40224048024001457CE /* Search.swift */; };
+		5E0000032D00000000000001 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF40124048024001457CE /* Plugin.swift */; };
+		5E0000042D00000000000001 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF40024048024001457CE /* JSON.swift */; };
+		5E0000052D00000000000001 /* Token.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF40424048024001457CE /* Token.swift */; };
+		5E0000062D00000000000001 /* TheTVDBTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000012D00000000000001 /* TheTVDBTests.swift */; };
+		5E00000F2D00000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
+		5E0000132D00000000000001 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1048240604020018DB18 /* Plugin.swift */; };
+		5E0000142D00000000000001 /* MovieSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1053240615DA0018DB18 /* MovieSearch.swift */; };
+		5E0000152D00000000000001 /* TVSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B104A240604020018DB18 /* TVSearch.swift */; };
+		5E0000162D00000000000001 /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1046240604020018DB18 /* Configuration.swift */; };
+		5E0000172D00000000000001 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7B1047240604020018DB18 /* JSON.swift */; };
+		5E0000182D00000000000001 /* TheMovieDbTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000122D00000000000001 /* TheMovieDbTests.swift */; };
+		5E0000212D00000000000001 /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
+		5E0000252D00000000000001 /* ContentRatingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000242D00000000000001 /* ContentRatingTests.swift */; };
 		1B040C3F107FC7480027FA0D /* MZTimeCode.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B040C3D107FC7480027FA0D /* MZTimeCode.m */; };
 		1B040C42107FD1110027FA0D /* MZTimedTextItem.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B040C40107FD1110027FA0D /* MZTimedTextItem.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B040C43107FD1110027FA0D /* MZTimedTextItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B040C41107FD1110027FA0D /* MZTimedTextItem.m */; };
@@ -443,6 +457,20 @@
 			remoteGlobalIDString = 5D00000E2AF0000000000001;
 			remoteInfo = TheSportsDB;
 		};
+		5E0000102D00000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BA325C310545ACA00276F57;
+			remoteInfo = MetaZKit;
+		};
+		5E0000222D00000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BA325C310545ACA00276F57;
+			remoteInfo = MetaZKit;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -495,6 +523,11 @@
 		1B0330AC10B1010700B28E3A /* NSDate+UTC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDate+UTC.m"; sourceTree = "<group>"; };
 		1B0331A410B13DC800B28E3A /* ToolTipLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ToolTipLabel.h; sourceTree = "<group>"; };
 		1B0331A510B13DC800B28E3A /* ToolTipLabel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ToolTipLabel.m; sourceTree = "<group>"; };
+		5E0000012D00000000000001 /* TheTVDBTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TheTVDBTests.swift; sourceTree = "<group>"; };
+		5E0000072D00000000000001 /* TheTVDBTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheTVDBTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E0000122D00000000000001 /* TheMovieDbTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TheMovieDbTests.swift; sourceTree = "<group>"; };
+		5E0000192D00000000000001 /* TheMovieDbTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheMovieDbTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E0000242D00000000000001 /* ContentRatingTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentRatingTests.swift; sourceTree = "<group>"; };
 		1B0331A710B13F8000B28E3A /* ToolTipButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ToolTipButton.h; sourceTree = "<group>"; };
 		1B0331A810B13F8000B28E3A /* ToolTipButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ToolTipButton.m; sourceTree = "<group>"; };
 		1B03323510B14B6B00B28E3A /* RevealHover.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = RevealHover.png; path = App/resources/RevealHover.png; sourceTree = "<group>"; };
@@ -830,6 +863,22 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		5E00001C2D00000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E0000212D00000000000001 /* MetaZKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E00000A2D00000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E00000F2D00000000000001 /* MetaZKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1B03304010B0CD3C00B28E3A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1032,6 +1081,8 @@
 				8D1107320486CEB800E47090 /* MetaZ.app */,
 				1BEA6E72106EF2A0004B1A7F /* AtomicParsley.mzdataprovider */,
 				1B03304310B0CD3C00B28E3A /* MetaZTests.xctest */,
+				5E0000192D00000000000001 /* TheMovieDbTests.xctest */,
+				5E0000072D00000000000001 /* TheTVDBTests.xctest */,
 				1BD562071648F17C00F9C579 /* AlertWindow.mzactions */,
 				1B3185B21841E9D6001EDE79 /* OSXNotification.mzactions */,
 				1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */,
@@ -1044,6 +1095,9 @@
 		1B03304810B0CD6D00B28E3A /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				5E0000242D00000000000001 /* ContentRatingTests.swift */,
+				5E0000122D00000000000001 /* TheMovieDbTests.swift */,
+				5E0000012D00000000000001 /* TheTVDBTests.swift */,
 				5E0000022B00000000000001 /* Base64URLTests.swift */,
 				5E0000012B00000000000001 /* MimeTypePatternTests.m */,
 			);
@@ -1871,6 +1925,40 @@
 			productReference = 5D00000B2AF0000000000001 /* TheSportsDB.mzsearchprovider */;
 			productType = "com.apple.product-type.bundle";
 		};
+		5E0000082D00000000000001 /* TheTVDBTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E00000B2D00000000000001 /* Build configuration list for PBXNativeTarget "TheTVDBTests" */;
+			buildPhases = (
+				5E0000092D00000000000001 /* Sources */,
+				5E00000A2D00000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E0000112D00000000000001 /* PBXTargetDependency */,
+			);
+			name = TheTVDBTests;
+			productName = TheTVDBTests;
+			productReference = 5E0000072D00000000000001 /* TheTVDBTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5E00001A2D00000000000001 /* TheMovieDbTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E00001D2D00000000000001 /* Build configuration list for PBXNativeTarget "TheMovieDbTests" */;
+			buildPhases = (
+				5E00001B2D00000000000001 /* Sources */,
+				5E00001C2D00000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E0000232D00000000000001 /* PBXTargetDependency */,
+			);
+			name = TheMovieDbTests;
+			productName = TheMovieDbTests;
+			productReference = 5E0000192D00000000000001 /* TheMovieDbTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1923,6 +2011,8 @@
 				1BA325C310545ACA00276F57 /* MetaZKit */,
 				1BEA6E71106EF2A0004B1A7F /* AtomicParsley */,
 				1B03304210B0CD3C00B28E3A /* MetaZTests */,
+				5E00001A2D00000000000001 /* TheMovieDbTests */,
+				5E0000082D00000000000001 /* TheTVDBTests */,
 				1B2022F810B393CA00EE548A /* Plist Marcos */,
 				1BD562061648F17C00F9C579 /* AlertWindowPlugin */,
 				1B3185A01841E9D6001EDE79 /* OSXNotificationPlugin */,
@@ -2190,6 +2280,32 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5E00001B2D00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E0000132D00000000000001 /* Plugin.swift in Sources */,
+				5E0000142D00000000000001 /* MovieSearch.swift in Sources */,
+				5E0000152D00000000000001 /* TVSearch.swift in Sources */,
+				5E0000162D00000000000001 /* Configuration.swift in Sources */,
+				5E0000172D00000000000001 /* JSON.swift in Sources */,
+				5E0000182D00000000000001 /* TheMovieDbTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0000092D00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E0000022D00000000000001 /* Search.swift in Sources */,
+				5E0000032D00000000000001 /* Plugin.swift in Sources */,
+				5E0000042D00000000000001 /* JSON.swift in Sources */,
+				5E0000052D00000000000001 /* Token.swift in Sources */,
+				5E0000062D00000000000001 /* TheTVDBTests.swift in Sources */,
+				5E0000252D00000000000001 /* ContentRatingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1B03303F10B0CD3C00B28E3A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2497,6 +2613,16 @@
 			isa = PBXTargetDependency;
 			target = 5D00000E2AF0000000000001 /* TheSportsDB */;
 			targetProxy = 5D00000F2AF0000000000001 /* PBXContainerItemProxy */;
+		};
+		5E0000112D00000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
+			targetProxy = 5E0000102D00000000000001 /* PBXContainerItemProxy */;
+		};
+		5E0000232D00000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BA325C310545ACA00276F57 /* MetaZKit */;
+			targetProxy = 5E0000222D00000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3596,6 +3722,60 @@
 			};
 			name = Release;
 		};
+		5E00000C2D00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = TheTVDBTests;
+			};
+			name = Debug;
+		};
+		5E00000D2D00000000000001 /* Remote Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = TheTVDBTests;
+			};
+			name = "Remote Debug";
+		};
+		5E00000E2D00000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = TheTVDBTests;
+			};
+			name = Release;
+		};
+		5E00001E2D00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = TheMovieDbTests;
+			};
+			name = Debug;
+		};
+		5E00001F2D00000000000001 /* Remote Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = TheMovieDbTests;
+			};
+			name = "Remote Debug";
+		};
+		5E0000202D00000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.maven-group.${PRODUCT_NAME:identifier}";
+				PRODUCT_NAME = TheMovieDbTests;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -3715,6 +3895,26 @@
 				5D00001C2AF0000000000001 /* Debug */,
 				5D00001D2AF0000000000001 /* Remote Debug */,
 				5D00001E2AF0000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E00000B2D00000000000001 /* Build configuration list for PBXNativeTarget "TheTVDBTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E00000C2D00000000000001 /* Debug */,
+				5E00000D2D00000000000001 /* Remote Debug */,
+				5E00000E2D00000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E00001D2D00000000000001 /* Build configuration list for PBXNativeTarget "TheMovieDbTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E00001E2D00000000000001 /* Debug */,
+				5E00001F2D00000000000001 /* Remote Debug */,
+				5E0000202D00000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

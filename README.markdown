@@ -55,8 +55,9 @@ normally.
 ## Testing
 
 The tests are in the `Tests` folder and can be written in Objective-C or Swift
-with XCTest. Add new files to the `MetaZTests` target. To run the tests, choose
-the `MetaZTests` scheme in Xcode and press Command-U, or use:
+with XCTest. Add new files to the `MetaZTests` target, or to `TheTVDBTests` or
+`TheMovieDbTests` if they test the code of that search plug-in. To run all tests,
+choose the `MetaZTests` scheme in Xcode and press Command-U, or use:
 
 ```
 xcodebuild test -scheme MetaZTests -destination platform=macOS
