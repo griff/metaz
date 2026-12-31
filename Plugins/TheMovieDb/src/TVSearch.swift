@@ -32,7 +32,7 @@ import MetaZKit
         // `.urlQueryAllowed` keeps characters like & that end the query
         guard let name = series.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(series) }
-        let url_s = "\(Plugin.BasePath)/search/tv?api_key=\(Plugin.API_KEY)&query=\(name)"
+        let url_s = "\(Plugin.BasePath)/search/tv?\(Plugin.keyParameter)query=\(name)"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
         guard let response = try request(url, type: PagedResultsJSON<IdNameJSON>.self)
             else { throw SearchError.URLSession(url) }
@@ -40,7 +40,7 @@ import MetaZKit
     }
 
     func fetch(seriesInfo id: Int64) throws -> TVShowDetailsJSON {
-        let url_s = "\(Plugin.BasePath)/tv/\(id)?api_key=\(Plugin.API_KEY)&append_to_response=content_ratings,credits,images"
+        let url_s = "\(Plugin.BasePath)/tv/\(id)?\(Plugin.keyParameter)append_to_response=content_ratings,credits,images"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
         guard let response = try request(url, type: TVShowDetailsJSON.self)
             else { throw SearchError.URLSession(url) }
@@ -48,7 +48,7 @@ import MetaZKit
     }
 
     func fetch(series id: Int64, season: Int) throws -> SeasonDetailsJSON {
-        let url_s = "\(Plugin.BasePath)/tv/\(id)/season/\(season)?api_key=\(Plugin.API_KEY)&append_to_response=credits,images"
+        let url_s = "\(Plugin.BasePath)/tv/\(id)/season/\(season)?\(Plugin.keyParameter)append_to_response=credits,images"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
         guard let response = try request(url, type: SeasonDetailsJSON.self)
             else { throw SearchError.URLSession(url) }
@@ -56,7 +56,7 @@ import MetaZKit
     }
 
     func fetch(series id: Int64, season: Int, episode: Int) throws -> EpisodeJSON {
-        let url_s = "\(Plugin.BasePath)/tv/\(id)/season/\(season)/episode/\(episode)?api_key=\(Plugin.API_KEY)&append_to_response=credits,images"
+        let url_s = "\(Plugin.BasePath)/tv/\(id)/season/\(season)/episode/\(episode)?\(Plugin.keyParameter)append_to_response=credits,images"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
         guard let response = try request(url, type: EpisodeJSON.self)
             else { throw SearchError.URLSession(url) }
@@ -109,6 +109,10 @@ import MetaZKit
     }
 
     // MARK: -
+
+    override public var requestHeaders : [String: String] {
+        return Plugin.requestHeaders
+    }
 
     override public func do_search() throws {
         let series = try fetch(series: tvShow)

@@ -87,6 +87,7 @@
 		1B0DEEC1106139E8009D293F /* ZoomActualSize.tif in Resources */ = {isa = PBXBuildFile; fileRef = 1B0DEEBB106139E8009D293F /* ZoomActualSize.tif */; };
 		1B0DEEC2106139E8009D293F /* ZoomIn.tif in Resources */ = {isa = PBXBuildFile; fileRef = 1B0DEEBC106139E8009D293F /* ZoomIn.tif */; };
 		1B0DEEC3106139E8009D293F /* ZoomOut.tif in Resources */ = {isa = PBXBuildFile; fileRef = 1B0DEEBD106139E8009D293F /* ZoomOut.tif */; };
+		5E0000043100000000000001 /* tmdb.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E0000033100000000000001 /* tmdb.png */; };
 		1B0E593424071D6900534F2F /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B0E593224071D6900534F2F /* logo.png */; };
 		1B0F08A31F632A2D00032E83 /* GTMLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B0F089D1F632A2D00032E83 /* GTMLogger.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B0F08A41F632A2D00032E83 /* GTMLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B0F089E1F632A2D00032E83 /* GTMLogger.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
@@ -153,6 +154,7 @@
 		1B7FF3DE24047DE4001457CE /* RemoteData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3D924047DE4001457CE /* RemoteData.swift */; };
 		1B7FF3DF24047DE5001457CE /* Array-safe-get.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3DA24047DE4001457CE /* Array-safe-get.swift */; };
 		1B7FF3E024047DE5001457CE /* URLSession-dataSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3DB24047DE4001457CE /* URLSession-dataSync.swift */; };
+		5E0000023100000000000001 /* PluginSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0000013100000000000001 /* PluginSettingsView.swift */; };
 		1B7FF3E124047DE5001457CE /* SearchDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3DC24047DE4001457CE /* SearchDelegate.swift */; };
 		1B7FF3E224047DE5001457CE /* String-matches-mimetype-pattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7FF3DD24047DE4001457CE /* String-matches-mimetype-pattern.swift */; };
 		1B7FF3EE24047EE3001457CE /* MetaZKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BA325C410545ACA00276F57 /* MetaZKit.framework */; };
@@ -570,6 +572,7 @@
 		1B0DEEBB106139E8009D293F /* ZoomActualSize.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = ZoomActualSize.tif; path = App/resources/ZoomActualSize.tif; sourceTree = SOURCE_ROOT; };
 		1B0DEEBC106139E8009D293F /* ZoomIn.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = ZoomIn.tif; path = App/resources/ZoomIn.tif; sourceTree = SOURCE_ROOT; };
 		1B0DEEBD106139E8009D293F /* ZoomOut.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = ZoomOut.tif; path = App/resources/ZoomOut.tif; sourceTree = SOURCE_ROOT; };
+		5E0000033100000000000001 /* tmdb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = tmdb.png; path = Plugins/TheMovieDb/resources/tmdb.png; sourceTree = SOURCE_ROOT; };
 		1B0E593224071D6900534F2F /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = Plugins/TheMovieDb/resources/logo.png; sourceTree = SOURCE_ROOT; };
 		1B0F089D1F632A2D00032E83 /* GTMLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GTMLogger.h; sourceTree = "<group>"; };
 		1B0F089E1F632A2D00032E83 /* GTMLogger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GTMLogger.m; sourceTree = "<group>"; };
@@ -692,6 +695,7 @@
 		1B7FF3D924047DE4001457CE /* RemoteData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RemoteData.swift; sourceTree = "<group>"; };
 		1B7FF3DA24047DE4001457CE /* Array-safe-get.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Array-safe-get.swift"; sourceTree = "<group>"; };
 		1B7FF3DB24047DE4001457CE /* URLSession-dataSync.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLSession-dataSync.swift"; sourceTree = "<group>"; };
+		5E0000013100000000000001 /* PluginSettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PluginSettingsView.swift; sourceTree = "<group>"; };
 		1B7FF3DC24047DE4001457CE /* SearchDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchDelegate.swift; sourceTree = "<group>"; };
 		1B7FF3DD24047DE4001457CE /* String-matches-mimetype-pattern.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "String-matches-mimetype-pattern.swift"; sourceTree = "<group>"; };
 		1B7FF3F324047EE3001457CE /* TheTVDB.mzsearchprovider */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheTVDB.mzsearchprovider; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -993,6 +997,7 @@
 				1BD55C601648431D00F9C579 /* MZScriptActionsPlugin.h */,
 				1BD55C611648431D00F9C579 /* MZScriptActionsPlugin.m */,
 				1B7FF3DC24047DE4001457CE /* SearchDelegate.swift */,
+				5E0000013100000000000001 /* PluginSettingsView.swift */,
 				1B7FF40B24059A43001457CE /* Search.swift */,
 				1B0604AB1199E24700589ACE /* MZSearchProviderPlugin.h */,
 				1B0604AC1199E24700589ACE /* MZSearchProviderPlugin.m */,
@@ -1117,6 +1122,7 @@
 			isa = PBXGroup;
 			children = (
 				1B0E593224071D6900534F2F /* logo.png */,
+				5E0000033100000000000001 /* tmdb.png */,
 			);
 			path = resources;
 			sourceTree = "<group>";
@@ -2044,6 +2050,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1B0E593424071D6900534F2F /* logo.png in Resources */,
+				5E0000043100000000000001 /* tmdb.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2395,6 +2402,7 @@
 				1BFA198F240CAAEA002D3E48 /* Normalize.swift in Sources */,
 				1BD55C5F16483F5E00F9C579 /* MZActionsPlugin.m in Sources */,
 				1B7FF3E124047DE5001457CE /* SearchDelegate.swift in Sources */,
+				5E0000023100000000000001 /* PluginSettingsView.swift in Sources */,
 				1B7FF3DE24047DE4001457CE /* RemoteData.swift in Sources */,
 				1BD55C631648431D00F9C579 /* MZScriptActionsPlugin.m in Sources */,
 				1BD55C671648466700F9C579 /* NSError+MZScriptError.m in Sources */,

@@ -59,6 +59,25 @@ private class FixtureSearch: Search {
     }
 }
 
+/// Answers logins with a token that is named after the number of logins
+private class LoginProtocol: URLProtocol {
+    static var logins = [[String: String]]()
+    override class func canInit(with request: URLRequest) -> Bool { return true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { return request }
+    override func startLoading() {
+        var body = Data(), buffer = [UInt8](repeating: 0, count: 1000)
+        let stream = request.httpBodyStream!
+        stream.open()
+        while case let count = stream.read(&buffer, maxLength: buffer.count), count > 0 { body.append(contentsOf: buffer[..<count]) }
+        LoginProtocol.logins.append((try? JSONDecoder().decode([String: String].self, from: body)) ?? [:])
+        let expires = Data(#"{"exp":\#(Date().timeIntervalSince1970 + 1000)}"#.utf8).base64EncodedString().replacingOccurrences(of: "=", with: "")
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(#"{"status":"success","data":{"token":"\#(LoginProtocol.logins.count).\#(expires).x"}}"#.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
 class TheTVDBTests: XCTestCase {
     private let recorder = Recorder()
 
@@ -132,6 +151,28 @@ class TheTVDBTests: XCTestCase {
             guard case SearchError.Canceled = $0 else { return XCTFail("\($0)") }
         }
         XCTAssertTrue(recorder.results.isEmpty)
+    }
+
+    func testEnteredAPIKeyIsUsed() {
+        let defaults = UserDefaults.standard
+        URLProtocol.registerClass(LoginProtocol.self)
+        defer {
+            URLProtocol.unregisterClass(LoginProtocol.self)
+            defaults.removeObject(forKey: Token.apiKeyDefault)
+            defaults.removeObject(forKey: Token.pinDefault)
+        }
+        let provider = Token.TokenProvider()
+        // The PIN belongs to the entered key
+        defaults.set("1234", forKey: Token.pinDefault)
+        let first = provider.token?.value
+        XCTAssertNotNil(first)
+        XCTAssertEqual(provider.token?.value, first)
+        // A token is only for the key it was made with
+        defaults.set(" own-key ", forKey: Token.apiKeyDefault)
+        XCTAssertNotEqual(provider.token?.value, first)
+        defaults.removeObject(forKey: Token.pinDefault)
+        XCTAssertNotNil(provider.token)
+        XCTAssertEqual(LoginProtocol.logins, [["apikey": ""], ["apikey": "own-key", "pin": "1234"], ["apikey": "own-key"]])
     }
 
     func testLoginResponse() throws {

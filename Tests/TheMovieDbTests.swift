@@ -43,6 +43,20 @@ private class FixtureSearch: TVSearch {
     }
 }
 
+/// Answers every request with no results
+private class RequestRecorder: URLProtocol {
+    static var requests = [URLRequest]()
+    override class func canInit(with request: URLRequest) -> Bool { return true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { return request }
+    override func startLoading() {
+        RequestRecorder.requests.append(request)
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(#"{"page":1,"total_pages":1,"total_results":0,"results":[]}"#.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
 class TheMovieDbTests: XCTestCase {
     private let recorder = Recorder()
 
@@ -57,6 +71,32 @@ class TheMovieDbTests: XCTestCase {
         let url = try XCTUnwrap(try search().urls.first)
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "query" }
         XCTAssertEqual(query?.value, "A & B")
+    }
+
+    func testEnteredTokenIsUsed() throws {
+        URLProtocol.registerClass(RequestRecorder.self)
+        defer {
+            URLProtocol.unregisterClass(RequestRecorder.self)
+            UserDefaults.standard.removeObject(forKey: Plugin.accessTokenDefault)
+        }
+        let requests = { () throws -> [URLRequest] in
+            RequestRecorder.requests = []
+            try TVSearch(show: "Show", delegate: self.recorder).do_search()
+            try MovieSearch(title: "Movie", delegate: self.recorder).do_search()
+            _ = Configuration().value
+            XCTAssertEqual(RequestRecorder.requests.count, 3)
+            return RequestRecorder.requests
+        }
+        for request in try requests() {
+            XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
+            XCTAssertTrue(request.url!.query!.contains("api_key="))
+        }
+        UserDefaults.standard.set(" own-token ", forKey: Plugin.accessTokenDefault)
+        for request in try requests() {
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer own-token")
+            XCTAssertFalse(request.url!.absoluteString.contains("api_key"))
+            XCTAssertFalse(request.url!.absoluteString.contains("own-token"))
+        }
     }
 
     func testEpisodes() throws {

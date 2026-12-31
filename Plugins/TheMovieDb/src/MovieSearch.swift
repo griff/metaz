@@ -29,7 +29,7 @@ import MetaZKit
         // `.urlQueryAllowed` keeps characters like & that end the query
         guard let name = movies.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(movies) }
-        var url_s = "\(Plugin.BasePath)/search/movie?api_key=\(Plugin.API_KEY)&query=\(name)"
+        var url_s = "\(Plugin.BasePath)/search/movie?\(Plugin.keyParameter)query=\(name)"
         if let y = year {
             url_s += "&year=\(y)"
         }
@@ -40,7 +40,7 @@ import MetaZKit
     }
 
     func fetch(movieInfo id: Int64) throws -> MovieDetailsJSON {
-        let url_s = "\(Plugin.BasePath)/movie/\(id)?api_key=\(Plugin.API_KEY)&append_to_response=credits,images"
+        let url_s = "\(Plugin.BasePath)/movie/\(id)?\(Plugin.keyParameter)append_to_response=credits,images"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
         guard let response = try request(url, type: MovieDetailsJSON.self)
             else { throw SearchError.URLSession(url) }
@@ -48,6 +48,10 @@ import MetaZKit
     }
 
     // MARK: -
+
+    override public var requestHeaders : [String: String] {
+        return Plugin.requestHeaders
+    }
 
     override public func do_search() throws {
         let movies = try fetch(movies: title, year: year)

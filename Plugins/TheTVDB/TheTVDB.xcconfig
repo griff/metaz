@@ -3,7 +3,8 @@
 // The TheTVDB v4 API key is not stored in the repository. Copy
 // Secrets.xcconfig.example to Secrets.xcconfig (which is gitignored) and put
 // your key in it. Without a key the plugin builds but reports a missing key
-// when it is used.
+// when it is used, unless the user has entered one in the plugin's settings.
+// That one always takes precedence.
 //
 // Note that the key is still compiled into the built app's Info.plist, so it
 // cannot be kept secret from people who have the app. Only the repository is

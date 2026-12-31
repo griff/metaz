@@ -9,11 +9,33 @@ import Foundation
 import MetaZKit
 
 class Token {
+    /// User defaults holding the key and PIN entered in the plugin's settings
+    static let apiKeyDefault = "TheTVDBAPIKey"
+    static let pinDefault = "TheTVDBPIN"
+
+    /// What to log in with. `pin` is only for keys that need a subscriber's PIN.
+    struct Credentials : Codable, Equatable {
+        let apikey: String
+        let pin: String?
+    }
+
+    /// The key entered in the plugin's settings, else the one MetaZ was built with
+    static var credentials : Credentials {
+        let entered = { (key: String) -> String? in
+            guard let value = UserDefaults.standard.string(forKey: key)?.normalize(), !value.isEmpty
+                else { return nil }
+            return value
+        }
+        guard let key = entered(apiKeyDefault)
+            else { return Credentials(apikey: builtInAPIKey, pin: nil) }
+        return Credentials(apikey: key, pin: entered(pinDefault))
+    }
+
     /// TheTVDB v4 project API key, injected into the plugin's Info.plist at
     /// build time from the gitignored Plugins/TheTVDB/Secrets.xcconfig (see
     /// Secrets.xcconfig.example). Keys issued for the retired v2/v3 API are not
     /// accepted by v4.
-    public static var API_KEY: String {
+    private static var builtInAPIKey: String {
         let key = Bundle(for: Token.self).object(forInfoDictionaryKey: "TheTVDBAPIKey") as? String
         return key?.trimmingCharacters(in: .whitespaces) ?? ""
     }
@@ -28,22 +50,23 @@ class Token {
     public class TokenProvider {
         private let tokenQueue : DispatchQueue
         private var currentToken : Token?
+        private var currentCredentials : Credentials?
         
         init() {
             tokenQueue = DispatchQueue(label: "io.metaz.TheTVDBTokenQueue")
-            if let token = UserDefaults.standard.string(forKey: "TheTVDB4") {
-                currentToken = Token(token)
-            }
+            // Earlier versions saved the token, but not which key it was for
+            UserDefaults.standard.removeObject(forKey: "TheTVDB4")
         }
         
         public var token: Token? {
             get {
                 return tokenQueue.sync {
-                    if let result = currentToken, result.valid() {
+                    let credentials = Token.credentials
+                    if let result = currentToken, result.valid(), credentials == currentCredentials {
                         return result
-                    } else if let result = login() {
-                        UserDefaults.standard.set(result.value, forKey: "TheTVDB4")
+                    } else if let result = login(credentials) {
                         currentToken = result
+                        currentCredentials = credentials
                         return result
                     } else {
                         return nil
@@ -52,11 +75,8 @@ class Token {
             }
         }
         
-        private func login() -> Token? {
-            struct Login : Codable {
-                let apikey: String
-            }
-            guard let key = try? JSONEncoder().encode(Login(apikey: Token.API_KEY))
+        private func login(_ credentials: Credentials) -> Token? {
+            guard let key = try? JSONEncoder().encode(credentials)
                 else { return nil }
             guard let url = URL(string: "\(Search.basePath)/login") else { return nil }
             let headers = ["Content-Type": "application/json",

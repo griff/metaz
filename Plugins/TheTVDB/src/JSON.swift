@@ -123,9 +123,9 @@ enum TheTVDBError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .MissingAPIKey:
-            return "No TheTVDB API key. Copy Plugins/TheTVDB/Secrets.xcconfig.example to Secrets.xcconfig, add a key and rebuild."
+            return "No TheTVDB API key. Enter one in the plug-in's settings, or copy Plugins/TheTVDB/Secrets.xcconfig.example to Secrets.xcconfig, add a key and rebuild."
         case .MissingToken:
-            return "Unable to log in to TheTVDB. Check the API key and the network connection."
+            return "Unable to log in to TheTVDB. Check the API key and PIN in the plug-in's settings, and the network connection."
         }
     }
 }

@@ -9,6 +9,7 @@
 #import "AtomicParsleyPlugin.h"
 #import "APWriteManager.h"
 #import "APReadDataTask.h"
+#import <MetaZKit/MetaZKit-Swift.h>
 
 @interface AtomicParsleyPlugin ()
 
@@ -402,6 +403,21 @@
 - (BOOL)isBuiltIn
 {
     return YES;
+}
+
+- (NSView *)loadPreferencesView
+{
+    if(![self preferencesView])
+    {
+        NSArray* credits = [NSArray arrayWithObjects:
+            [MZPluginSettingsView text:@"Tags are read and written with AtomicParsley, which is licensed under the GNU General Public License, version 2."],
+            [MZPluginSettingsView link:@"AtomicParsley on GitHub" url:@"https://github.com/wez/atomicparsley"],
+            [MZPluginSettingsView text:@"Chapters are read and written with mp4chaps from MP4v2, which is licensed under the Mozilla Public License, version 1.1. It has been changed for MetaZ."],
+            [MZPluginSettingsView link:@"MP4v2 for MetaZ on GitHub" url:@"https://github.com/jmcintyre/mp4v2"],
+            nil];
+        [self setPreferencesView:[[MZPluginSettingsView alloc] initWithSettings:[NSArray array] credits:credits]];
+    }
+    return [self preferencesView];
 }
 
 -(NSArray *)providedTags

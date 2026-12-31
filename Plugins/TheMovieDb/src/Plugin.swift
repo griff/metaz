@@ -10,7 +10,27 @@ import MetaZKit
 
 
 @objc(TheMovieDbPlugin) public class Plugin : MZSearchProviderPlugin, NSUserInterfaceValidations {
-    public static let API_KEY = "a2d6b9d31ed78237618c953eb2df504d"
+    /// MetaZ's own key
+    private static let API_KEY = "a2d6b9d31ed78237618c953eb2df504d"
+
+    /// User default holding the API Read Access Token entered in the plugin's settings
+    static let accessTokenDefault = "TheMovieDbAccessToken"
+
+    private static var accessToken : String? {
+        guard let entered = UserDefaults.standard.string(forKey: accessTokenDefault)?.normalize(), !entered.isEmpty
+            else { return nil }
+        return entered
+    }
+
+    /// Start of the query of every request: MetaZ's key, or nothing with the user's own token
+    static var keyParameter : String {
+        return accessToken == nil ? "api_key=\(API_KEY)&" : ""
+    }
+
+    static var requestHeaders : [String: String] {
+        return accessToken.map { ["Authorization": "Bearer \($0)"] } ?? [:]
+    }
+
     public static let BasePath = "https://api.themoviedb.org/3";
 
     public static let TMDbMovieIdTagIdent = "tmdbMovieId"
@@ -74,6 +94,30 @@ import MetaZKit
         return true
     }
     
+    // MARK: - Settings
+
+    override public func loadPreferencesView() -> NSView! {
+        if preferencesView() == nil {
+            let logo = NSImageView()
+            if let image = Bundle(for: Plugin.self).image(forResource: "tmdb") {
+                image.size = NSSize(width: 160, height: 160 * image.size.height / image.size.width)
+                logo.image = image
+            }
+            logo.setAccessibilityLabel("TMDB")
+            setPreferencesView(PluginSettingsView(
+                settings: PluginSettingsView.field(label: "API Read Access Token", userDefault: Plugin.accessTokenDefault, placeholder: "MetaZ's key")
+                    + [PluginSettingsView.help("Commercial use needs an agreement with TMDB and your own token. "
+                        + "Leave this empty to use MetaZ's key. TMDB's shorter API key doesn't work here."),
+                       PluginSettingsView.link("Get a Token…", url: "https://www.themoviedb.org/settings/api")],
+                credits: [logo,
+                          PluginSettingsView.text("This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."),
+                          PluginSettingsView.link("Visit TMDB", url: "https://www.themoviedb.org")]))
+        }
+        return preferencesView()
+    }
+
+    // MARK: - Searching
+
     override public func supportedSearchTags() -> [MZTag] {
         return [
             MZTag.lookup(withIdentifier: MZVideoTypeTagIdent)!,

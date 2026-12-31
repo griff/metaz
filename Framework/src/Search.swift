@@ -67,11 +67,16 @@ public enum SearchError: LocalizedError {
         self.isCanceled = true
     }
 
+    /// Sent with every request, for APIs that take the user's key or token in a header
+    open var requestHeaders : [String: String] {
+        return [:]
+    }
+
     open func request<T>(_ url: URL, type: T.Type) throws -> T? where T: Decodable {
         if self.isCanceled {
             throw SearchError.Canceled
         }
-        guard let data = try URLSession.dataSync(url: url)
+        guard let data = try URLSession.dataSync(url: url, headers: requestHeaders)
             else { return nil }
         guard let data_s = String(bytes: data, encoding: .utf8)
             else { throw SearchError.UTF8Decoding(url) }

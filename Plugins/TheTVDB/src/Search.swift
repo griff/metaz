@@ -48,7 +48,7 @@ import MetaZKit
         if self.isCanceled {
             throw SearchError.Canceled
         }
-        if Token.API_KEY.isEmpty {
+        if Token.credentials.apikey.isEmpty {
             throw TheTVDBError.MissingAPIKey
         }
         guard let token = self.token else { throw TheTVDBError.MissingToken }

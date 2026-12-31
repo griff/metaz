@@ -56,6 +56,24 @@ import MetaZKit
         return true
     }
     
+    // MARK: - Settings
+
+    override public func loadPreferencesView() -> NSView! {
+        if preferencesView() == nil {
+            setPreferencesView(PluginSettingsView(
+                settings: PluginSettingsView.field(label: "API key", userDefault: Token.apiKeyDefault, placeholder: "MetaZ's key")
+                    + PluginSettingsView.field(label: "Subscriber PIN", userDefault: Token.pinDefault, placeholder: "None")
+                    + [PluginSettingsView.help("Commercial use needs your own API key. Leave the key empty to use MetaZ's. "
+                        + "Only enter a PIN if your key requires one."),
+                       PluginSettingsView.link("Get an API Key…", url: "https://thetvdb.com/api-information")],
+                credits: [PluginSettingsView.text("Metadata provided by TheTVDB. Please consider adding missing information or subscribing."),
+                          PluginSettingsView.link("Visit TheTVDB.com", url: "https://thetvdb.com/")]))
+        }
+        return preferencesView()
+    }
+
+    // MARK: - Searching
+
     override public func supportedSearchTags() -> [MZTag] {
         return [
             MZTag.lookup(withIdentifier: MZVideoTypeTagIdent)!,
