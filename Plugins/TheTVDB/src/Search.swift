@@ -67,7 +67,8 @@ import MetaZKit
     // MARK: -
 
     func fetch(series: String) throws -> [Int64] {
-        guard let name = series.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+        // `.urlQueryAllowed` keeps characters like & that end the query
+        guard let name = series.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
             else { throw SearchError.PercentEncoding(series) }
         let url_s = "\(Search.basePath)/search?query=\(name)&type=series"
         guard let url = URL(string: url_s) else { throw SearchError.URL(url_s) }
