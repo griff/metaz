@@ -104,8 +104,11 @@ import MetaZKit
             guard let response = try request(url, type: PagedDataJSON<EpisodesJSON>.self)
                 else { break }
             result.append(contentsOf: response.data.episodes)
-            guard let next = response.links?.next, next > page else { break }
-            page = next
+            // The next link doesn't keep the season and episode filters, so only
+            // use it to see if there are more pages.
+            guard let next = response.links?.next, !next.isEmpty, !response.data.episodes.isEmpty
+                else { break }
+            page += 1
         }
         return result
     }

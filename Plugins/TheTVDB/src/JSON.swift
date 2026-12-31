@@ -15,10 +15,9 @@ class DataJSON<T> : Codable where T: Codable {
     let data: T
 }
 
-/// Pagination links. `next` is null on the last page.
+/// Pagination links. `next` is the URL of the next page, and null on the last page.
 class LinksJSON : Codable {
-    let prev : Int?
-    let next : Int?
+    let next : String?
 }
 
 class PagedDataJSON<T> : Codable where T: Codable {
