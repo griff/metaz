@@ -125,7 +125,13 @@ writeStartedForEdits:(MetaEdits *)edits
 {
     NSFileManager* mgr = [NSFileManager manager];
     BOOL isDir = NO;
-    if([mgr fileExistsAtPath:[theEdits savedTempFileName] isDirectory:&isDir] && !isDir)
+    if(![mgr fileExistsAtPath:[theEdits loadedFileName]])
+    {
+        // The original is gone if an earlier write couldn't be moved into place,
+        // so a temp file may be the only copy left.
+        MZLoggerError(@"Keeping any temp write file because the original is missing: %@", [theEdits savedTempFileName]);
+    }
+    else if([mgr fileExistsAtPath:[theEdits savedTempFileName] isDirectory:&isDir] && !isDir)
     {
         NSError *tempError = nil;
         if(![mgr removeItemAtPath:[theEdits savedTempFileName] error:&tempError])
@@ -271,7 +277,6 @@ writeStartedForEdits:(MetaEdits *)edits
                 [error localizedDescription]];
             self.status = msg;
             MZLoggerError(@"Failed to remove loaded file: %@", [error localizedDescription]);
-            error = nil;
         }
         else
         {
@@ -293,7 +298,6 @@ writeStartedForEdits:(MetaEdits *)edits
                         [error localizedDescription]];
                     self.status = msg;
                     MZLoggerError(@"Failed to move original file to backup: %@", [error localizedDescription]);
-                    error = nil;
                     shouldMove = NO;
                 }
             }
@@ -306,7 +310,6 @@ writeStartedForEdits:(MetaEdits *)edits
                     [error localizedDescription]];
                 self.status = msg;
                 MZLoggerError(@"Failed to move file to final location: %@", [error localizedDescription]);
-                error = nil;
             }
         }
     }
@@ -319,7 +322,6 @@ writeStartedForEdits:(MetaEdits *)edits
                 [error localizedDescription]];
             MZLoggerError(@"Failed to move file to final location: %@", [error localizedDescription]);
             self.status = msg;
-            error = nil;
         }
     }
     self.completed = error == nil;
